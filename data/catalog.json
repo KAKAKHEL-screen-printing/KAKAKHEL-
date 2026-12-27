@@ -1,0 +1,105 @@
+{
+  "release": {
+    "owner": "KAKAKHEL-screen-printing",
+    "repo": "KAKAKHEL-",
+    "tag": "media-live"
+  },
+  "hero": {
+    "asset": "hero.jpg",
+    "version": "1"
+  },
+  "shop": {
+    "nameEn": "KAKAKHEL Screen Printing",
+    "nameUr": "کاکاخیل اسکرین پرنٹنگ",
+    "address": "Makanbagh, Mingora, Swat",
+    "hours": "9:00 AM – 8:00 PM",
+    "currency": "PKR",
+    "whatsappNumbers": ["+923313544552"]
+  },
+  "categories": [
+    {
+      "id": "fabric-prints",
+      "titleEn": "Fabric Prints",
+      "titleUr": "فیبرک پرنٹس",
+      "items": [
+        {
+          "id": "fab-01",
+          "nameEn": "Plastisol T-Shirt Bulk Run",
+          "nameUr": "پلاسٹیسول ٹی شرٹ بلک پرنٹ",
+          "featured": true,
+          "asset": "fabric-01.webp",
+          "version": "1",
+          "moq": 50,
+          "turnaround": "3–5 days",
+          "tiers": [
+            { "qty": 50, "pricePkr": 550 },
+            { "qty": 200, "pricePkr": 420 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "packaging-plastics",
+      "titleEn": "Packaging & Plastics",
+      "titleUr": "پیکیجنگ اور پلاسٹک",
+      "items": [
+        {
+          "id": "pkg-01",
+          "nameEn": "Printed Shop Carry Bags",
+          "nameUr": "پرنٹڈ شاپنگ بیگز",
+          "featured": true,
+          "asset": "pkg-01.webp",
+          "version": "1",
+          "moq": 500,
+          "turnaround": "4–6 days",
+          "tiers": [
+            { "qty": 500, "pricePkr": 18 },
+            { "qty": 2000, "pricePkr": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "specialty-prints",
+      "titleEn": "Specialty Prints",
+      "titleUr": "اسپیشلٹی پرنٹس",
+      "items": [
+        {
+          "id": "spec-01",
+          "nameEn": "Woven & Neck Labels",
+          "nameUr": "نیک اور برانڈ لیبلز",
+          "featured": false,
+          "asset": "spec-01.webp",
+          "version": "1",
+          "moq": 250,
+          "turnaround": "3–5 days",
+          "tiers": [
+            { "qty": 250, "pricePkr": 35 },
+            { "qty": 1000, "pricePkr": 22 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "billboards",
+      "titleEn": "Billboards",
+      "titleUr": "بل بورڈز",
+      "items": [
+        {
+          "id": "bill-01",
+          "nameEn": "Shop Fascia & Flex Board",
+          "nameUr": "شاپ فاسیا اور فلیکس بورڈ",
+          "featured": true,
+          "asset": "bill-01.webp",
+          "version": "1",
+          "moq": 1,
+          "turnaround": "2–4 days",
+          "tiers": [
+            { "qty": 1, "pricePkr": 8500 },
+            { "qty": 5, "pricePkr": 7200 }
+          ]
+        }
+      ]
+    }
+  ]
+}
