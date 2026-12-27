@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAKAKHEL Screen Printing — Mingora, Swat</title>
+  <style>
+    :root {
+      --ink: #0f1215;
+      --surface-dark: #161a1f;
+      --card: #ffffff;
+      --card-ink: #14171a;
+      --muted: #5c6570;
+      --muted-light: #b8c0c8;
+      --accent: #0ea5e9;
+      --accent-ink: #07131a;
+      --border: rgba(255, 255, 255, 0.14);
+      --card-border: #e3e7ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--ink);
+      color: #f7f9fb;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 18, 21, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.95rem; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.88rem; }
+    .nav a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: var(--muted-light);
+    }
+    .nav a.active, .nav a:hover { border-color: var(--border); color: #fff; background: var(--surface-dark); }
+    .controls { display: flex; gap: 8px; align-items: center; }
+    .pill-btn {
+      background: var(--surface-dark);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.accent { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 16px 72px; }
+    .hero {
+      background: linear-gradient(145deg, #161a1f 0%, #0d1013 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 22px;
+      margin-bottom: 32px;
+    }
+    .kicker { color: var(--accent); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3.2rem); line-height: 1.08; margin-bottom: 12px; }
+    .hero p { color: var(--muted-light); max-width: 62ch; margin-bottom: 18px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .btn.ghost { background: var(--surface-dark); color: #fff; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 36px 0 16px; }
+    .section-head h2 { font-size: 1.45rem; }
+    .section-head span { color: var(--muted-light); font-size: 0.88rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card);
+      color: var(--card-ink);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #eef2f6; display: block; }
+    .card-body { padding: 15px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .meta { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .card-title { font-size: 1.08rem; font-weight: 800; }
+    .specs { font-size: 0.86rem; color: var(--muted); }
+    .price { font-weight: 800; color: var(--card-ink); margin-top: 2px; }
+    .card-cta {
+      margin-top: auto;
+      display: block;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .trust-strip {
+      margin-top: 36px;
+      background: var(--surface-dark);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .trust-box h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 4px; }
+    .trust-box p { font-size: 0.88rem; color: var(--muted-light); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--muted-light);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html" data-i18n="brand">KAKAKHEL Screen Printing</a>
+      <nav class="nav" aria-label="Primary">
+        <a class="active" href="./index.html" data-i18n="navHome">Home</a>
+        <a href="./fabric-prints.html" data-i18n="navFabric">Fabric Prints</a>
+        <a href="./packaging-plastics.html" data-i18n="navPkg">Packaging &amp; Plastics</a>
+        <a href="./specialty-prints.html" data-i18n="navSpec">Specialty Prints</a>
+        <a href="./billboards.html" data-i18n="navBill">Billboards</a>
+        <a href="./about.html" data-i18n="navAbout">About</a>
+      </nav>
+      <div class="controls">
+        <button id="langToggle" class="pill-btn" type="button">اردو</button>
+        <a id="headerWa" class="pill-btn accent" href="https://wa.me/923000000000" target="_blank" rel="noopener" data-i18n="waBtn">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker" data-i18n="kicker">Makanbagh, Mingora · Swat · PKR</div>
+      <h1 data-i18n="heroTitle">Industrial Screen Printing, Built for Swat</h1>
+      <p data-i18n="heroSub">From bulk garments and printed carry bags to custom labels and shop fascia boards. Browse categories, check MOQs and PKR tiers, then send artwork and proofs directly on WhatsApp.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#categories" data-i18n="exploreBtn">Explore 4 Categories</a>
+        <a class="btn ghost" href="./about.html" data-i18n="aboutBtn">Hours &amp; Workshop Info</a>
+      </div>
+    </section>
+
+    <div id="categories" class="section-head">
+      <h2 data-i18n="catHeading">Core Production Categories</h2>
+      <span id="statusText" data-i18n="loading">Loading catalog…</span>
+    </div>
+    <section id="categoryGrid" class="grid-4"></section>
+
+    <div class="section-head">
+      <h2 data-i18n="featHeading">Featured Print Runs</h2>
+      <span data-i18n="featSub">Live release slots · PKR tiers</span>
+    </div>
+    <section id="featuredGrid" class="grid-3"></section>
+
+    <section class="trust-strip">
+      <div class="trust-box">
+        <h3 data-i18n="locTitle">Workshop Location</h3>
+        <p id="shopAddress">Makanbagh, Mingora, Swat</p>
+      </div>
+      <div class="trust-box">
+        <h3 data-i18n="hoursTitle">Operating Hours</h3>
+        <p id="shopHours">9:00 AM – 8:00 PM</p>
+      </div>
+      <div class="trust-box">
+        <h3 data-i18n="proofTitle">Artwork &amp; Proofs</h3>
+        <p data-i18n="proofDesc">No web file uploads—finalize artwork, separations, and revisions directly on WhatsApp.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="footerNote">KAKAKHEL Screen Printing · Mingora, Swat · Quotes &amp; orders via WhatsApp</span>
+  </footer>
+  <script>
+    const CATEGORY_PAGES = [
+      { id: "fabric-prints", href: "./fabric-prints.html", titleEn: "Fabric Prints", titleUr: "فیبرک پرنٹس", descEn: "T-shirts, hoodies, sweaters & bulk garments", descUr: "ٹی شرٹس، ہوڈیز، سویٹرز اور بلک کپڑے" },
+      { id: "packaging-plastics", href: "./packaging-plastics.html", titleEn: "Packaging & Plastics", titleUr: "پیکیجنگ اور پلاسٹک", descEn: "Printed carry bags, pouches & shop packaging", descUr: "پرنٹڈ شاپنگ بیگز اور پیکیجنگ" },
+      { id: "specialty-prints", href: "./specialty-prints.html", titleEn: "Specialty Prints", titleUr: "اسپیشلٹی پرنٹس", descEn: "Labels, stickers, tags & special finishes", descUr: "لیبلز، اسٹیکرز اور خاص فنشنگ" },
+      { id: "billboards", href: "./billboards.html", titleEn: "Billboards", titleUr: "بل بورڈز", descEn: "Shop fascia, flex boards & large displays", descUr: "شاپ فاسیا، فلیکس بورڈز اور بڑے ڈسپلے" }
+    ];
+
+    const I18N = {
+      en: {
+        brand: "KAKAKHEL Screen Printing", navHome: "Home", navFabric: "Fabric Prints", navPkg: "Packaging & Plastics",
+        navSpec: "Specialty Prints", navBill: "Billboards", navAbout: "About", waBtn: "WhatsApp",
+        kicker: "Makanbagh, Mingora · Swat · PKR", heroTitle: "Industrial Screen Printing, Built for Swat",
+        heroSub: "From bulk garments and printed carry bags to custom labels and shop fascia boards. Browse categories, check MOQs and PKR tiers, then send artwork and proofs directly on WhatsApp.",
+        exploreBtn: "Explore 4 Categories", aboutBtn: "Hours & Workshop Info", catHeading: "Core Production Categories",
+        loading: "Loading catalog…", featHeading: "Featured Print Runs", featSub: "Live release slots · PKR tiers",
+        locTitle: "Workshop Location", hoursTitle: "Operating Hours", proofTitle: "Artwork & Proofs",
+        proofDesc: "No web file uploads—finalize artwork, separations, and revisions directly on WhatsApp.",
+        footerNote: "KAKAKHEL Screen Printing · Mingora, Swat · Quotes & orders via WhatsApp",
+        openCat: "Open Category →", orderWa: "Order on WhatsApp", toggleLabel: "اردو"
+      },
+      ur: {
+        brand: "کاکاخیل اسکرین پرنٹنگ", navHome: "ہوم", navFabric: "فیبرک پرنٹس", navPkg: "پیکیجنگ و پلاسٹک",
+        navSpec: "اسپیشلٹی پرنٹس", navBill: "بل بورڈز", navAbout: "تعارف", waBtn: "واٹس ایپ",
+        kicker: "مٹہ/مینگورہ، سوات · PKR", heroTitle: "سوات کے لیے معیاری اسکرین پرنٹنگ",
+        heroSub: "بلک ملبوسات، پرنٹڈ بیگز، لیبلز اور فلیکس بورڈز۔ کیٹیگریز دیکھیں، MOQ اور قیمتیں چیک کریں اور واٹس ایپ پر آرڈر کریں۔",
+        exploreBtn: "چار کیٹیگریز دیکھیں", aboutBtn: "اوقات اور تفصیل", catHeading: "اہم کیٹیگریز",
+        loading: "کیٹلاگ لوڈ ہو رہا ہے…", featHeading: "نمایاں پرنٹ کام", featSub: "لائیو ریلیز سلاٹس · PKR",
+        locTitle: "ورکشاپ کا پتہ", hoursTitle: "اوقاتِ کار", proofTitle: "ڈیزائن اور پروف",
+        proofDesc: "ویب سائٹ پر فائل اپلوڈ کی ضرورت نہیں—ڈیزائن اور پروف واٹس ایپ پر طے کریں۔",
+        footerNote: "کاکاخیل اسکرین پرنٹنگ · مینگورہ، سوات · آرڈر براہِ راست واٹس ایپ پر",
+        openCat: "کیٹیگری کھولیں ←", orderWa: "واٹس ایپ پر آرڈر کریں", toggleLabel: "EN"
+      }
+    };
+
+    let lang = "en";
+    let catalogData = null;
+
+    function esc(v = "") {
+      return String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    }
+
+    function releaseImgUrl(releaseCfg, asset, version = "1") {
+      if (!releaseCfg || !asset) return "";
+      const { owner, repo, tag } = releaseCfg;
+      return `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(asset)}?v=${encodeURIComponent(version)}`;
+    }
+
+    function waLink(phone, text) {
+      const digits = String(phone || "923000000000").replace(/\D/g, "");
+      return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+    }
+
+    function applyLanguage() {
+      const dict = I18N[lang];
+      document.documentElement.lang = lang === "ur" ? "ur" : "en";
+      document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("langToggle").textContent = dict.toggleLabel;
+      renderAll();
+    }
+
+    function renderAll() {
+      const dict = I18N[lang];
+      const shop = catalogData?.shop || {};
+      const phone = (shop.whatsappNumbers && shop.whatsappNumbers[0]) || "923000000000";
+      document.getElementById("headerWa").href = waLink(phone, "Assalam-o-Alaikum KAKAKHEL Screen Printing, I need a print quote.");
+      if (shop.address) document.getElementById("shopAddress").textContent = shop.address;
+      if (shop.hours) document.getElementById("shopHours").textContent = shop.hours;
+
+      const categories = catalogData?.categories || [];
+      const releaseCfg = catalogData?.release || null;
+
+      document.getElementById("categoryGrid").innerHTML = CATEGORY_PAGES.map((cat) => {
+        const found = categories.find((c) => c.id === cat.id);
+        const firstItem = found?.items?.[0];
+        const img = releaseImgUrl(releaseCfg, firstItem?.asset, firstItem?.version);
+        const title = lang === "ur" ? (found?.titleUr || cat.titleUr) : (found?.titleEn || cat.titleEn);
+        const desc = lang === "ur" ? cat.descUr : cat.descEn;
+        return `
+          <article class="card">
+            ${img ? `<img src="${esc(img)}" alt="${esc(title)}" loading="lazy" />` : `<div style="aspect-ratio:4/3;background:#eef2f6;"></div>`}
+            <div class="card-body">
+              <div class="card-title">${esc(title)}</div>
+              <div class="specs">${esc(desc)}</div>
+              <a class="card-cta" href="${cat.href}">${dict.openCat}</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const featured = [];
+      categories.forEach((cat) => {
+        (cat.items || []).filter((it) => it.featured).forEach((it) => featured.push({ cat, item: it }));
+      });
+
+      const featuredEl = document.getElementById("featuredGrid");
+      if (!featured.length) {
+        featuredEl.innerHTML = "";
+        return;
+      }
+
+      featuredEl.innerHTML = featured.map(({ cat, item }) => {
+        const title = lang === "ur" ? (item.nameUr || item.nameEn) : item.nameEn;
+        const catLabel = lang === "ur" ? (cat.titleUr || cat.id) : (cat.titleEn || cat.id);
+        const img = releaseImgUrl(releaseCfg, item.asset, item.version);
+        const minPrice = item.tiers?.[0]?.pricePkr;
+        const priceText = minPrice ? `PKR ${Number(minPrice).toLocaleString()} / unit` : "Quote on WhatsApp";
+        const msg = `Assalam-o-Alaikum KAKAKHEL, quote request for ${item.nameEn} (${cat.titleEn || cat.id}), MOQ ${item.moq || "-"}, turnaround ${item.turnaround || "-"}.`;
+        return `
+          <article class="card">
+            ${img ? `<img src="${esc(img)}" alt="${esc(title)}" loading="lazy" />` : `<div style="aspect-ratio:4/3;background:#eef2f6;"></div>`}
+            <div class="card-body">
+              <div class="meta">${esc(catLabel)}</div>
+              <div class="card-title">${esc(title)}</div>
+              <div class="specs">MOQ: ${esc(item.moq ?? "-")} · ${esc(item.turnaround || "-")}</div>
+              <div class="price">${esc(priceText)}</div>
+              <a class="card-cta" href="${waLink(phone, msg)}" target="_blank" rel="noopener">${dict.orderWa}</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function init() {
+      const statusEl = document.getElementById("statusText");
+      try {
+        const res = await fetch("./data/catalog.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("catalog.json fetch failed");
+        catalogData = await res.json();
+        statusEl.textContent = lang === "ur" ? "4 کیٹیگریز" : "4 categories";
+      } catch (e) {
+        statusEl.textContent = lang === "ur" ? "ڈیفالٹ ویو" : "Starter view";
+      }
+      renderAll();
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "en" ? "ur" : "en";
+      applyLanguage();
+    });
+
+    init();
+  </script>
+</body>
+</html>
