@@ -7,9 +7,6 @@
   <style>
     :root {
       --sky-top: #0b6ec2;
-      --sky-mid: #1a83d6;
-      --nav-bg: #3b93d6;
-      --nav-active: #7cc0ee;
       --paper: #f4f6f8;
       --card: #ffffff;
       --ink: #132231;
@@ -39,12 +36,8 @@
     .hero-inner { max-width: 1040px; margin: 0 auto; position: relative; z-index: 2; }
 
     .brand-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
     }
     .brand-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
     .brand-mark { display: flex; align-items: center; gap: 10px; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; }
@@ -153,7 +146,7 @@
         </div>
         <div class="top-tools">
           <button id="langToggle" class="tool-btn" type="button">اردو</button>
-          <a id="headerWa" class="tool-btn solid" href="https://wa.me/923000000000" target="_blank" rel="noopener" data-i18n="waBtn">WhatsApp</a>
+          <a id="headerWa" class="tool-btn solid" href="https://wa.me/923313544552" target="_blank" rel="noopener" data-i18n="waBtn">WhatsApp</a>
         </div>
       </div>
 
@@ -261,7 +254,7 @@
     }
 
     function waLink(phone, text) {
-      const digits = String(phone || "923000000000").replace(/\D/g, "");
+      const digits = String(phone || "923313544552").replace(/\D/g, "");
       return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
     }
 
@@ -289,7 +282,7 @@
     function renderAll() {
       const dict = I18N[lang];
       const shop = catalogData?.shop || {};
-      const phone = (shop.whatsappNumbers && shop.whatsappNumbers[0]) || "923000000000";
+      const phone = (shop.whatsappNumbers && shop.whatsappNumbers[0]) || "923313544552";
       document.getElementById("headerWa").href = waLink(phone, "Assalam-o-Alaikum KAKAKHEL Screen Printing, I need a print quote.");
       if (shop.address) document.getElementById("shopAddress").textContent = shop.address;
       if (shop.hours) document.getElementById("shopHours").textContent = shop.hours;
