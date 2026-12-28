@@ -244,21 +244,30 @@
     }
 
     function applyHeroAsset(releaseCfg, heroCfg) {
-      const asset = heroCfg?.asset || "hero.jpg";
       const ver = heroCfg?.version || "1";
-      const url = releaseImgUrl(releaseCfg || { owner: "KAKAKHEL-screen-printing", repo: "KAKAKHEL-", tag: "media-live" }, asset, ver);
+      const url = releaseImgUrl(releaseCfg || { owner: "KAKAKHEL-screen-printing", repo: "KAKAKHEL-", tag: "media-live" }, "hero.jpg", ver);
       document.getElementById("heroStage").style.setProperty("--hero-img", `url("${url}")`);
     }
 
     function applyLanguage() {
       const dict = I18N[lang];
+      const nav = catalogData?.nav || {};
+      const shop = catalogData?.shop || {};
       document.documentElement.lang = lang === "ur" ? "ur" : "en";
       document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (!dict[key]) return;
-        if (key === "heroTitle") el.innerHTML = dict[key].replace("\n", "<br />");
-        else el.textContent = dict[key];
+        let val = dict[key];
+        if (key === "navHome" && (nav.homeEn || nav.homeUr)) val = lang === "ur" ? (nav.homeUr || val) : (nav.homeEn || val);
+        if (key === "navFabric" && (nav.fabricEn || nav.fabricUr)) val = lang === "ur" ? (nav.fabricUr || val) : (nav.fabricEn || val);
+        if (key === "navPkg" && (nav.packagingEn || nav.packagingUr)) val = lang === "ur" ? (nav.packagingUr || val) : (nav.packagingEn || val);
+        if (key === "navSpec" && (nav.specialtyEn || nav.specialtyUr)) val = lang === "ur" ? (nav.specialtyUr || val) : (nav.specialtyEn || val);
+        if (key === "navBill" && (nav.billboardsEn || nav.billboardsUr)) val = lang === "ur" ? (nav.billboardsUr || val) : (nav.billboardsEn || val);
+        if (key === "navAbout" && (nav.aboutEn || nav.aboutUr)) val = lang === "ur" ? (nav.aboutUr || val) : (nav.aboutEn || val);
+        if (key === "heroSub" && (shop.taglineEn || shop.taglineUr)) val = lang === "ur" ? (shop.taglineUr || val) : (shop.taglineEn || val);
+        if (!val) return;
+        if (key === "heroTitle") el.innerHTML = val.replace("\n", "<br />");
+        else el.textContent = val;
       });
       document.getElementById("langToggle").textContent = dict.toggleLabel;
       renderAll();
@@ -269,18 +278,23 @@
       const shop = catalogData?.shop || {};
       const phone = (shop.whatsappNumbers && shop.whatsappNumbers[0]) || "923313544552";
       document.getElementById("headerWa").href = waLink(phone, "Assalam-o-Alaikum KAKAKHEL Screen Printing, I need a print quote.");
-      if (shop.address) document.getElementById("shopAddress").textContent = shop.address;
-      if (shop.hours) document.getElementById("shopHours").textContent = shop.hours;
+      const addr = lang === "ur" ? (shop.addressUr || shop.address) : (shop.addressEn || shop.address);
+      const hrs = lang === "ur" ? (shop.hoursUr || shop.hours) : (shop.hoursEn || shop.hours);
+      if (addr) document.getElementById("shopAddress").textContent = addr;
+      if (hrs) document.getElementById("shopHours").textContent = hrs;
 
       const releaseCfg = catalogData?.release || null;
       applyHeroAsset(releaseCfg, catalogData?.hero);
 
+      const pages = catalogData?.pages || {};
       const categories = catalogData?.categories || [];
+
       document.getElementById("categoryGrid").innerHTML = CATEGORY_PAGES.map((cat) => {
+        const pageObj = pages[cat.id];
         const found = categories.find((c) => c.id === cat.id);
-        const firstItem = found?.items?.[0];
-        const img = releaseImgUrl(releaseCfg, firstItem?.asset, firstItem?.version);
-        const title = lang === "ur" ? (found?.titleUr || cat.titleUr) : (found?.titleEn || cat.titleEn);
+        const firstSlot = pageObj?.slots?.[0] || found?.items?.[0];
+        const img = releaseImgUrl(releaseCfg, firstSlot?.asset, firstSlot?.version);
+        const title = lang === "ur" ? (pageObj?.headingUr || found?.titleUr || cat.titleUr) : (pageObj?.headingEn || found?.titleEn || cat.titleEn);
         const desc = lang === "ur" ? cat.descUr : cat.descEn;
         return `
           <article class="card">
@@ -295,14 +309,32 @@
       }).join("");
 
       const featured = [];
-      categories.forEach((cat) => (cat.items || []).filter((it) => it.featured).forEach((it) => featured.push({ cat, item: it })));
-      document.getElementById("featuredGrid").innerHTML = featured.map(({ cat, item }) => {
+      if (Array.isArray(pages.home?.slots)) {
+        pages.home.slots.filter((s) => s.featured).forEach((s) => {
+          featured.push({
+            catLabelEn: pages.home.headingEn || "Home",
+            catLabelUr: pages.home.headingUr || "ہوم",
+            item: {
+              nameEn: s.labelEn,
+              nameUr: s.labelUr,
+              asset: s.asset,
+              version: s.version,
+              moq: s.moq,
+              turnaround: s.turnaround,
+              tiers: s.tiers
+            }
+          });
+        });
+      }
+      categories.forEach((cat) => (cat.items || []).filter((it) => it.featured).forEach((it) => featured.push({ catLabelEn: cat.titleEn || cat.id, catLabelUr: cat.titleUr || cat.id, item: it })));
+
+      document.getElementById("featuredGrid").innerHTML = featured.map(({ catLabelEn, catLabelUr, item }) => {
         const title = lang === "ur" ? (item.nameUr || item.nameEn) : item.nameEn;
-        const catLabel = lang === "ur" ? (cat.titleUr || cat.id) : (cat.titleEn || cat.id);
+        const catLabel = lang === "ur" ? (catLabelUr || catLabelEn) : (catLabelEn || catLabelUr);
         const img = releaseImgUrl(releaseCfg, item.asset, item.version);
         const minPrice = item.tiers?.[0]?.pricePkr;
         const priceText = minPrice ? `PKR ${Number(minPrice).toLocaleString()} / unit` : "Quote on WhatsApp";
-        const msg = `Assalam-o-Alaikum KAKAKHEL, quote for ${item.nameEn} (${cat.titleEn || cat.id}), MOQ ${item.moq || "-"}, turnaround ${item.turnaround || "-"}.`;
+        const msg = `Assalam-o-Alaikum KAKAKHEL, quote for ${item.nameEn} (${catLabelEn}), MOQ ${item.moq || "-"}, turnaround ${item.turnaround || "-"}.`;
         return `
           <article class="card">
             ${img ? `<img src="${esc(img)}" alt="${esc(title)}" loading="lazy" />` : `<div style="aspect-ratio:4/3;background:#e6eef5;"></div>`}
