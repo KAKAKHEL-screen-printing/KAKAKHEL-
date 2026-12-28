@@ -296,6 +296,14 @@
     .btn.danger { background: #c93b3b; color: #fff; border-color: #c93b3b; }
     .wa-disabled { pointer-events: none !important; opacity: 0.82; }
 
+    /* Direct click-to-edit affordances without altering storefront layout */
+    [data-inline-edit] { cursor: text; border-radius: 4px; outline-offset: 2px; }
+    [data-inline-edit]:hover { outline: 1px dashed rgba(15, 118, 200, 0.55); }
+    [data-inline-edit]:focus { outline: 2px solid var(--accent); background: rgba(255, 255, 255, 0.92); color: var(--ink); }
+    .hero-copy [data-inline-edit]:focus { background: rgba(11, 79, 138, 0.85); color: #fff; }
+    .card img[data-slot-img-idx] { cursor: pointer; }
+    .card img[data-slot-img-idx]:hover { filter: brightness(0.94); }
+
     @media (max-width: 720px) {
       .seg-nav { grid-template-columns: repeat(3, minmax(120px, 1fr)); }
       .brand-tag { border-left: 0; padding-left: 0; }
@@ -354,7 +362,7 @@
           <div class="brand-left">
             <a class="brand-mark wa-disabled" href="./index.html" tabindex="-1">
               <span class="brand-badge">K</span>
-              <span id="mirrorBrand">KAKAKHEL</span>
+              <span id="mirrorBrand" contenteditable="true" spellcheck="false" data-inline-edit="shop-name">KAKAKHEL</span>
             </a>
             <div class="brand-tag" id="mirrorTagline">Screen Printing · Mingora, Swat</div>
           </div>
@@ -376,7 +384,7 @@
         <div class="hero-copy">
           <div id="mirrorEyebrow" class="eyebrow hidden">Workshop Profile</div>
           <h1 id="mirrorHeroTitle">A driving force<br />in your print work!</h1>
-          <p id="mirrorHeroSub">Custom fabric runs, printed bags, labels, and shop fascia boards in Mingora, Swat. Check MOQs and PKR tiers, then finalize artwork and proofs directly on WhatsApp.</p>
+          <p id="mirrorHeroSub" contenteditable="true" spellcheck="false" data-inline-edit="shop-tagline">Custom fabric runs, printed bags, labels, and shop fascia boards in Mingora, Swat. Check MOQs and PKR tiers, then finalize artwork and proofs directly on WhatsApp.</p>
           <a id="mirrorHeroCta" class="hero-cta wa-disabled" href="#mirror-main" tabindex="-1">Read More</a>
         </div>
       </div>
@@ -413,7 +421,7 @@
       <div id="catalogMirror">
         <div class="section-head">
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;">
-            <h2 id="primaryHeading">Core Categories</h2>
+            <h2 id="primaryHeading" contenteditable="true" spellcheck="false" data-inline-edit="page-heading">Core Categories</h2>
             <span id="statusText">Loading catalog…</span>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -441,8 +449,8 @@
         <article class="editorial-sheet">
           <section class="editorial-block">
             <div class="editorial-kicker">The Workshop</div>
-            <h2 id="aboutBlock1Title">Mingora Screen Printing</h2>
-            <p id="aboutBlock1Body"></p>
+            <h2 id="aboutBlock1Title" contenteditable="true" spellcheck="false" data-inline-edit="about-heading" data-about-ref="0">Mingora Screen Printing</h2>
+            <p id="aboutBlock1Body" contenteditable="true" spellcheck="false" data-inline-edit="about-body" data-about-ref="0"></p>
           </section>
           <section class="editorial-block">
             <div class="editorial-kicker">Capabilities</div>
@@ -451,16 +459,16 @@
           </section>
           <section class="editorial-block">
             <div class="editorial-kicker">Proofing &amp; Fulfillment</div>
-            <h2 id="aboutBlock3Title">Direct WhatsApp Handoff</h2>
-            <p id="aboutBlock3Body"></p>
+            <h2 id="aboutBlock3Title" contenteditable="true" spellcheck="false" data-inline-edit="about-heading" data-about-ref="1">Direct WhatsApp Handoff</h2>
+            <p id="aboutBlock3Body" contenteditable="true" spellcheck="false" data-inline-edit="about-body" data-about-ref="1"></p>
             <a id="inlineWa" class="editorial-link wa-disabled" href="https://wa.me/923313544552" tabindex="-1">Message KAKAKHEL on WhatsApp →</a>
           </section>
           <section class="editorial-block">
             <div class="editorial-kicker">Workshop Details</div>
             <h2>Location &amp; Hours</h2>
             <ul class="detail-lines">
-              <li><span class="detail-label">Address</span><span class="detail-value" id="aboutAddress">Makanbagh, Mingora, Swat</span></li>
-              <li><span class="detail-label">Hours</span><span class="detail-value" id="aboutHours">9:00 AM – 8:00 PM</span></li>
+              <li><span class="detail-label">Address</span><span class="detail-value" id="aboutAddress" contenteditable="true" spellcheck="false" data-inline-edit="shop-address">Makanbagh, Mingora, Swat</span></li>
+              <li><span class="detail-label">Hours</span><span class="detail-value" id="aboutHours" contenteditable="true" spellcheck="false" data-inline-edit="shop-hours">9:00 AM – 8:00 PM</span></li>
               <li><span class="detail-label">WhatsApp</span><span class="detail-value" id="aboutPhone">+92 331 3544552</span></li>
             </ul>
           </section>
@@ -476,11 +484,11 @@
       <section class="trust-strip">
         <div class="trust-box">
           <h3>Workshop Location</h3>
-          <p id="shopAddress">Makanbagh, Mingora, Swat</p>
+          <p id="shopAddress" contenteditable="true" spellcheck="false" data-inline-edit="shop-address">Makanbagh, Mingora, Swat</p>
         </div>
         <div class="trust-box">
           <h3>Operating Hours</h3>
-          <p id="shopHours">9:00 AM – 8:00 PM</p>
+          <p id="shopHours" contenteditable="true" spellcheck="false" data-inline-edit="shop-hours">9:00 AM – 8:00 PM</p>
         </div>
         <div class="trust-box">
           <h3>Artwork &amp; Proofs</h3>
@@ -623,6 +631,83 @@
       });
     }
 
+    function syncInlineEditsToCatalog() {
+      if (!catalog) return;
+      const isUr = lang === "ur";
+      const s = catalog.shop;
+
+      const brandEl = document.getElementById("mirrorBrand");
+      if (brandEl) {
+        const v = brandEl.textContent.trim();
+        if (isUr) s.nameUr = v; else s.nameEn = v;
+      }
+      const subEl = document.getElementById("mirrorHeroSub");
+      if (subEl) {
+        const v = subEl.textContent.trim();
+        if (isUr) s.taglineUr = v; else s.taglineEn = v;
+      }
+      const addrEl = document.getElementById("shopAddress");
+      if (addrEl) {
+        const v = addrEl.textContent.trim();
+        if (isUr) s.addressUr = v; else s.addressEn = v;
+      }
+      const hrsEl = document.getElementById("shopHours");
+      if (hrsEl) {
+        const v = hrsEl.textContent.trim();
+        if (isUr) s.hoursUr = v; else s.hoursEn = v;
+      }
+
+      if (activePage === "about") {
+        const aboutAddr = document.getElementById("aboutAddress");
+        if (aboutAddr) {
+          const v = aboutAddr.textContent.trim();
+          if (isUr) s.addressUr = v; else s.addressEn = v;
+        }
+        const aboutHrs = document.getElementById("aboutHours");
+        if (aboutHrs) {
+          const v = aboutHrs.textContent.trim();
+          if (isUr) s.hoursUr = v; else s.hoursEn = v;
+        }
+        document.querySelectorAll('[data-inline-edit="about-heading"]').forEach((el) => {
+          const idx = Number(el.dataset.aboutRef);
+          const sec = catalog.about.sections[idx];
+          if (!sec) return;
+          const v = el.textContent.trim();
+          if (isUr) sec.headingUr = v; else sec.headingEn = v;
+        });
+        document.querySelectorAll('[data-inline-edit="about-body"]').forEach((el) => {
+          const idx = Number(el.dataset.aboutRef);
+          const sec = catalog.about.sections[idx];
+          if (!sec) return;
+          const v = el.textContent.trim();
+          if (isUr) sec.bodyUr = v; else sec.bodyEn = v;
+        });
+      } else if (Object.prototype.hasOwnProperty.call(PAGE_META, activePage)) {
+        const page = catalog.pages[activePage];
+        const headingEl = document.getElementById("primaryHeading");
+        if (headingEl) {
+          const v = headingEl.textContent.trim();
+          if (isUr) page.headingUr = v; else page.headingEn = v;
+        }
+        document.querySelectorAll('[data-inline-edit="slot-title"]').forEach((el) => {
+          const idx = Number(el.dataset.slotRef);
+          const slot = page.slots[idx];
+          if (!slot) return;
+          const v = el.textContent.trim();
+          if (isUr) slot.labelUr = v; else slot.labelEn = v;
+        });
+        document.querySelectorAll('[data-inline-edit="slot-price"]').forEach((el) => {
+          const idx = Number(el.dataset.slotRef);
+          const slot = page.slots[idx];
+          if (!slot) return;
+          const raw = el.textContent.replace(/[^0-9.]/g, "");
+          if (raw !== "") {
+            slot.tiers = Array.isArray(slot.tiers) && slot.tiers.length ? slot.tiers : [{ qty: 50, pricePkr: 0 }];
+            slot.tiers[0].pricePkr = Number(raw);
+          }
+        });
+      }
+    }
     function renderMirror() {
       if (!catalog) return;
       const isUr = lang === "ur";
@@ -742,9 +827,9 @@
           const title = isUr ? (slot.labelUr || slot.labelEn) : (slot.labelEn || slot.labelUr);
           return `
             <article class="card">
-              <img src="${esc(img)}" alt="${esc(assetName)}" />
+              <img src="${esc(img)}" alt="${esc(assetName)}" data-slot-img-idx="${i}" title="Click to replace image" />
               <div class="card-body">
-                <div class="card-title">${esc(title)}</div>
+                <div class="card-title" contenteditable="true" spellcheck="false" data-inline-edit="slot-title" data-slot-ref="${i}">${esc(title)}</div>
                 <div class="specs">${esc(isUr ? (slot.descUr || slot.descEn || "") : (slot.descEn || slot.descUr || ""))}</div>
                 <span class="card-btn">${isUr ? "واٹس ایپ پر آرڈر کریں" : "Order on WhatsApp"}</span>
               </div>
@@ -762,12 +847,12 @@
         const priceText = firstTier.pricePkr ? `PKR ${Number(firstTier.pricePkr).toLocaleString()} / unit` : "Quote on WhatsApp";
         return `
           <article class="card">
-            <img src="${esc(img)}" alt="${esc(assetName)}" />
+            <img src="${esc(img)}" alt="${esc(assetName)}" data-slot-img-idx="${i}" title="Click to replace image" />
             <div class="card-body">
               <div class="meta">${esc(isUr ? (page.headingUr || meta.titleUr) : (page.headingEn || meta.titleEn))} · ${esc(assetName)}</div>
-              <div class="card-title">${esc(title)}</div>
+              <div class="card-title" contenteditable="true" spellcheck="false" data-inline-edit="slot-title" data-slot-ref="${i}">${esc(title)}</div>
               <div class="specs">MOQ: ${esc(slot.moq ?? "-")} · ${esc(slot.turnaround || "-")}</div>
-              <div class="price">${esc(priceText)}</div>
+              <div class="price" contenteditable="true" spellcheck="false" data-inline-edit="slot-price" data-slot-ref="${i}">${esc(priceText)}</div>
             </div>
             <div class="slot-edit-box">
               <div class="slot-edit-row">
@@ -823,6 +908,7 @@
 
     function syncFormToCatalog() {
       if (!catalog) return;
+      syncInlineEditsToCatalog();
       const s = catalog.shop;
       s.nameEn = document.getElementById("shopNameEn").value.trim();
       s.nameUr = document.getElementById("shopNameUr").value.trim();
@@ -1095,6 +1181,19 @@
       } catch (err) {
         setStatus(`Image compression failed: ${err.message}`, "err");
       }
+    });
+
+    document.getElementById("catalogMirror").addEventListener("click", (e) => {
+      const img = e.target.closest("img[data-slot-img-idx]");
+      if (!img) return;
+      const idx = Number(img.dataset.slotImgIdx);
+      const input = document.querySelector(`#secondaryGrid input[data-slot-file="${idx}"]`);
+      if (input) input.click();
+    });
+
+    document.getElementById("adminView").addEventListener("focusout", (e) => {
+      if (!e.target.closest("[data-inline-edit]")) return;
+      syncInlineEditsToCatalog();
     });
 
     onAuthStateChanged(auth, async (user) => {
