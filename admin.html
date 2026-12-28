@@ -152,22 +152,26 @@
 
   <section id="gateView" class="container">
     <div class="panel lock-card">
-      <h2>Passcode &amp; Session PAT</h2>
+      <h2>Admin Sign In</h2>
       <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">
-        Enter the admin passcode to unlock this session. Your fine-grained PAT (Contents R/W + Actions R/W) stays in <code>sessionStorage</code> only—never written to the repo.
+        Sign in with your Firebase admin email and password. Your fine-grained PAT (Contents R/W + Actions R/W) stays in <code>sessionStorage</code> only—never written to the repo.
       </p>
-      <div style="display:flex;flex-direction:column;gap:12px;">
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
         <label>
-          Admin Passcode
-          <input id="passcodeInput" type="password" placeholder="Enter passcode" autocomplete="current-password" />
+          Admin Email
+          <input id="emailInput" type="email" placeholder="admin@example.com" autocomplete="email" required />
+        </label>
+        <label>
+          Password
+          <input id="passwordInput" type="password" placeholder="Password" autocomplete="current-password" required />
         </label>
         <label>
           Fine-Grained PAT (Contents R/W + Actions R/W)
           <input id="patInput" type="password" placeholder="github_pat_..." autocomplete="off" />
         </label>
-        <button id="unlockBtn" class="btn primary" type="button">Unlock Admin</button>
+        <button id="unlockBtn" class="btn primary" type="submit">Sign In</button>
         <div id="gateMsg" style="font-size:0.84rem;color:#c93b3b;"></div>
-      </div>
+      </form>
     </div>
   </section>
   <main id="adminView" class="container hidden">
@@ -253,7 +257,6 @@
     </section>
   </main>
   <script>
-    const PASSCODE_SHA256 = ""; // Optional: set SHA-256 hex if you want a client check; leave empty to allow any non-empty passcode
     const MAX_SLOTS_PER_PAGE = 100;
     const PAGE_META = {
       "home": { prefix: "homepage", titleEn: "Home", titleUr: "ہوم" },
@@ -494,11 +497,29 @@
       }
     }
   </script>
-  <script>
-    async function sha256Hex(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
-    }
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      setPersistence,
+      browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBV5XJbWOCcHmlNJtKN2OOPQSXML6O_vlg",
+      authDomain: "kakakhel-c008c.firebaseapp.com",
+      projectId: "kakakhel-c008c",
+      storageBucket: "kakakhel-c008c.firebasestorage.app",
+      messagingSenderId: "142174723637",
+      appId: "1:142174723637:web:b13b34c65a45609ec91b7c"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    await setPersistence(auth, browserLocalPersistence);
 
     function syncFormToCatalog() {
       if (!catalog) return;
@@ -605,7 +626,7 @@
     async function publishChanges() {
       const pat = getPat();
       if (!pat) {
-        setStatus("Missing session PAT. Unlock again with a fine-grained PAT.", "err");
+        setStatus("Missing session PAT. Sign in again with a fine-grained PAT.", "err");
         return;
       }
       syncFormToCatalog();
@@ -649,26 +670,24 @@
     }
 
     function wireEvents() {
-      document.getElementById("unlockBtn").addEventListener("click", async () => {
-        const pass = document.getElementById("passcodeInput").value;
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("emailInput").value.trim();
+        const password = document.getElementById("passwordInput").value;
         const pat = document.getElementById("patInput").value.trim();
         const msg = document.getElementById("gateMsg");
-        if (!pass) { msg.textContent = "Enter the admin passcode."; return; }
-        if (PASSCODE_SHA256) {
-          const digest = await sha256Hex(pass);
-          if (digest !== PASSCODE_SHA256.toLowerCase()) { msg.textContent = "Invalid passcode."; return; }
-        }
-        if (pat) sessionStorage.setItem("kakakhel_pat", pat);
         msg.textContent = "";
-        document.getElementById("gateView").classList.add("hidden");
-        document.getElementById("adminView").classList.remove("hidden");
-        await loadCatalogFromRepo();
+        try {
+          await signInWithEmailAndPassword(auth, email, password);
+          if (pat) sessionStorage.setItem("kakakhel_pat", pat);
+        } catch (err) {
+          msg.textContent = err.message;
+        }
       });
 
-      document.getElementById("lockBtn").addEventListener("click", () => {
+      document.getElementById("lockBtn").addEventListener("click", async () => {
         sessionStorage.removeItem("kakakhel_pat");
-        document.getElementById("adminView").classList.add("hidden");
-        document.getElementById("gateView").classList.remove("hidden");
+        await signOut(auth);
       });
 
       document.getElementById("reloadBtn").addEventListener("click", () => loadCatalogFromRepo());
@@ -788,11 +807,17 @@
     }
 
     wireEvents();
-    if (getPat()) {
-      document.getElementById("gateView").classList.add("hidden");
-      document.getElementById("adminView").classList.remove("hidden");
-      loadCatalogFromRepo();
-    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        document.getElementById("gateView").classList.add("hidden");
+        document.getElementById("adminView").classList.remove("hidden");
+        await loadCatalogFromRepo();
+      } else {
+        document.getElementById("adminView").classList.add("hidden");
+        document.getElementById("gateView").classList.remove("hidden");
+      }
+    });
   </script>
 </body>
 </html>
