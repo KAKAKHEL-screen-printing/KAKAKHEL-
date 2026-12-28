@@ -141,7 +141,7 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
+  <header id="topbar" class="topbar hidden">
     <h1>KAKAKHEL Admin Mirror <span class="badge locked">Hero Locked</span></h1>
     <div class="topbar-actions">
       <button id="reloadBtn" class="btn ghost" type="button">Reload Catalog</button>
@@ -154,7 +154,7 @@
     <div class="panel lock-card">
       <h2>Admin Sign In</h2>
       <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">
-        Sign in with your Firebase admin email and password. Your fine-grained PAT (Contents R/W + Actions R/W) stays in <code>sessionStorage</code> only—never written to the repo.
+        Sign with your email and password
       </p>
       <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
         <label>
@@ -165,10 +165,6 @@
           Password
           <input id="passwordInput" type="password" placeholder="Password" autocomplete="current-password" required />
         </label>
-        <label>
-          Fine-Grained PAT (Contents R/W + Actions R/W)
-          <input id="patInput" type="password" placeholder="github_pat_..." autocomplete="off" />
-        </label>
         <button id="unlockBtn" class="btn primary" type="submit">Sign In</button>
         <div id="gateMsg" style="font-size:0.84rem;color:#c93b3b;"></div>
       </form>
@@ -176,6 +172,13 @@
   </section>
   <main id="adminView" class="container hidden">
     <div id="statusBox" class="status-box">Ready.</div>
+
+    <section class="panel">
+      <label style="max-width:520px;">
+        Fine-Grained PAT (Contents R/W + Actions R/W)
+        <input id="patInput" type="password" placeholder="github_pat_..." autocomplete="off" />
+      </label>
+    </section>
 
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="shop" type="button">Shop &amp; WhatsApp</button>
@@ -626,7 +629,7 @@
     async function publishChanges() {
       const pat = getPat();
       if (!pat) {
-        setStatus("Missing session PAT. Sign in again with a fine-grained PAT.", "err");
+        setStatus("Missing session PAT. Enter your fine-grained PAT above and try again.", "err");
         return;
       }
       syncFormToCatalog();
@@ -674,15 +677,19 @@
         e.preventDefault();
         const email = document.getElementById("emailInput").value.trim();
         const password = document.getElementById("passwordInput").value;
-        const pat = document.getElementById("patInput").value.trim();
         const msg = document.getElementById("gateMsg");
         msg.textContent = "";
         try {
           await signInWithEmailAndPassword(auth, email, password);
-          if (pat) sessionStorage.setItem("kakakhel_pat", pat);
         } catch (err) {
           msg.textContent = err.message;
         }
+      });
+
+      document.getElementById("patInput").addEventListener("input", (e) => {
+        const val = e.target.value.trim();
+        if (val) sessionStorage.setItem("kakakhel_pat", val);
+        else sessionStorage.removeItem("kakakhel_pat");
       });
 
       document.getElementById("lockBtn").addEventListener("click", async () => {
@@ -811,9 +818,12 @@
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         document.getElementById("gateView").classList.add("hidden");
+        document.getElementById("topbar").classList.remove("hidden");
         document.getElementById("adminView").classList.remove("hidden");
+        document.getElementById("patInput").value = getPat();
         await loadCatalogFromRepo();
       } else {
+        document.getElementById("topbar").classList.add("hidden");
         document.getElementById("adminView").classList.add("hidden");
         document.getElementById("gateView").classList.remove("hidden");
       }
