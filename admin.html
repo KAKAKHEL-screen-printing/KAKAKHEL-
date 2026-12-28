@@ -6,13 +6,14 @@
   <title>KAKAKHEL Admin — Catalog &amp; Media-Live Publisher</title>
   <style>
     :root {
-      --bg: #eef2f6;
-      --panel: #ffffff;
+      --sky-top: #0b6ec2;
+      --paper: #f4f6f8;
+      --card: #ffffff;
       --ink: #132231;
       --muted: #5a6b7c;
       --accent: #0f76c8;
-      --accent-ink: #ffffff;
-      --line: #d6dfe8;
+      --border: rgba(255, 255, 255, 0.28);
+      --line: #dce3ea;
       --warn-bg: #fff6e6;
       --warn-border: #e0b35a;
       --ok-bg: #e9f7ef;
@@ -22,141 +23,316 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--bg);
+      background: var(--paper);
       color: var(--ink);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
+      line-height: 1.55;
     }
-    .topbar {
+    a { color: inherit; text-decoration: none; }
+    .hidden { display: none !important; }
+
+    /* Admin Control Bar (shown only after Firebase auth) */
+    .admin-bar {
       background: #0b4f8a;
       color: #fff;
-      padding: 14px 20px;
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
     }
-    .topbar h1 { font-size: 1.08rem; font-weight: 800; }
-    .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px 80px; }
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-    .panel h2 { font-size: 1.05rem; margin-bottom: 12px; color: #0b4f8a; }
-    .lock-card { max-width: 460px; margin: 48px auto; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
-    input, select, textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--line);
+    .admin-bar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .admin-bar-title { font-size: 0.96rem; font-weight: 800; }
+    .admin-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .bar-btn {
+      border: 1px solid rgba(255,255,255,0.35);
       border-radius: 6px;
-      font: inherit;
-      color: var(--ink);
-      background: #fff;
-    }
-    textarea { min-height: 76px; resize: vertical; }
-    .btn {
-      border: 1px solid transparent;
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 0.86rem;
+      padding: 6px 12px;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      background: #e6eef5;
-      color: var(--ink);
+      background: rgba(255,255,255,0.16);
+      color: #fff;
     }
-    .btn.primary { background: var(--accent); color: var(--accent-ink); }
-    .btn.danger { background: #c93b3b; color: #fff; }
-    .btn.ghost { background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.35); }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .tab-btn {
-      padding: 8px 14px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      background: #fff;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
+    .bar-btn.primary { background: #fff; color: var(--sky-top); border-color: #fff; }
+    .pat-strip {
+      background: #e9eff5;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
     }
-    .tab-btn.active { background: #0b4f8a; color: #fff; border-color: #0b4f8a; }
-    .slot-card {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 14px;
-      margin-bottom: 12px;
-      background: #fafcfe;
-    }
-    .slot-head {
+    .pat-strip-inner {
+      max-width: 1040px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .pat-strip label {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      flex: 1 1 360px;
     }
-    .slot-thumb {
-      width: 96px;
-      height: 72px;
-      object-fit: cover;
+    .pat-strip input {
+      flex: 1 1 260px;
+      padding: 7px 10px;
+      border: 1px solid #c6d2de;
       border-radius: 6px;
-      border: 1px solid var(--line);
-      background: #e6eef5;
+      background: #fff;
+      font: inherit;
     }
-    .badge {
+
+    /* Login Gate */
+    .gate-wrap { max-width: 460px; margin: 56px auto; padding: 0 16px; }
+    .gate-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .gate-card h2 { font-size: 1.15rem; color: #0b4f8a; margin-bottom: 6px; }
+    .gate-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .gate-form { display: flex; flex-direction: column; gap: 12px; }
+    .gate-form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .gate-form input { padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; color: var(--ink); }
+    .gate-btn { border: 0; border-radius: 6px; padding: 10px 14px; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
+    .gate-msg { font-size: 0.84rem; color: #c93b3b; min-height: 1.1em; }
+
+    /* Exact Storefront Mirror Styles */
+    .hero-stage {
+      position: relative;
+      min-height: 540px;
+      background:
+        linear-gradient(180deg, rgba(10, 96, 173, 0.72) 0%, rgba(18, 118, 198, 0.25) 42%, rgba(9, 44, 78, 0.65) 100%),
+        var(--hero-img, url("https://github.com/KAKAKHEL-screen-printing/KAKAKHEL-/releases/download/media-live/hero.jpg?v=1")) center / cover no-repeat;
+      color: #fff;
+      padding: 22px 16px 44px;
+      overflow: hidden;
+    }
+    .hero-stage.about-hero {
+      min-height: 400px;
+      background:
+        linear-gradient(180deg, rgba(10, 96, 173, 0.78) 0%, rgba(18, 118, 198, 0.34) 48%, rgba(9, 44, 78, 0.74) 100%),
+        var(--hero-img, url("https://github.com/KAKAKHEL-screen-printing/KAKAKHEL-/releases/download/media-live/hero.jpg?v=1")) center / cover no-repeat;
+      padding: 22px 16px 40px;
+    }
+    .hero-inner { max-width: 1040px; margin: 0 auto; position: relative; z-index: 2; }
+
+    .brand-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand-mark { display: flex; align-items: center; gap: 10px; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.22); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 1rem; font-weight: 800;
+    }
+    .brand-tag {
+      font-size: 0.85rem; color: rgba(255, 255, 255, 0.9);
+      padding-left: 12px; border-left: 1px solid var(--border);
+    }
+    .top-tools { display: flex; gap: 8px; align-items: center; }
+    .tool-btn {
+      background: rgba(255, 255, 255, 0.18); color: #fff;
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .tool-btn.solid { background: #fff; color: var(--sky-top); border-color: #fff; }
+
+    .seg-nav {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      background: linear-gradient(180deg, #56a8e2 0%, #2c7ec2 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      overflow-x: auto;
+      margin-bottom: 54px;
+    }
+    .hero-stage.about-hero .seg-nav { margin-bottom: 42px; }
+    .seg-nav button {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      text-align: center; padding: 12px 10px; font-size: 0.9rem; font-weight: 600;
+      color: #fff; border-right: 1px solid rgba(255, 255, 255, 0.22); white-space: nowrap;
+      cursor: pointer; font-family: inherit;
+    }
+    .seg-nav button:last-child { border-right: 0; }
+    .seg-nav button.active { background: linear-gradient(180deg, #9ad2f5 0%, #5ba8dc 100%); color: #0c2740; font-weight: 800; }
+
+    .hero-copy { max-width: 470px; padding: 18px 0 26px; }
+    .hero-stage.about-hero .hero-copy { max-width: 620px; padding: 8px 0 12px; }
+    .eyebrow {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.85); margin-bottom: 10px; font-weight: 700;
+    }
+    .hero-copy h1 {
+      font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.12; font-weight: 500;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); margin-bottom: 14px;
+    }
+    .hero-stage.about-hero .hero-copy h1 { font-size: clamp(2.1rem, 4.5vw, 3rem); margin-bottom: 12px; }
+    .hero-copy p {
+      font-size: 0.95rem; color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); margin-bottom: 22px;
+    }
+    .hero-stage.about-hero .hero-copy p { font-size: 1rem; margin-bottom: 0; }
+    .hero-cta {
       display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      background: #e4eef7;
-      color: #0b4f8a;
+      background: linear-gradient(180deg, #ffffff 0%, #dce6ef 100%);
+      color: #16324a; font-weight: 700; font-size: 0.9rem;
+      padding: 10px 22px; border-radius: 5px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin: 24px 0 14px; }
+    .section-head h2 { font-size: 1.35rem; color: var(--ink); }
+    .section-head span { font-size: 0.86rem; color: var(--muted); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e6eef5; display: block; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .meta { font-size: 0.75rem; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .card-title { font-size: 1.05rem; font-weight: 800; }
+    .specs { font-size: 0.85rem; color: var(--muted); }
+    .price { font-weight: 800; color: var(--ink); }
+    .card-btn {
+      margin-top: auto; display: block; text-align: center; padding: 9px 12px;
+      border-radius: 6px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.88rem;
+      pointer-events: none; opacity: 0.92;
+    }
+    .trust-strip {
+      margin-top: 34px; background: #fff; border: 1px solid var(--line); border-radius: 10px;
+      padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
+    }
+    .trust-box h3 { font-size: 0.92rem; color: var(--accent); margin-bottom: 4px; }
+    .trust-box p { font-size: 0.88rem; color: var(--muted); }
+    footer { text-align: center; padding: 20px 16px 36px; color: var(--muted); font-size: 0.85rem; }
+
+    /* About editorial mirror */
+    .editorial-wrap { max-width: 820px; margin: 0 auto; padding: 34px 18px 40px; }
+    .editorial-sheet {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+      padding: clamp(24px, 5vw, 52px);
+    }
+    .editorial-block { padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .editorial-block:first-child { padding-top: 0; }
+    .editorial-block:last-child { border-bottom: 0; padding-bottom: 0; }
+    .editorial-kicker {
+      font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+    }
+    .editorial-block h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.7rem); font-weight: 600;
+      color: var(--ink); margin-bottom: 12px; letter-spacing: -0.01em;
+    }
+    .editorial-block p { font-size: 1rem; color: var(--muted); max-width: 66ch; margin-bottom: 12px; }
+    .detail-lines { list-style: none; margin-top: 8px; }
+    .detail-lines li {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px;
+      padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem;
+    }
+    .detail-lines li:last-child { border-bottom: 0; }
+    .detail-label { color: var(--muted); font-weight: 600; }
+    .detail-value { color: var(--ink); font-weight: 700; }
+    .editorial-link {
+      display: inline-block; margin-top: 16px; color: var(--accent);
+      font-weight: 700; font-size: 0.94rem; border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px; pointer-events: none;
+    }
+
+    /* Inline editor controls */
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 800; background: #e4eef7; color: #0b4f8a;
     }
     .badge.locked { background: #fff0d6; color: #8a5600; }
     .badge.dirty { background: #e3f3ff; color: #0a5899; }
     .status-box {
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #fff;
-      margin-bottom: 16px;
-      font-size: 0.88rem;
-      white-space: pre-wrap;
+      padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line);
+      background: #fff; margin-bottom: 16px; font-size: 0.88rem; white-space: pre-wrap;
     }
     .status-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
     .status-box.warn { background: var(--warn-bg); border-color: var(--warn-border); }
     .status-box.err { background: var(--err-bg); border-color: var(--err-border); }
-    .hidden { display: none !important; }
-    .tier-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
-    .tier-row input { width: 130px; }
+    .editor-drawer {
+      background: #fff; border: 1px solid var(--line); border-radius: 10px;
+      padding: 16px; margin-bottom: 18px;
+    }
+    .editor-drawer h3 { font-size: 0.98rem; color: #0b4f8a; margin-bottom: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .mini-label { display: flex; flex-direction: column; gap: 3px; font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .mini-input, .mini-textarea {
+      width: 100%; padding: 6px 8px; border: 1px solid var(--line);
+      border-radius: 5px; font: inherit; font-size: 0.84rem; color: var(--ink); background: #fff;
+    }
+    .mini-textarea { min-height: 64px; resize: vertical; }
+    .slot-edit-box {
+      border-top: 1px dashed var(--line); padding: 10px 12px; background: #fafcfe;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .slot-edit-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+    .btn {
+      border: 1px solid var(--line); border-radius: 5px; padding: 5px 10px;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; background: #eef3f8; color: var(--ink);
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.danger { background: #c93b3b; color: #fff; border-color: #c93b3b; }
+    .wa-disabled { pointer-events: none !important; opacity: 0.82; }
+
+    @media (max-width: 720px) {
+      .seg-nav { grid-template-columns: repeat(3, minmax(120px, 1fr)); }
+      .brand-tag { border-left: 0; padding-left: 0; }
+    }
   </style>
 </head>
 <body>
-  <header id="topbar" class="topbar hidden">
-    <h1>KAKAKHEL Admin Mirror <span class="badge locked">Hero Locked</span></h1>
-    <div class="topbar-actions">
-      <button id="reloadBtn" class="btn ghost" type="button">Reload Catalog</button>
-      <button id="publishBtn" class="btn primary" type="button">Publish Changes</button>
-      <button id="lockBtn" class="btn ghost" type="button">Lock Session</button>
+  <header id="topbar" class="admin-bar hidden">
+    <div class="admin-bar-left">
+      <span class="admin-bar-title">KAKAKHEL Admin Mirror</span>
+      <span class="badge locked">Hero Locked</span>
+      <span id="heroVersionBadge" class="badge">v1</span>
+    </div>
+    <div class="admin-bar-actions">
+      <button id="reloadBtn" class="bar-btn" type="button">Reload Catalog</button>
+      <button id="publishBtn" class="bar-btn primary" type="button">Publish Changes</button>
+      <button id="lockBtn" class="bar-btn" type="button">Lock Session</button>
     </div>
   </header>
 
-  <section id="gateView" class="container">
-    <div class="panel lock-card">
+  <div id="patBar" class="pat-strip hidden">
+    <div class="pat-strip-inner">
+      <label>
+        Fine-Grained PAT (Contents R/W + Actions R/W)
+        <input id="patInput" type="password" placeholder="github_pat_..." autocomplete="off" />
+      </label>
+      <span style="font-size:0.78rem;color:var(--muted);">
+        <code>hero.jpg</code> on <code>media-live</code> is locked and excluded from publish/delete.
+      </span>
+    </div>
+  </div>
+
+  <section id="gateView" class="gate-wrap">
+    <div class="gate-card">
       <h2>Admin Sign In</h2>
-      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">
-        Sign with your email and password
-      </p>
-      <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
+      <p>Sign with your email and password</p>
+      <form id="loginForm" class="gate-form">
         <label>
           Admin Email
           <input id="emailInput" type="email" placeholder="admin@example.com" autocomplete="email" required />
@@ -165,121 +341,178 @@
           Password
           <input id="passwordInput" type="password" placeholder="Password" autocomplete="current-password" required />
         </label>
-        <button id="unlockBtn" class="btn primary" type="submit">Sign In</button>
-        <div id="gateMsg" style="font-size:0.84rem;color:#c93b3b;"></div>
+        <button id="unlockBtn" class="gate-btn" type="submit">Sign In</button>
+        <div id="gateMsg" class="gate-msg"></div>
       </form>
     </div>
   </section>
-  <main id="adminView" class="container hidden">
-    <div id="statusBox" class="status-box">Ready.</div>
 
-    <section class="panel">
-      <label style="max-width:520px;">
-        Fine-Grained PAT (Contents R/W + Actions R/W)
-        <input id="patInput" type="password" placeholder="github_pat_..." autocomplete="off" />
-      </label>
+  <main id="adminView" class="hidden">
+    <section class="hero-stage" id="heroStage">
+      <div class="hero-inner">
+        <div class="brand-row">
+          <div class="brand-left">
+            <a class="brand-mark wa-disabled" href="./index.html" tabindex="-1">
+              <span class="brand-badge">K</span>
+              <span id="mirrorBrand">KAKAKHEL</span>
+            </a>
+            <div class="brand-tag" id="mirrorTagline">Screen Printing · Mingora, Swat</div>
+          </div>
+          <div class="top-tools">
+            <button id="langToggle" class="tool-btn" type="button">اردو</button>
+            <a id="headerWa" class="tool-btn solid wa-disabled" href="https://wa.me/923313544552" tabindex="-1">WhatsApp</a>
+          </div>
+        </div>
+
+        <nav class="seg-nav" aria-label="Mirror Pages">
+          <button type="button" class="active" data-mirror-page="home" id="navBtnHome">Home</button>
+          <button type="button" data-mirror-page="fabric-prints" id="navBtnFabric">Fabric Prints</button>
+          <button type="button" data-mirror-page="packaging-plastics" id="navBtnPkg">Packaging</button>
+          <button type="button" data-mirror-page="specialty-prints" id="navBtnSpec">Specialty</button>
+          <button type="button" data-mirror-page="billboards" id="navBtnBill">Billboards</button>
+          <button type="button" data-mirror-page="about" id="navBtnAbout">About</button>
+        </nav>
+
+        <div class="hero-copy">
+          <div id="mirrorEyebrow" class="eyebrow hidden">Workshop Profile</div>
+          <h1 id="mirrorHeroTitle">A driving force<br />in your print work!</h1>
+          <p id="mirrorHeroSub">Custom fabric runs, printed bags, labels, and shop fascia boards in Mingora, Swat. Check MOQs and PKR tiers, then finalize artwork and proofs directly on WhatsApp.</p>
+          <a id="mirrorHeroCta" class="hero-cta wa-disabled" href="#mirror-main" tabindex="-1">Read More</a>
+        </div>
+      </div>
     </section>
 
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="shop" type="button">Shop &amp; WhatsApp</button>
-      <button class="tab-btn" data-tab="nav" type="button">Nav &amp; About</button>
-      <button class="tab-btn" data-tab="home" type="button">Home Slots</button>
-      <button class="tab-btn" data-tab="fabric-prints" type="button">Fabric Slots</button>
-      <button class="tab-btn" data-tab="packaging-plastics" type="button">Packaging Slots</button>
-      <button class="tab-btn" data-tab="specialty-prints" type="button">Specialty Slots</button>
-      <button class="tab-btn" data-tab="billboards" type="button">Billboards Slots</button>
-      <button class="tab-btn" data-tab="raw" type="button">JSON Preview</button>
+    <div id="mirror-main" class="wrap">
+      <div id="statusBox" class="status-box">Ready.</div>
+
+      <section class="editor-drawer">
+        <h3>Shop, Release &amp; WhatsApp Settings (EN / اردو)</h3>
+        <div class="grid-2">
+          <label class="mini-label">Shop Name (EN)<input id="shopNameEn" class="mini-input" type="text" /></label>
+          <label class="mini-label">Shop Name (اردو)<input id="shopNameUr" class="mini-input" type="text" dir="rtl" /></label>
+          <label class="mini-label">Tagline / Hero Sub (EN)<input id="shopTaglineEn" class="mini-input" type="text" /></label>
+          <label class="mini-label">Tagline / Hero Sub (اردو)<input id="shopTaglineUr" class="mini-input" type="text" dir="rtl" /></label>
+          <label class="mini-label">Address (EN)<input id="shopAddressEn" class="mini-input" type="text" /></label>
+          <label class="mini-label">Address (اردو)<input id="shopAddressUr" class="mini-input" type="text" dir="rtl" /></label>
+          <label class="mini-label">Hours (EN)<input id="shopHoursEn" class="mini-input" type="text" /></label>
+          <label class="mini-label">Hours (اردو)<input id="shopHoursUr" class="mini-input" type="text" dir="rtl" /></label>
+          <label class="mini-label">WhatsApp Numbers (comma-separated)<input id="shopWaNums" class="mini-input" type="text" /></label>
+          <label class="mini-label">Repo Owner / Repo / Tag
+            <div style="display:flex;gap:6px;">
+              <input id="relOwner" class="mini-input" type="text" placeholder="owner" />
+              <input id="relRepo" class="mini-input" type="text" placeholder="repo" />
+              <input id="relTag" class="mini-input" type="text" style="max-width:110px;" placeholder="media-live" />
+            </div>
+          </label>
+          <label class="mini-label">WhatsApp Template (EN)<textarea id="waTplEn" class="mini-textarea"></textarea></label>
+          <label class="mini-label">WhatsApp Template (اردو)<textarea id="waTplUr" class="mini-textarea" dir="rtl"></textarea></label>
+        </div>
+      </section>
+
+      <!-- Catalog Page Mirror (home + 4 category pages) -->
+      <div id="catalogMirror">
+        <div class="section-head">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;">
+            <h2 id="primaryHeading">Core Categories</h2>
+            <span id="statusText">Loading catalog…</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span id="slotCountBadge" class="badge">0 / 100 slots</span>
+            <button id="addSlotBtn" class="btn primary" type="button">+ Add Slot</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <label class="mini-label">Page Heading (EN)<input id="pageHeadingEn" class="mini-input" type="text" /></label>
+          <label class="mini-label">Page Heading (اردو)<input id="pageHeadingUr" class="mini-input" type="text" dir="rtl" /></label>
+        </div>
+
+        <section id="primaryGrid" class="grid-4"></section>
+
+        <div class="section-head">
+          <h2 id="secondaryHeading">Featured Print Runs</h2>
+          <span id="secondarySub">Live release slots · PKR tiers</span>
+        </div>
+        <section id="secondaryGrid" class="grid-3"></section>
+      </div>
+
+      <!-- About Page Mirror -->
+      <div id="aboutMirror" class="editorial-wrap hidden">
+        <article class="editorial-sheet">
+          <section class="editorial-block">
+            <div class="editorial-kicker">The Workshop</div>
+            <h2 id="aboutBlock1Title">Mingora Screen Printing</h2>
+            <p id="aboutBlock1Body"></p>
+          </section>
+          <section class="editorial-block">
+            <div class="editorial-kicker">Capabilities</div>
+            <h2>What We Print</h2>
+            <p><strong>Fabric Prints</strong> cover T-shirts, hoodies, fleece, and institutional uniforms. <strong>Packaging &amp; Plastics</strong> address printed shopping bags and pouches.</p>
+          </section>
+          <section class="editorial-block">
+            <div class="editorial-kicker">Proofing &amp; Fulfillment</div>
+            <h2 id="aboutBlock3Title">Direct WhatsApp Handoff</h2>
+            <p id="aboutBlock3Body"></p>
+            <a id="inlineWa" class="editorial-link wa-disabled" href="https://wa.me/923313544552" tabindex="-1">Message KAKAKHEL on WhatsApp →</a>
+          </section>
+          <section class="editorial-block">
+            <div class="editorial-kicker">Workshop Details</div>
+            <h2>Location &amp; Hours</h2>
+            <ul class="detail-lines">
+              <li><span class="detail-label">Address</span><span class="detail-value" id="aboutAddress">Makanbagh, Mingora, Swat</span></li>
+              <li><span class="detail-label">Hours</span><span class="detail-value" id="aboutHours">9:00 AM – 8:00 PM</span></li>
+              <li><span class="detail-label">WhatsApp</span><span class="detail-value" id="aboutPhone">+92 331 3544552</span></li>
+            </ul>
+          </section>
+        </article>
+
+        <section class="editor-drawer" style="margin-top:18px;">
+          <h3>About Sections Editor (EN / اردو)</h3>
+          <div id="aboutSectionsList"></div>
+          <button id="addAboutSectionBtn" class="btn primary" type="button">+ Add About Section</button>
+        </section>
+      </div>
+
+      <section class="trust-strip">
+        <div class="trust-box">
+          <h3>Workshop Location</h3>
+          <p id="shopAddress">Makanbagh, Mingora, Swat</p>
+        </div>
+        <div class="trust-box">
+          <h3>Operating Hours</h3>
+          <p id="shopHours">9:00 AM – 8:00 PM</p>
+        </div>
+        <div class="trust-box">
+          <h3>Artwork &amp; Proofs</h3>
+          <p>No web file uploads—finalize artwork, separations, and revisions directly on WhatsApp.</p>
+        </div>
+      </section>
     </div>
 
-    <section class="panel" style="border-color:var(--warn-border);background:var(--warn-bg);">
-      <div class="slot-head">
-        <div>
-          <h2 style="margin-bottom:2px;">Hero Media <span class="badge locked">LOCKED</span></h2>
-          <div style="font-size:0.84rem;color:#6e4704;">
-            <code>hero.jpg</code> on <code>media-live</code> is excluded from admin edits and never overwritten by publish or delete actions.
-          </div>
-        </div>
-        <span id="heroVersionBadge" class="badge">v1</span>
-      </div>
-    </section>
-
-    <section id="tab-shop" class="panel">
-      <h2>Shop Details &amp; WhatsApp Templates (EN / اردو)</h2>
-      <div class="grid-2">
-        <label>Shop Name (EN)<input id="shopNameEn" type="text" /></label>
-        <label>Shop Name (اردو)<input id="shopNameUr" type="text" dir="rtl" /></label>
-        <label>Tagline (EN)<input id="shopTaglineEn" type="text" /></label>
-        <label>Tagline (اردو)<input id="shopTaglineUr" type="text" dir="rtl" /></label>
-        <label>Address (EN)<input id="shopAddressEn" type="text" /></label>
-        <label>Address (اردو)<input id="shopAddressUr" type="text" dir="rtl" /></label>
-        <label>Hours (EN)<input id="shopHoursEn" type="text" /></label>
-        <label>Hours (اردو)<input id="shopHoursUr" type="text" dir="rtl" /></label>
-        <label>WhatsApp Numbers (comma-separated)<input id="shopWaNums" type="text" /></label>
-        <label>Repo Owner / Repo / Release Tag
-          <div class="tier-row" style="margin-top:0;">
-            <input id="relOwner" type="text" style="flex:1;" placeholder="owner" />
-            <input id="relRepo" type="text" style="flex:1;" placeholder="repo" />
-            <input id="relTag" type="text" style="width:120px;" placeholder="media-live" />
-          </div>
-        </label>
-        <label>WhatsApp Template (EN)<textarea id="waTplEn"></textarea></label>
-        <label>WhatsApp Template (اردو)<textarea id="waTplUr" dir="rtl"></textarea></label>
-      </div>
-    </section>
-
-    <section id="tab-nav" class="panel hidden">
-      <h2>Navigation Labels (EN / اردو)</h2>
-      <div class="grid-3" id="navFields"></div>
-
-      <h2 style="margin-top:22px;">About Page Sections (EN / اردو)</h2>
-      <div id="aboutSectionsList"></div>
-      <button id="addAboutSectionBtn" class="btn" type="button">+ Add About Section</button>
-    </section>
-
-    <section id="tab-slots" class="panel hidden">
-      <div class="slot-head">
-        <h2 id="slotsHeading" style="margin:0;">Page Slots</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <span id="slotCountBadge" class="badge">0 / 100 slots</span>
-          <button id="addSlotBtn" class="btn primary" type="button">+ Add Slot</button>
-        </div>
-      </div>
-      <div class="grid-2" style="margin-bottom:14px;">
-        <label>Page Heading (EN)<input id="pageHeadingEn" type="text" /></label>
-        <label>Page Heading (اردو)<input id="pageHeadingUr" type="text" dir="rtl" /></label>
-      </div>
-      <div id="slotsList"></div>
-    </section>
-
-    <section id="tab-raw" class="panel hidden">
-      <h2>Live <code>data/catalog.json</code> Preview</h2>
-      <textarea id="rawJsonArea" style="min-height:360px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.82rem;"></textarea>
-      <div style="margin-top:10px;display:flex;gap:8px;">
-        <button id="applyRawBtn" class="btn" type="button">Apply JSON to State</button>
-      </div>
-    </section>
+    <footer>
+      <span>KAKAKHEL Screen Printing · Mingora, Swat · Quotes &amp; orders via WhatsApp</span>
+    </footer>
   </main>
   <script>
     const MAX_SLOTS_PER_PAGE = 100;
     const PAGE_META = {
-      "home": { prefix: "homepage", titleEn: "Home", titleUr: "ہوم" },
-      "fabric-prints": { prefix: "fabric", titleEn: "Fabric Prints", titleUr: "فیبرک پرنٹس" },
-      "packaging-plastics": { prefix: "packaging", titleEn: "Packaging & Plastics", titleUr: "پیکیجنگ اور پلاسٹک" },
-      "specialty-prints": { prefix: "specialty", titleEn: "Specialty Prints", titleUr: "اسپیشلٹی پرنٹس" },
-      "billboards": { prefix: "billboards", titleEn: "Billboards & Signage", titleUr: "بل بورڈز اور سائنیج" }
+      "home": { prefix: "homepage", titleEn: "Home", titleUr: "ہوم", heroEn: "A driving force\nin your print work!", heroUr: "آپ کے پرنٹ کام کی\nمضبوط طاقت!" },
+      "fabric-prints": { prefix: "fabric", titleEn: "Fabric Prints", titleUr: "فیبرک پرنٹس", heroEn: "Fabric prints\nbuilt for bulk!", heroUr: "بلک آرڈرز کے لیے\nفیبرک پرنٹس!" },
+      "packaging-plastics": { prefix: "packaging", titleEn: "Packaging & Plastics", titleUr: "پیکیجنگ اور پلاسٹک", heroEn: "Packaging prints\nbuilt for retail!", heroUr: "ریٹیل کے لیے\nپیکیجنگ پرنٹس!" },
+      "specialty-prints": { prefix: "specialty", titleEn: "Specialty Prints", titleUr: "اسپیشلٹی پرنٹس", heroEn: "Specialty prints\nwith clean detail!", heroUr: "صاف تفصیل کے ساتھ\nاسپیشلٹی پرنٹس!" },
+      "billboards": { prefix: "billboards", titleEn: "Billboards & Signage", titleUr: "بل بورڈز اور سائنیج", heroEn: "Billboards & fascia\nbuilt to stand out!", heroUr: "نمایاں بل بورڈز اور\nشاپ فاسیا بورڈز!" }
     };
-    const NAV_KEYS = [
-      ["homeEn", "Home (EN)"], ["homeUr", "Home (اردو)"],
-      ["fabricEn", "Fabric (EN)"], ["fabricUr", "Fabric (اردو)"],
-      ["packagingEn", "Packaging (EN)"], ["packagingUr", "Packaging (اردو)"],
-      ["specialtyEn", "Specialty (EN)"], ["specialtyUr", "Specialty (اردو)"],
-      ["billboardsEn", "Billboards (EN)"], ["billboardsUr", "Billboards (اردو)"],
-      ["aboutEn", "About (EN)"], ["aboutUr", "About (اردو)"]
+    const CATEGORY_PAGES = [
+      { id: "fabric-prints", titleEn: "Fabric Prints", titleUr: "فیبرک پرنٹس", descEn: "T-shirts, hoodies, sweaters & bulk garments", descUr: "ٹی شرٹس، ہوڈیز، سویٹرز اور بلک کپڑے" },
+      { id: "packaging-plastics", titleEn: "Packaging & Plastics", titleUr: "پیکیجنگ اور پلاسٹک", descEn: "Printed carry bags, pouches & packaging", descUr: "پرنٹڈ شاپنگ بیگز اور پیکیجنگ" },
+      { id: "specialty-prints", titleEn: "Specialty Prints", titleUr: "اسپیشلٹی پرنٹس", descEn: "Labels, stickers, tags & special finishes", descUr: "لیبلز، اسٹیکرز اور خاص فنشنگ" },
+      { id: "billboards", titleEn: "Billboards", titleUr: "بل بورڈز", descEn: "Shop fascia, flex boards & large displays", descUr: "شاپ فاسیا، فلیکس بورڈز اور بڑے ڈسپلے" }
     ];
 
     let catalog = null;
-    let activeTab = "shop";
-    let pendingAssetUploads = {}; // assetName -> { base64, pageId, slotIndex }
+    let activePage = "home";
+    let lang = "en";
+    let pendingAssetUploads = {};
     let pendingAssetDeletes = new Set();
 
     function setStatus(msg, kind = "") {
@@ -331,6 +564,11 @@
       return enforceHeroLock(base);
     }
 
+    function releaseUrl(asset, ver = "1") {
+      const { owner, repo, tag } = catalog.release;
+      return `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(asset)}?v=${encodeURIComponent(ver)}`;
+    }
+
     async function loadCatalogFromRepo() {
       const pat = getPat();
       const { owner, repo } = catalog?.release || { owner: "KAKAKHEL-screen-printing", repo: "KAKAKHEL-" };
@@ -346,7 +584,7 @@
             pendingAssetUploads = {};
             pendingAssetDeletes.clear();
             setStatus("Loaded latest data/catalog.json from GitHub.", "ok");
-            renderAll();
+            renderMirror();
             return;
           }
         }
@@ -358,12 +596,7 @@
         catalog = normalizeCatalog({});
         setStatus(`Using starter catalog (${err.message}).`, "warn");
       }
-      renderAll();
-    }
-
-    function releaseUrl(asset, ver = "1") {
-      const { owner, repo, tag } = catalog.release;
-      return `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(asset)}?v=${encodeURIComponent(ver)}`;
+      renderMirror();
     }
 
     function compressImageToJpegBase64(file, maxDim = 1400, quality = 0.84) {
@@ -390,9 +623,31 @@
       });
     }
 
-    function renderShopTab() {
-      const s = catalog.shop;
+    function renderMirror() {
+      if (!catalog) return;
+      const isUr = lang === "ur";
+      document.documentElement.lang = isUr ? "ur" : "en";
+      document.documentElement.dir = isUr ? "rtl" : "ltr";
+      document.getElementById("langToggle").textContent = isUr ? "EN" : "اردو";
       document.getElementById("heroVersionBadge").textContent = `v${catalog.hero.version}`;
+
+      const heroUrl = releaseUrl("hero.jpg", catalog.hero.version || "1");
+      const heroStage = document.getElementById("heroStage");
+      heroStage.classList.toggle("about-hero", activePage === "about");
+      heroStage.style.setProperty("--hero-img", `url("${heroUrl}")`);
+
+      const nav = catalog.nav || {};
+      document.getElementById("navBtnHome").textContent = isUr ? (nav.homeUr || "ہوم") : (nav.homeEn || "Home");
+      document.getElementById("navBtnFabric").textContent = isUr ? (nav.fabricUr || "فیبرک پرنٹس") : (nav.fabricEn || "Fabric Prints");
+      document.getElementById("navBtnPkg").textContent = isUr ? (nav.packagingUr || "پیکیجنگ") : (nav.packagingEn || "Packaging");
+      document.getElementById("navBtnSpec").textContent = isUr ? (nav.specialtyUr || "اسپیشلٹی") : (nav.specialtyEn || "Specialty");
+      document.getElementById("navBtnBill").textContent = isUr ? (nav.billboardsUr || "بل بورڈز") : (nav.billboardsEn || "Billboards");
+      document.getElementById("navBtnAbout").textContent = isUr ? (nav.aboutUr || "تعارف") : (nav.aboutEn || "About");
+      document.querySelectorAll("[data-mirror-page]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mirrorPage === activePage);
+      });
+
+      const s = catalog.shop;
       document.getElementById("shopNameEn").value = s.nameEn || "";
       document.getElementById("shopNameUr").value = s.nameUr || "";
       document.getElementById("shopTaglineEn").value = s.taglineEn || "";
@@ -407,97 +662,139 @@
       document.getElementById("relOwner").value = catalog.release.owner;
       document.getElementById("relRepo").value = catalog.release.repo;
       document.getElementById("relTag").value = catalog.release.tag;
-    }
 
-    function renderNavAndAboutTab() {
-      const navWrap = document.getElementById("navFields");
-      navWrap.innerHTML = NAV_KEYS.map(([key, label]) => {
-        const isUr = key.endsWith("Ur");
-        return `<label>${esc(label)}<input data-nav-key="${key}" type="text" ${isUr ? 'dir="rtl"' : ""} value="${esc(catalog.nav[key] || "")}" /></label>`;
-      }).join("");
+      document.getElementById("mirrorBrand").textContent = isUr ? (s.nameUr || "کاکاخیل") : (s.nameEn || "KAKAKHEL");
+      document.getElementById("mirrorTagline").textContent = isUr ? "اسکرین پرنٹنگ · مینگورہ، سوات" : "Screen Printing · Mingora, Swat";
+      document.getElementById("mirrorHeroSub").textContent = isUr ? (s.taglineUr || "") : (s.taglineEn || "");
+      const addr = isUr ? (s.addressUr || "مکانباغ، مینگورہ، سوات") : (s.addressEn || "Makanbagh, Mingora, Swat");
+      const hrs = isUr ? (s.hoursUr || "صبح 9 تا رات 8") : (s.hoursEn || "9:00 AM – 8:00 PM");
+      document.getElementById("shopAddress").textContent = addr;
+      document.getElementById("shopHours").textContent = hrs;
 
-      const aboutWrap = document.getElementById("aboutSectionsList");
-      aboutWrap.innerHTML = catalog.about.sections.map((sec, idx) => `
-        <div class="slot-card">
-          <div class="slot-head">
-            <strong>Section ${idx + 1}</strong>
-            <button class="btn danger" type="button" data-del-about="${idx}">Remove</button>
+      const isAbout = activePage === "about";
+      document.getElementById("catalogMirror").classList.toggle("hidden", isAbout);
+      document.getElementById("aboutMirror").classList.toggle("hidden", !isAbout);
+      document.getElementById("mirrorEyebrow").classList.toggle("hidden", !isAbout);
+      document.getElementById("mirrorHeroCta").classList.toggle("hidden", isAbout);
+
+      if (isAbout) {
+        document.getElementById("mirrorHeroTitle").innerHTML = isUr ? "صاف پرنٹنگ۔<br />مستقل معیار۔" : "Crafted for clarity.<br />Built for repeat runs.";
+        document.getElementById("aboutAddress").textContent = addr;
+        document.getElementById("aboutHours").textContent = hrs;
+        const phone = (s.whatsappNumbers && s.whatsappNumbers[0]) || "923313544552";
+        document.getElementById("aboutPhone").textContent = `+${String(phone).replace(/\D/g, "")}`;
+        const secs = catalog.about.sections || [];
+        document.getElementById("aboutBlock1Title").textContent = secs[0] ? (isUr ? (secs[0].headingUr || secs[0].headingEn) : (secs[0].headingEn || secs[0].headingUr)) : "Mingora Screen Printing";
+        document.getElementById("aboutBlock1Body").textContent = secs[0] ? (isUr ? (secs[0].bodyUr || secs[0].bodyEn) : (secs[0].bodyEn || secs[0].bodyUr)) : "";
+        document.getElementById("aboutBlock3Title").textContent = secs[1] ? (isUr ? (secs[1].headingUr || secs[1].headingEn) : (secs[1].headingEn || secs[1].headingUr)) : "Direct WhatsApp Handoff";
+        document.getElementById("aboutBlock3Body").textContent = secs[1] ? (isUr ? (secs[1].bodyUr || secs[1].bodyEn) : (secs[1].bodyEn || secs[1].bodyUr)) : "";
+
+        document.getElementById("aboutSectionsList").innerHTML = secs.map((sec, idx) => `
+          <div class="slot-edit-box" style="border:1px solid var(--line);border-radius:8px;margin-bottom:10px;">
+            <div class="slot-edit-row">
+              <strong>Section ${idx + 1}</strong>
+              <button class="btn danger" type="button" data-del-about="${idx}">Remove</button>
+            </div>
+            <div class="grid-2">
+              <label class="mini-label">Heading (EN)<input class="mini-input" data-about-idx="${idx}" data-about-field="headingEn" value="${esc(sec.headingEn || "")}" /></label>
+              <label class="mini-label">Heading (اردو)<input class="mini-input" dir="rtl" data-about-idx="${idx}" data-about-field="headingUr" value="${esc(sec.headingUr || "")}" /></label>
+              <label class="mini-label">Body (EN)<textarea class="mini-textarea" data-about-idx="${idx}" data-about-field="bodyEn">${esc(sec.bodyEn || "")}</textarea></label>
+              <label class="mini-label">Body (اردو)<textarea class="mini-textarea" dir="rtl" data-about-idx="${idx}" data-about-field="bodyUr">${esc(sec.bodyUr || "")}</textarea></label>
+            </div>
           </div>
-          <div class="grid-2">
-            <label>Heading (EN)<input data-about-idx="${idx}" data-about-field="headingEn" value="${esc(sec.headingEn || "")}" /></label>
-            <label>Heading (اردو)<input data-about-idx="${idx}" data-about-field="headingUr" dir="rtl" value="${esc(sec.headingUr || "")}" /></label>
-            <label>Body (EN)<textarea data-about-idx="${idx}" data-about-field="bodyEn">${esc(sec.bodyEn || "")}</textarea></label>
-            <label>Body (اردو)<textarea data-about-idx="${idx}" data-about-field="bodyUr" dir="rtl">${esc(sec.bodyUr || "")}</textarea></label>
-          </div>
-        </div>
-      `).join("");
-    }
+        `).join("");
+        return;
+      }
 
-    function renderSlotsTab(pageId) {
-      const page = catalog.pages[pageId];
-      const meta = PAGE_META[pageId];
-      document.getElementById("slotsHeading").textContent = `${meta.titleEn} Slots`;
+      const meta = PAGE_META[activePage];
+      const page = catalog.pages[activePage];
+      document.getElementById("mirrorHeroTitle").innerHTML = (isUr ? meta.heroUr : meta.heroEn).replace("\n", "<br />");
+      document.getElementById("primaryHeading").textContent = isUr ? (page.headingUr || meta.titleUr) : (page.headingEn || meta.titleEn);
+      document.getElementById("statusText").textContent = isUr ? `${page.slots.length} سلاٹس` : `${page.slots.length} slots`;
       document.getElementById("slotCountBadge").textContent = `${page.slots.length} / ${MAX_SLOTS_PER_PAGE} slots`;
       document.getElementById("pageHeadingEn").value = page.headingEn || "";
       document.getElementById("pageHeadingUr").value = page.headingUr || "";
 
-      const list = document.getElementById("slotsList");
-      list.innerHTML = page.slots.map((slot, i) => {
+      if (activePage === "home") {
+        document.getElementById("primaryGrid").innerHTML = CATEGORY_PAGES.map((cat) => {
+          const pObj = catalog.pages[cat.id];
+          const firstSlot = pObj?.slots?.[0];
+          const staged = firstSlot?.asset && pendingAssetUploads[firstSlot.asset];
+          const img = staged ? staged.dataUrl : (firstSlot?.asset ? releaseUrl(firstSlot.asset, firstSlot.version || "1") : "");
+          const title = isUr ? (pObj?.headingUr || cat.titleUr) : (pObj?.headingEn || cat.titleEn);
+          const desc = isUr ? cat.descUr : cat.descEn;
+          return `
+            <article class="card">
+              ${img ? `<img src="${esc(img)}" alt="${esc(title)}" />` : `<div style="aspect-ratio:4/3;background:#e6eef5;"></div>`}
+              <div class="card-body">
+                <div class="card-title">${esc(title)}</div>
+                <div class="specs">${esc(desc)}</div>
+                <span class="card-btn">${isUr ? "کیٹیگری کھولیں ←" : "Open Category →"}</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+      } else {
+        document.getElementById("primaryGrid").innerHTML = page.slots.slice(0, 4).map((slot, i) => {
+          const assetName = slot.asset || `${i + 1}${page.prefix}.jpg`;
+          const staged = pendingAssetUploads[assetName];
+          const img = staged ? staged.dataUrl : releaseUrl(assetName, slot.version || "1");
+          const title = isUr ? (slot.labelUr || slot.labelEn) : (slot.labelEn || slot.labelUr);
+          return `
+            <article class="card">
+              <img src="${esc(img)}" alt="${esc(assetName)}" />
+              <div class="card-body">
+                <div class="card-title">${esc(title)}</div>
+                <div class="specs">${esc(isUr ? (slot.descUr || slot.descEn || "") : (slot.descEn || slot.descUr || ""))}</div>
+                <span class="card-btn">${isUr ? "واٹس ایپ پر آرڈر کریں" : "Order on WhatsApp"}</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("secondaryGrid").innerHTML = page.slots.map((slot, i) => {
         const assetName = slot.asset || `${i + 1}${page.prefix}.jpg`;
         const staged = pendingAssetUploads[assetName];
-        const previewSrc = staged ? staged.dataUrl : releaseUrl(assetName, slot.version || "1");
+        const img = staged ? staged.dataUrl : releaseUrl(assetName, slot.version || "1");
+        const title = isUr ? (slot.labelUr || slot.labelEn) : (slot.labelEn || slot.labelUr);
         const firstTier = (slot.tiers && slot.tiers[0]) || { qty: 50, pricePkr: 0 };
+        const priceText = firstTier.pricePkr ? `PKR ${Number(firstTier.pricePkr).toLocaleString()} / unit` : "Quote on WhatsApp";
         return `
-          <div class="slot-card">
-            <div class="slot-head">
-              <div style="display:flex;gap:10px;align-items:center;">
-                <img class="slot-thumb" src="${esc(previewSrc)}" alt="${esc(assetName)}" />
-                <div>
-                  <strong>Slot #${i + 1}</strong> <code>${esc(assetName)}</code>
-                  ${staged ? '<span class="badge dirty">Staged Image</span>' : ''}
+          <article class="card">
+            <img src="${esc(img)}" alt="${esc(assetName)}" />
+            <div class="card-body">
+              <div class="meta">${esc(isUr ? (page.headingUr || meta.titleUr) : (page.headingEn || meta.titleEn))} · ${esc(assetName)}</div>
+              <div class="card-title">${esc(title)}</div>
+              <div class="specs">MOQ: ${esc(slot.moq ?? "-")} · ${esc(slot.turnaround || "-")}</div>
+              <div class="price">${esc(priceText)}</div>
+            </div>
+            <div class="slot-edit-box">
+              <div class="slot-edit-row">
+                <span><strong>#${i + 1}</strong> ${staged ? '<span class="badge dirty">Staged</span>' : ''}</span>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn" type="button" data-move-slot="${i}" data-dir="-1">↑</button>
+                  <button class="btn" type="button" data-move-slot="${i}" data-dir="1">↓</button>
+                  <label class="btn" style="cursor:pointer;">Replace <input type="file" accept="image/*" class="hidden" data-slot-file="${i}" /></label>
+                  <button class="btn danger" type="button" data-del-slot="${i}">Delete</button>
                 </div>
               </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn" type="button" data-move-slot="${i}" data-dir="-1">↑</button>
-                <button class="btn" type="button" data-move-slot="${i}" data-dir="1">↓</button>
-                <label class="btn" style="flex-direction:row;align-items:center;color:var(--ink);cursor:pointer;">
-                  Replace Image
-                  <input type="file" accept="image/*" class="hidden" data-slot-file="${i}" />
-                </label>
-                <button class="btn danger" type="button" data-del-slot="${i}">Delete</button>
+              <div class="grid-2">
+                <label class="mini-label">Label (EN)<input class="mini-input" data-slot-idx="${i}" data-slot-field="labelEn" value="${esc(slot.labelEn || "")}" /></label>
+                <label class="mini-label">Label (اردو)<input class="mini-input" dir="rtl" data-slot-idx="${i}" data-slot-field="labelUr" value="${esc(slot.labelUr || "")}" /></label>
+                <label class="mini-label">MOQ<input class="mini-input" data-slot-idx="${i}" data-slot-field="moq" value="${esc(slot.moq ?? "")}" /></label>
+                <label class="mini-label">Turnaround<input class="mini-input" data-slot-idx="${i}" data-slot-field="turnaround" value="${esc(slot.turnaround || "")}" /></label>
+                <label class="mini-label">Tier 1 Qty<input class="mini-input" type="number" data-tier-idx="${i}" data-tier-field="qty" value="${esc(firstTier.qty ?? 50)}" /></label>
+                <label class="mini-label">Tier 1 PKR<input class="mini-input" type="number" data-tier-idx="${i}" data-tier-field="pricePkr" value="${esc(firstTier.pricePkr ?? 0)}" /></label>
               </div>
-            </div>
-            <div class="grid-3">
-              <label>Label (EN)<input data-slot-idx="${i}" data-slot-field="labelEn" value="${esc(slot.labelEn || "")}" /></label>
-              <label>Label (اردو)<input data-slot-idx="${i}" data-slot-field="labelUr" dir="rtl" value="${esc(slot.labelUr || "")}" /></label>
-              <label>MOQ<input data-slot-idx="${i}" data-slot-field="moq" value="${esc(slot.moq ?? "")}" /></label>
-              <label>Turnaround<input data-slot-idx="${i}" data-slot-field="turnaround" value="${esc(slot.turnaround || "")}" /></label>
-              <label>Tier 1 Qty<input type="number" data-tier-idx="${i}" data-tier-field="qty" value="${esc(firstTier.qty ?? 50)}" /></label>
-              <label>Tier 1 Price (PKR)<input type="number" data-tier-idx="${i}" data-tier-field="pricePkr" value="${esc(firstTier.pricePkr ?? 0)}" /></label>
-              <label>Desc (EN)<input data-slot-idx="${i}" data-slot-field="descEn" value="${esc(slot.descEn || "")}" /></label>
-              <label>Desc (اردو)<input data-slot-idx="${i}" data-slot-field="descUr" dir="rtl" value="${esc(slot.descUr || "")}" /></label>
-              <label style="flex-direction:row;align-items:center;gap:8px;padding-top:20px;">
-                <input type="checkbox" style="width:auto;" data-slot-idx="${i}" data-slot-field="featured" ${slot.featured ? "checked" : ""} />
+              <label class="mini-label" style="flex-direction:row;align-items:center;gap:6px;">
+                <input type="checkbox" data-slot-idx="${i}" data-slot-field="featured" ${slot.featured ? "checked" : ""} />
                 Featured on Home
               </label>
             </div>
-          </div>
+          </article>
         `;
       }).join("");
-    }
-
-    function renderAll() {
-      renderShopTab();
-      renderNavAndAboutTab();
-      const isSlotTab = Object.prototype.hasOwnProperty.call(PAGE_META, activeTab);
-      document.getElementById("tab-shop").classList.toggle("hidden", activeTab !== "shop");
-      document.getElementById("tab-nav").classList.toggle("hidden", activeTab !== "nav");
-      document.getElementById("tab-slots").classList.toggle("hidden", !isSlotTab);
-      document.getElementById("tab-raw").classList.toggle("hidden", activeTab !== "raw");
-      if (isSlotTab) renderSlotsTab(activeTab);
-      if (activeTab === "raw") {
-        document.getElementById("rawJsonArea").value = JSON.stringify(enforceHeroLock(catalog), null, 2);
-      }
     }
   </script>
   <script type="module">
@@ -543,18 +840,14 @@
       catalog.release.repo = document.getElementById("relRepo").value.trim() || "KAKAKHEL-";
       catalog.release.tag = document.getElementById("relTag").value.trim() || "media-live";
 
-      document.querySelectorAll("[data-nav-key]").forEach((el) => {
-        catalog.nav[el.dataset.navKey] = el.value;
-      });
-
       document.querySelectorAll("[data-about-idx]").forEach((el) => {
         const idx = Number(el.dataset.aboutIdx);
         const field = el.dataset.aboutField;
         if (catalog.about.sections[idx]) catalog.about.sections[idx][field] = el.value;
       });
 
-      if (Object.prototype.hasOwnProperty.call(PAGE_META, activeTab)) {
-        const page = catalog.pages[activeTab];
+      if (Object.prototype.hasOwnProperty.call(PAGE_META, activePage)) {
+        const page = catalog.pages[activePage];
         page.headingEn = document.getElementById("pageHeadingEn").value;
         page.headingUr = document.getElementById("pageHeadingUr").value;
 
@@ -671,159 +964,150 @@
         setStatus(`Publish error: ${err.message}`, "err");
       }
     }
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value;
+      const msg = document.getElementById("gateMsg");
+      msg.textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        msg.textContent = err.message;
+      }
+    });
 
-    function wireEvents() {
-      document.getElementById("loginForm").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const email = document.getElementById("emailInput").value.trim();
-        const password = document.getElementById("passwordInput").value;
-        const msg = document.getElementById("gateMsg");
-        msg.textContent = "";
-        try {
-          await signInWithEmailAndPassword(auth, email, password);
-        } catch (err) {
-          msg.textContent = err.message;
-        }
-      });
+    document.getElementById("patInput").addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      if (val) sessionStorage.setItem("kakakhel_pat", val);
+      else sessionStorage.removeItem("kakakhel_pat");
+    });
 
-      document.getElementById("patInput").addEventListener("input", (e) => {
-        const val = e.target.value.trim();
-        if (val) sessionStorage.setItem("kakakhel_pat", val);
-        else sessionStorage.removeItem("kakakhel_pat");
-      });
+    document.getElementById("lockBtn").addEventListener("click", async () => {
+      sessionStorage.removeItem("kakakhel_pat");
+      await signOut(auth);
+    });
 
-      document.getElementById("lockBtn").addEventListener("click", async () => {
-        sessionStorage.removeItem("kakakhel_pat");
-        await signOut(auth);
-      });
+    document.getElementById("reloadBtn").addEventListener("click", () => loadCatalogFromRepo());
+    document.getElementById("publishBtn").addEventListener("click", () => publishChanges());
 
-      document.getElementById("reloadBtn").addEventListener("click", () => loadCatalogFromRepo());
-      document.getElementById("publishBtn").addEventListener("click", () => publishChanges());
+    document.getElementById("langToggle").addEventListener("click", () => {
+      syncFormToCatalog();
+      lang = lang === "en" ? "ur" : "en";
+      renderMirror();
+    });
 
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          syncFormToCatalog();
-          activeTab = btn.dataset.tab;
-          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-          renderAll();
-        });
-      });
-
-      document.getElementById("addAboutSectionBtn").addEventListener("click", () => {
+    document.querySelectorAll("[data-mirror-page]").forEach((btn) => {
+      btn.addEventListener("click", () => {
         syncFormToCatalog();
-        catalog.about.sections.push({ id: `sec-${Date.now()}`, headingEn: "", headingUr: "", bodyEn: "", bodyUr: "" });
-        renderAll();
+        activePage = btn.dataset.mirrorPage;
+        renderMirror();
       });
+    });
 
-      document.getElementById("aboutSectionsList").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-del-about]");
-        if (!btn) return;
+    document.getElementById("addAboutSectionBtn").addEventListener("click", () => {
+      syncFormToCatalog();
+      catalog.about.sections.push({ id: `sec-${Date.now()}`, headingEn: "", headingUr: "", bodyEn: "", bodyUr: "" });
+      renderMirror();
+    });
+
+    document.getElementById("aboutSectionsList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-del-about]");
+      if (!btn) return;
+      syncFormToCatalog();
+      catalog.about.sections.splice(Number(btn.dataset.delAbout), 1);
+      renderMirror();
+    });
+
+    document.getElementById("addSlotBtn").addEventListener("click", () => {
+      if (!Object.prototype.hasOwnProperty.call(PAGE_META, activePage)) return;
+      syncFormToCatalog();
+      const page = catalog.pages[activePage];
+      if (page.slots.length >= MAX_SLOTS_PER_PAGE) {
+        setStatus(`Maximum ${MAX_SLOTS_PER_PAGE} slots per page reached.`, "warn");
+        return;
+      }
+      const nextNum = page.slots.length + 1;
+      page.slots.push({
+        slot: nextNum,
+        asset: `${nextNum}${page.prefix}.jpg`,
+        version: "1",
+        labelEn: `Slot ${nextNum}`,
+        labelUr: `سلاٹ ${nextNum}`,
+        descEn: "",
+        descUr: "",
+        moq: "50",
+        turnaround: "3–5 days",
+        featured: false,
+        tiers: [{ qty: 50, pricePkr: 0 }]
+      });
+      renderMirror();
+    });
+
+    document.getElementById("secondaryGrid").addEventListener("click", (e) => {
+      if (!Object.prototype.hasOwnProperty.call(PAGE_META, activePage)) return;
+      const page = catalog.pages[activePage];
+
+      const moveBtn = e.target.closest("[data-move-slot]");
+      if (moveBtn) {
         syncFormToCatalog();
-        catalog.about.sections.splice(Number(btn.dataset.delAbout), 1);
-        renderAll();
-      });
+        const idx = Number(moveBtn.dataset.moveSlot);
+        const dir = Number(moveBtn.dataset.dir);
+        const target = idx + dir;
+        if (target < 0 || target >= page.slots.length) return;
+        const [item] = page.slots.splice(idx, 1);
+        page.slots.splice(target, 0, item);
+        reindexPageSlots(activePage);
+        renderMirror();
+        return;
+      }
 
-      document.getElementById("addSlotBtn").addEventListener("click", () => {
-        if (!Object.prototype.hasOwnProperty.call(PAGE_META, activeTab)) return;
+      const delBtn = e.target.closest("[data-del-slot]");
+      if (delBtn) {
         syncFormToCatalog();
-        const page = catalog.pages[activeTab];
-        if (page.slots.length >= MAX_SLOTS_PER_PAGE) {
-          setStatus(`Maximum ${MAX_SLOTS_PER_PAGE} slots per page reached.`, "warn");
-          return;
-        }
-        const nextNum = page.slots.length + 1;
-        page.slots.push({
-          slot: nextNum,
-          asset: `${nextNum}${page.prefix}.jpg`,
-          version: "1",
-          labelEn: `Slot ${nextNum}`,
-          labelUr: `سلاٹ ${nextNum}`,
-          descEn: "",
-          descUr: "",
-          moq: "50",
-          turnaround: "3–5 days",
-          featured: false,
-          tiers: [{ qty: 50, pricePkr: 0 }]
-        });
-        renderAll();
-      });
+        const idx = Number(delBtn.dataset.delSlot);
+        const removed = page.slots[idx];
+        if (removed?.asset && removed.asset !== "hero.jpg") pendingAssetDeletes.add(removed.asset);
+        page.slots.splice(idx, 1);
+        reindexPageSlots(activePage);
+        renderMirror();
+      }
+    });
 
-      document.getElementById("slotsList").addEventListener("click", (e) => {
-        if (!Object.prototype.hasOwnProperty.call(PAGE_META, activeTab)) return;
-        const page = catalog.pages[activeTab];
+    document.getElementById("secondaryGrid").addEventListener("change", async (e) => {
+      const fileInput = e.target.closest("[data-slot-file]");
+      if (!fileInput || !fileInput.files?.[0]) return;
+      syncFormToCatalog();
+      const idx = Number(fileInput.dataset.slotFile);
+      const page = catalog.pages[activePage];
+      const slot = page.slots[idx];
+      if (!slot) return;
+      const assetName = slot.asset || `${idx + 1}${page.prefix}.jpg`;
+      if (assetName === "hero.jpg") { setStatus("hero.jpg is locked.", "err"); return; }
 
-        const moveBtn = e.target.closest("[data-move-slot]");
-        if (moveBtn) {
-          syncFormToCatalog();
-          const idx = Number(moveBtn.dataset.moveSlot);
-          const dir = Number(moveBtn.dataset.dir);
-          const target = idx + dir;
-          if (target < 0 || target >= page.slots.length) return;
-          const [item] = page.slots.splice(idx, 1);
-          page.slots.splice(target, 0, item);
-          reindexPageSlots(activeTab);
-          renderAll();
-          return;
-        }
-
-        const delBtn = e.target.closest("[data-del-slot]");
-        if (delBtn) {
-          syncFormToCatalog();
-          const idx = Number(delBtn.dataset.delSlot);
-          const removed = page.slots[idx];
-          if (removed?.asset && removed.asset !== "hero.jpg") pendingAssetDeletes.add(removed.asset);
-          page.slots.splice(idx, 1);
-          reindexPageSlots(activeTab);
-          renderAll();
-        }
-      });
-
-      document.getElementById("slotsList").addEventListener("change", async (e) => {
-        const fileInput = e.target.closest("[data-slot-file]");
-        if (!fileInput || !fileInput.files?.[0]) return;
-        syncFormToCatalog();
-        const idx = Number(fileInput.dataset.slotFile);
-        const page = catalog.pages[activeTab];
-        const slot = page.slots[idx];
-        if (!slot) return;
-        const assetName = slot.asset || `${idx + 1}${page.prefix}.jpg`;
-        if (assetName === "hero.jpg") { setStatus("hero.jpg is locked.", "err"); return; }
-
-        try {
-          const { base64, dataUrl } = await compressImageToJpegBase64(fileInput.files[0]);
-          slot.version = String(Number(slot.version || "1") + 1);
-          pendingAssetUploads[assetName] = { base64, dataUrl, pageId: activeTab, slotIndex: idx };
-          pendingAssetDeletes.delete(assetName);
-          setStatus(`Staged compressed JPEG for ${assetName} (v${slot.version}). Click Publish Changes.`, "ok");
-          renderAll();
-        } catch (err) {
-          setStatus(`Image compression failed: ${err.message}`, "err");
-        }
-      });
-
-      document.getElementById("applyRawBtn").addEventListener("click", () => {
-        try {
-          const parsed = JSON.parse(document.getElementById("rawJsonArea").value);
-          catalog = normalizeCatalog(parsed);
-          setStatus("Applied JSON preview to admin state.", "ok");
-          renderAll();
-        } catch (err) {
-          setStatus(`Invalid JSON: ${err.message}`, "err");
-        }
-      });
-    }
-
-    wireEvents();
+      try {
+        const { base64, dataUrl } = await compressImageToJpegBase64(fileInput.files[0]);
+        slot.version = String(Number(slot.version || "1") + 1);
+        pendingAssetUploads[assetName] = { base64, dataUrl, pageId: activePage, slotIndex: idx };
+        pendingAssetDeletes.delete(assetName);
+        setStatus(`Staged compressed JPEG for ${assetName} (v${slot.version}). Click Publish Changes.`, "ok");
+        renderMirror();
+      } catch (err) {
+        setStatus(`Image compression failed: ${err.message}`, "err");
+      }
+    });
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         document.getElementById("gateView").classList.add("hidden");
         document.getElementById("topbar").classList.remove("hidden");
+        document.getElementById("patBar").classList.remove("hidden");
         document.getElementById("adminView").classList.remove("hidden");
         document.getElementById("patInput").value = getPat();
         await loadCatalogFromRepo();
       } else {
         document.getElementById("topbar").classList.add("hidden");
+        document.getElementById("patBar").classList.add("hidden");
         document.getElementById("adminView").classList.add("hidden");
         document.getElementById("gateView").classList.remove("hidden");
       }
