@@ -1,105 +1,72 @@
 {
-  "release": {
-    "owner": "KAKAKHEL-screen-printing",
-    "repo": "KAKAKHEL-",
-    "tag": "media-live"
-  },
-  "hero": {
-    "asset": "hero.jpg",
-    "version": "1"
-  },
   "shop": {
     "nameEn": "KAKAKHEL Screen Printing",
     "nameUr": "کاکاخیل اسکرین پرنٹنگ",
-    "address": "Makanbagh, Mingora, Swat",
-    "hours": "9:00 AM – 8:00 PM",
-    "currency": "PKR",
-    "whatsappNumbers": ["+923313544552"]
+    "taglineEn": "Industrial screen printing, packaging & signage in Swat",
+    "taglineUr": "سوات میں اسکرین پرنٹنگ، پیکیجنگ اور سائنیج",
+    "addressEn": "Makanbagh, Mingora, Swat",
+    "addressUr": "مٹہ چوک / مکان باغ، مینگورہ، سوات",
+    "hoursEn": "Sat–Thu, 9:00 AM – 8:00 PM",
+    "hoursUr": "ہفتہ تا جمعرات، صبح 9 تا رات 8 بجے",
+    "whatsappNumbers": ["923313544552"],
+    "whatsappTemplateEn": "Assalam-o-Alaikum KAKAKHEL, I want a quote for {item} (Qty: {qty}).",
+    "whatsappTemplateUr": "السلام علیکم کاکاخیل، مجھے {item} کا کوٹیشن چاہیے (تعداد: {qty})۔"
   },
-  "categories": [
-    {
-      "id": "fabric-prints",
-      "titleEn": "Fabric Prints",
-      "titleUr": "فیبرک پرنٹس",
-      "items": [
-        {
-          "id": "fab-01",
-          "nameEn": "Plastisol T-Shirt Bulk Run",
-          "nameUr": "پلاسٹیسول ٹی شرٹ بلک پرنٹ",
-          "featured": true,
-          "asset": "fabric-01.webp",
-          "version": "1",
-          "moq": 50,
-          "turnaround": "3–5 days",
-          "tiers": [
-            { "qty": 50, "pricePkr": 550 },
-            { "qty": 200, "pricePkr": 420 }
-          ]
-        }
+  "release": {
+    "owner": "KAKAKHEL-screen-printing",
+    "repo": "KAKAKHEL-",
+    "tag": "media-live",
+    "maxSlotsPerPage": 100
+  },
+  "hero": {
+    "asset": "hero.jpg",
+    "version": "1",
+    "locked": true
+  },
+  "nav": {
+    "homeEn": "Home", "homeUr": "ہوم",
+    "fabricEn": "Fabric", "fabricUr": "فیبرک",
+    "packagingEn": "Packaging", "packagingUr": "پیکیجنگ",
+    "specialtyEn": "Specialty", "specialtyUr": "اسپیشلٹی",
+    "billboardsEn": "Billboards", "billboardsUr": "بل بورڈز",
+    "aboutEn": "About", "aboutUr": "ہمارے بارے میں"
+  },
+  "about": {
+    "titleEn": "About KAKAKHEL Screen Printing",
+    "titleUr": "کاکاخیل اسکرین پرنٹنگ کے بارے میں",
+    "sections": [
+      {
+        "id": "heritage",
+        "headingEn": "Workshop & Craft",
+        "headingUr": "ورکشاپ اور کاریگری",
+        "bodyEn": "Serving Mingora and Swat with repeatable screen runs, durable inks, and clear MOQs.",
+        "bodyUr": "مینگورہ اور سوات میں معیاری اسکرین پرنٹنگ اور واضح کم از کم آرڈر۔"
+      },
+      {
+        "id": "standards",
+        "headingEn": "Turnaround & Dispatch",
+        "headingUr": "وقت اور ترسیل",
+        "bodyEn": "Proof approval before press, batch QC, and direct WhatsApp coordination.",
+        "bodyUr": "پرنٹ سے پہلے پروف، کوالٹی چیک اور براہِ راست واٹس ایپ رابطہ۔"
+      }
+    ]
+  },
+  "pages": {
+    "home": {
+      "prefix": "homepage",
+      "headingEn": "Signature Runs",
+      "headingUr": "نمایاں کام",
+      "slots": [
+        { "slot": 1, "asset": "1homepage.jpg", "version": "1", "labelEn": "Signature Tee Run", "labelUr": "نمایاں ٹی شرٹ", "descEn": "Combed cotton plastisol print", "descUr": "پائیدار پلاسٹیسول پرنٹ", "moq": "50", "turnaround": "3–5 days", "featured": true, "tiers": [{ "qty": 50, "pricePkr": 550 }] },
+        { "slot": 2, "asset": "2homepage.jpg", "version": "1", "labelEn": "Retail Carry Bags", "labelUr": "ریٹیل شاپنگ بیگ", "descEn": "Heavy-gauge printed bags", "descUr": "مضبوط پرنٹڈ بیگز", "moq": "500", "turnaround": "4–6 days", "featured": true, "tiers": [{ "qty": 500, "pricePkr": 42 }] },
+        { "slot": 3, "asset": "3homepage.jpg", "version": "1", "labelEn": "Labels & Stickers", "labelUr": "لیبلز اور اسٹیکرز", "descEn": "Die-cut brand tags", "descUr": "برانڈ ٹیگز اور اسٹیکرز", "moq": "200", "turnaround": "2–4 days", "featured": true, "tiers": [{ "qty": 200, "pricePkr": 85 }] },
+        { "slot": 4, "asset": "4homepage.jpg", "version": "1", "labelEn": "Shop Fascia Flex", "labelUr": "شاپ فاسیا فلیکس", "descEn": "Weather-sealed signage", "descUr": "موسم سے محفوظ سائن بورڈ", "moq": "1", "turnaround": "2–3 days", "featured": false, "tiers": [{ "qty": 1, "pricePkr": 3500 }] },
+        { "slot": 5, "asset": "5homepage.jpg", "version": "1", "labelEn": "Bulk Uniforms", "labelUr": "بلک یونیفارمز", "descEn": "School & staff sets", "descUr": "اسکول اور اسٹاف یونیفارم", "moq": "100", "turnaround": "5–7 days", "featured": false, "tiers": [{ "qty": 100, "pricePkr": 720 }] }
       ]
     },
-    {
-      "id": "packaging-plastics",
-      "titleEn": "Packaging & Plastics",
-      "titleUr": "پیکیجنگ اور پلاسٹک",
-      "items": [
-        {
-          "id": "pkg-01",
-          "nameEn": "Printed Shop Carry Bags",
-          "nameUr": "پرنٹڈ شاپنگ بیگز",
-          "featured": true,
-          "asset": "pkg-01.webp",
-          "version": "1",
-          "moq": 500,
-          "turnaround": "4–6 days",
-          "tiers": [
-            { "qty": 500, "pricePkr": 18 },
-            { "qty": 2000, "pricePkr": 12 }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "specialty-prints",
-      "titleEn": "Specialty Prints",
-      "titleUr": "اسپیشلٹی پرنٹس",
-      "items": [
-        {
-          "id": "spec-01",
-          "nameEn": "Woven & Neck Labels",
-          "nameUr": "نیک اور برانڈ لیبلز",
-          "featured": false,
-          "asset": "spec-01.webp",
-          "version": "1",
-          "moq": 250,
-          "turnaround": "3–5 days",
-          "tiers": [
-            { "qty": 250, "pricePkr": 35 },
-            { "qty": 1000, "pricePkr": 22 }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "billboards",
-      "titleEn": "Billboards",
-      "titleUr": "بل بورڈز",
-      "items": [
-        {
-          "id": "bill-01",
-          "nameEn": "Shop Fascia & Flex Board",
-          "nameUr": "شاپ فاسیا اور فلیکس بورڈ",
-          "featured": true,
-          "asset": "bill-01.webp",
-          "version": "1",
-          "moq": 1,
-          "turnaround": "2–4 days",
-          "tiers": [
-            { "qty": 1, "pricePkr": 8500 },
-            { "qty": 5, "pricePkr": 7200 }
-          ]
-        }
-      ]
-    }
-  ]
+    "fabric-prints": { "prefix": "fabric", "headingEn": "Fabric Prints", "headingUr": "فیبرک پرنٹس", "slots": [] },
+    "packaging-plastics": { "prefix": "packaging", "headingEn": "Packaging & Plastics", "headingUr": "پیکیجنگ اور پلاسٹک", "slots": [] },
+    "specialty-prints": { "prefix": "specialty", "headingEn": "Specialty Prints", "headingUr": "اسپیشلٹی پرنٹس", "slots": [] },
+    "billboards": { "prefix": "billboards", "headingEn": "Billboards & Signage", "headingUr": "بل بورڈز اور سائنیج", "slots": [] }
+  }
 }
