@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KAKAKHEL Admin — Catalog &amp; Media-Live Publisher</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --panel: #ffffff;
+      --ink: #132231;
+      --muted: #5a6b7c;
+      --accent: #0f76c8;
+      --accent-ink: #ffffff;
+      --line: #d6dfe8;
+      --warn-bg: #fff6e6;
+      --warn-border: #e0b35a;
+      --ok-bg: #e9f7ef;
+      --ok-border: #48a868;
+      --err-bg: #fdecec;
+      --err-border: #d9534f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: #0b4f8a;
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar h1 { font-size: 1.08rem; font-weight: 800; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px 80px; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .panel h2 { font-size: 1.05rem; margin-bottom: 12px; color: #0b4f8a; }
+    .lock-card { max-width: 460px; margin: 48px auto; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #e6eef5;
+      color: var(--ink);
+    }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); }
+    .btn.danger { background: #c93b3b; color: #fff; }
+    .btn.ghost { background: rgba(255,255,255,0.16); color: #fff; border-color: rgba(255,255,255,0.35); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #0b4f8a; color: #fff; border-color: #0b4f8a; }
+    .slot-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fafcfe;
+    }
+    .slot-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .slot-thumb {
+      width: 96px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #e6eef5;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      background: #e4eef7;
+      color: #0b4f8a;
+    }
+    .badge.locked { background: #fff0d6; color: #8a5600; }
+    .badge.dirty { background: #e3f3ff; color: #0a5899; }
+    .status-box {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+    }
+    .status-box.ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .status-box.warn { background: var(--warn-bg); border-color: var(--warn-border); }
+    .status-box.err { background: var(--err-bg); border-color: var(--err-border); }
+    .hidden { display: none !important; }
+    .tier-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+    .tier-row input { width: 130px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <h1>KAKAKHEL Admin Mirror <span class="badge locked">Hero Locked</span></h1>
+    <div class="topbar-actions">
+      <button id="reloadBtn" class="btn ghost" type="button">Reload Catalog</button>
+      <button id="publishBtn" class="btn primary" type="button">Publish Changes</button>
+      <button id="lockBtn" class="btn ghost" type="button">Lock Session</button>
+    </div>
+  </header>
+
+  <section id="gateView" class="container">
+    <div class="panel lock-card">
+      <h2>Passcode &amp; Session PAT</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:12px;">
+        Enter the admin passcode to unlock this session. Your fine-grained PAT (Contents R/W + Actions R/W) stays in <code>sessionStorage</code> only—never written to the repo.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <label>
+          Admin Passcode
+          <input id="passcodeInput" type="password" placeholder="Enter passcode" autocomplete="current-password" />
+        </label>
+        <label>
+          Fine-Grained PAT (Contents R/W + Actions R/W)
+          <input id="patInput" type="password" placeholder="github_pat_..." autocomplete="off" />
+        </label>
+        <button id="unlockBtn" class="btn primary" type="button">Unlock Admin</button>
+        <div id="gateMsg" style="font-size:0.84rem;color:#c93b3b;"></div>
+      </div>
+    </div>
+  </section>
+  <main id="adminView" class="container hidden">
+    <div id="statusBox" class="status-box">Ready.</div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="shop" type="button">Shop &amp; WhatsApp</button>
+      <button class="tab-btn" data-tab="nav" type="button">Nav &amp; About</button>
+      <button class="tab-btn" data-tab="home" type="button">Home Slots</button>
+      <button class="tab-btn" data-tab="fabric-prints" type="button">Fabric Slots</button>
+      <button class="tab-btn" data-tab="packaging-plastics" type="button">Packaging Slots</button>
+      <button class="tab-btn" data-tab="specialty-prints" type="button">Specialty Slots</button>
+      <button class="tab-btn" data-tab="billboards" type="button">Billboards Slots</button>
+      <button class="tab-btn" data-tab="raw" type="button">JSON Preview</button>
+    </div>
+
+    <section class="panel" style="border-color:var(--warn-border);background:var(--warn-bg);">
+      <div class="slot-head">
+        <div>
+          <h2 style="margin-bottom:2px;">Hero Media <span class="badge locked">LOCKED</span></h2>
+          <div style="font-size:0.84rem;color:#6e4704;">
+            <code>hero.jpg</code> on <code>media-live</code> is excluded from admin edits and never overwritten by publish or delete actions.
+          </div>
+        </div>
+        <span id="heroVersionBadge" class="badge">v1</span>
+      </div>
+    </section>
+
+    <section id="tab-shop" class="panel">
+      <h2>Shop Details &amp; WhatsApp Templates (EN / اردو)</h2>
+      <div class="grid-2">
+        <label>Shop Name (EN)<input id="shopNameEn" type="text" /></label>
+        <label>Shop Name (اردو)<input id="shopNameUr" type="text" dir="rtl" /></label>
+        <label>Tagline (EN)<input id="shopTaglineEn" type="text" /></label>
+        <label>Tagline (اردو)<input id="shopTaglineUr" type="text" dir="rtl" /></label>
+        <label>Address (EN)<input id="shopAddressEn" type="text" /></label>
+        <label>Address (اردو)<input id="shopAddressUr" type="text" dir="rtl" /></label>
+        <label>Hours (EN)<input id="shopHoursEn" type="text" /></label>
+        <label>Hours (اردو)<input id="shopHoursUr" type="text" dir="rtl" /></label>
+        <label>WhatsApp Numbers (comma-separated)<input id="shopWaNums" type="text" /></label>
+        <label>Repo Owner / Repo / Release Tag
+          <div class="tier-row" style="margin-top:0;">
+            <input id="relOwner" type="text" style="flex:1;" placeholder="owner" />
+            <input id="relRepo" type="text" style="flex:1;" placeholder="repo" />
+            <input id="relTag" type="text" style="width:120px;" placeholder="media-live" />
+          </div>
+        </label>
+        <label>WhatsApp Template (EN)<textarea id="waTplEn"></textarea></label>
+        <label>WhatsApp Template (اردو)<textarea id="waTplUr" dir="rtl"></textarea></label>
+      </div>
+    </section>
+
+    <section id="tab-nav" class="panel hidden">
+      <h2>Navigation Labels (EN / اردو)</h2>
+      <div class="grid-3" id="navFields"></div>
+
+      <h2 style="margin-top:22px;">About Page Sections (EN / اردو)</h2>
+      <div id="aboutSectionsList"></div>
+      <button id="addAboutSectionBtn" class="btn" type="button">+ Add About Section</button>
+    </section>
+
+    <section id="tab-slots" class="panel hidden">
+      <div class="slot-head">
+        <h2 id="slotsHeading" style="margin:0;">Page Slots</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <span id="slotCountBadge" class="badge">0 / 100 slots</span>
+          <button id="addSlotBtn" class="btn primary" type="button">+ Add Slot</button>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:14px;">
+        <label>Page Heading (EN)<input id="pageHeadingEn" type="text" /></label>
+        <label>Page Heading (اردو)<input id="pageHeadingUr" type="text" dir="rtl" /></label>
+      </div>
+      <div id="slotsList"></div>
+    </section>
+
+    <section id="tab-raw" class="panel hidden">
+      <h2>Live <code>data/catalog.json</code> Preview</h2>
+      <textarea id="rawJsonArea" style="min-height:360px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.82rem;"></textarea>
+      <div style="margin-top:10px;display:flex;gap:8px;">
+        <button id="applyRawBtn" class="btn" type="button">Apply JSON to State</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    const PASSCODE_SHA256 = ""; // Optional: set SHA-256 hex if you want a client check; leave empty to allow any non-empty passcode
+    const MAX_SLOTS_PER_PAGE = 100;
+    const PAGE_META = {
+      "home": { prefix: "homepage", titleEn: "Home", titleUr: "ہوم" },
+      "fabric-prints": { prefix: "fabric", titleEn: "Fabric Prints", titleUr: "فیبرک پرنٹس" },
+      "packaging-plastics": { prefix: "packaging", titleEn: "Packaging & Plastics", titleUr: "پیکیجنگ اور پلاسٹک" },
+      "specialty-prints": { prefix: "specialty", titleEn: "Specialty Prints", titleUr: "اسپیشلٹی پرنٹس" },
+      "billboards": { prefix: "billboards", titleEn: "Billboards & Signage", titleUr: "بل بورڈز اور سائنیج" }
+    };
+    const NAV_KEYS = [
+      ["homeEn", "Home (EN)"], ["homeUr", "Home (اردو)"],
+      ["fabricEn", "Fabric (EN)"], ["fabricUr", "Fabric (اردو)"],
+      ["packagingEn", "Packaging (EN)"], ["packagingUr", "Packaging (اردو)"],
+      ["specialtyEn", "Specialty (EN)"], ["specialtyUr", "Specialty (اردو)"],
+      ["billboardsEn", "Billboards (EN)"], ["billboardsUr", "Billboards (اردو)"],
+      ["aboutEn", "About (EN)"], ["aboutUr", "About (اردو)"]
+    ];
+
+    let catalog = null;
+    let activeTab = "shop";
+    let pendingAssetUploads = {}; // assetName -> { base64, pageId, slotIndex }
+    let pendingAssetDeletes = new Set();
+
+    function setStatus(msg, kind = "") {
+      const box = document.getElementById("statusBox");
+      box.className = "status-box" + (kind ? ` ${kind}` : "");
+      box.textContent = msg;
+    }
+
+    function esc(v = "") {
+      return String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    }
+
+    function getPat() {
+      return sessionStorage.getItem("kakakhel_pat") || "";
+    }
+
+    function enforceHeroLock(data) {
+      data.hero = {
+        asset: "hero.jpg",
+        version: String(data.hero?.version || "1"),
+        locked: true
+      };
+      return data;
+    }
+
+    function normalizeCatalog(raw) {
+      const base = raw && typeof raw === "object" ? structuredClone(raw) : {};
+      base.shop = base.shop || {};
+      base.shop.whatsappNumbers = Array.isArray(base.shop.whatsappNumbers) && base.shop.whatsappNumbers.length
+        ? base.shop.whatsappNumbers : ["923313544552"];
+      base.release = {
+        owner: base.release?.owner || "KAKAKHEL-screen-printing",
+        repo: base.release?.repo || "KAKAKHEL-",
+        tag: base.release?.tag || "media-live",
+        maxSlotsPerPage: MAX_SLOTS_PER_PAGE
+      };
+      base.nav = base.nav || {};
+      base.about = base.about || { titleEn: "About KAKAKHEL Screen Printing", titleUr: "کاکاخیل اسکرین پرنٹنگ کے بارے میں", sections: [] };
+      base.about.sections = Array.isArray(base.about.sections) ? base.about.sections : [];
+      base.pages = base.pages || {};
+      Object.entries(PAGE_META).forEach(([pageId, meta]) => {
+        const p = base.pages[pageId] || {};
+        p.prefix = p.prefix || meta.prefix;
+        p.headingEn = p.headingEn || meta.titleEn;
+        p.headingUr = p.headingUr || meta.titleUr;
+        p.slots = Array.isArray(p.slots) ? p.slots.slice(0, MAX_SLOTS_PER_PAGE) : [];
+        base.pages[pageId] = p;
+      });
+      return enforceHeroLock(base);
+    }
+
+    async function loadCatalogFromRepo() {
+      const pat = getPat();
+      const { owner, repo } = catalog?.release || { owner: "KAKAKHEL-screen-printing", repo: "KAKAKHEL-" };
+      try {
+        if (pat) {
+          const res = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/data/catalog.json?ref=main`, {
+            headers: { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" }
+          });
+          if (res.ok) {
+            const json = await res.json();
+            const decoded = atob(String(json.content || "").replace(/\n/g, ""));
+            catalog = normalizeCatalog(JSON.parse(decoded));
+            pendingAssetUploads = {};
+            pendingAssetDeletes.clear();
+            setStatus("Loaded latest data/catalog.json from GitHub.", "ok");
+            renderAll();
+            return;
+          }
+        }
+        const res = await fetch("./data/catalog.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        catalog = normalizeCatalog(await res.json());
+        setStatus("Loaded ./data/catalog.json (no-store).", "ok");
+      } catch (err) {
+        catalog = normalizeCatalog({});
+        setStatus(`Using starter catalog (${err.message}).`, "warn");
+      }
+      renderAll();
+    }
+
+    function releaseUrl(asset, ver = "1") {
+      const { owner, repo, tag } = catalog.release;
+      return `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases/download/${encodeURIComponent(tag)}/${encodeURIComponent(asset)}?v=${encodeURIComponent(ver)}`;
+    }
+
+    function compressImageToJpegBase64(file, maxDim = 1400, quality = 0.84) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            const base64 = dataUrl.split(",")[1] || "";
+            resolve({ base64, dataUrl });
+          };
+          img.onerror = () => reject(new Error("Invalid image file"));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error("Failed to read file"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderShopTab() {
+      const s = catalog.shop;
+      document.getElementById("heroVersionBadge").textContent = `v${catalog.hero.version}`;
+      document.getElementById("shopNameEn").value = s.nameEn || "";
+      document.getElementById("shopNameUr").value = s.nameUr || "";
+      document.getElementById("shopTaglineEn").value = s.taglineEn || "";
+      document.getElementById("shopTaglineUr").value = s.taglineUr || "";
+      document.getElementById("shopAddressEn").value = s.addressEn || "";
+      document.getElementById("shopAddressUr").value = s.addressUr || "";
+      document.getElementById("shopHoursEn").value = s.hoursEn || "";
+      document.getElementById("shopHoursUr").value = s.hoursUr || "";
+      document.getElementById("shopWaNums").value = (s.whatsappNumbers || []).join(", ");
+      document.getElementById("waTplEn").value = s.whatsappTemplateEn || "";
+      document.getElementById("waTplUr").value = s.whatsappTemplateUr || "";
+      document.getElementById("relOwner").value = catalog.release.owner;
+      document.getElementById("relRepo").value = catalog.release.repo;
+      document.getElementById("relTag").value = catalog.release.tag;
+    }
+
+    function renderNavAndAboutTab() {
+      const navWrap = document.getElementById("navFields");
+      navWrap.innerHTML = NAV_KEYS.map(([key, label]) => {
+        const isUr = key.endsWith("Ur");
+        return `<label>${esc(label)}<input data-nav-key="${key}" type="text" ${isUr ? 'dir="rtl"' : ""} value="${esc(catalog.nav[key] || "")}" /></label>`;
+      }).join("");
+
+      const aboutWrap = document.getElementById("aboutSectionsList");
+      aboutWrap.innerHTML = catalog.about.sections.map((sec, idx) => `
+        <div class="slot-card">
+          <div class="slot-head">
+            <strong>Section ${idx + 1}</strong>
+            <button class="btn danger" type="button" data-del-about="${idx}">Remove</button>
+          </div>
+          <div class="grid-2">
+            <label>Heading (EN)<input data-about-idx="${idx}" data-about-field="headingEn" value="${esc(sec.headingEn || "")}" /></label>
+            <label>Heading (اردو)<input data-about-idx="${idx}" data-about-field="headingUr" dir="rtl" value="${esc(sec.headingUr || "")}" /></label>
+            <label>Body (EN)<textarea data-about-idx="${idx}" data-about-field="bodyEn">${esc(sec.bodyEn || "")}</textarea></label>
+            <label>Body (اردو)<textarea data-about-idx="${idx}" data-about-field="bodyUr" dir="rtl">${esc(sec.bodyUr || "")}</textarea></label>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderSlotsTab(pageId) {
+      const page = catalog.pages[pageId];
+      const meta = PAGE_META[pageId];
+      document.getElementById("slotsHeading").textContent = `${meta.titleEn} Slots`;
+      document.getElementById("slotCountBadge").textContent = `${page.slots.length} / ${MAX_SLOTS_PER_PAGE} slots`;
+      document.getElementById("pageHeadingEn").value = page.headingEn || "";
+      document.getElementById("pageHeadingUr").value = page.headingUr || "";
+
+      const list = document.getElementById("slotsList");
+      list.innerHTML = page.slots.map((slot, i) => {
+        const assetName = slot.asset || `${i + 1}${page.prefix}.jpg`;
+        const staged = pendingAssetUploads[assetName];
+        const previewSrc = staged ? staged.dataUrl : releaseUrl(assetName, slot.version || "1");
+        const firstTier = (slot.tiers && slot.tiers[0]) || { qty: 50, pricePkr: 0 };
+        return `
+          <div class="slot-card">
+            <div class="slot-head">
+              <div style="display:flex;gap:10px;align-items:center;">
+                <img class="slot-thumb" src="${esc(previewSrc)}" alt="${esc(assetName)}" />
+                <div>
+                  <strong>Slot #${i + 1}</strong> <code>${esc(assetName)}</code>
+                  ${staged ? '<span class="badge dirty">Staged Image</span>' : ''}
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn" type="button" data-move-slot="${i}" data-dir="-1">↑</button>
+                <button class="btn" type="button" data-move-slot="${i}" data-dir="1">↓</button>
+                <label class="btn" style="flex-direction:row;align-items:center;color:var(--ink);cursor:pointer;">
+                  Replace Image
+                  <input type="file" accept="image/*" class="hidden" data-slot-file="${i}" />
+                </label>
+                <button class="btn danger" type="button" data-del-slot="${i}">Delete</button>
+              </div>
+            </div>
+            <div class="grid-3">
+              <label>Label (EN)<input data-slot-idx="${i}" data-slot-field="labelEn" value="${esc(slot.labelEn || "")}" /></label>
+              <label>Label (اردو)<input data-slot-idx="${i}" data-slot-field="labelUr" dir="rtl" value="${esc(slot.labelUr || "")}" /></label>
+              <label>MOQ<input data-slot-idx="${i}" data-slot-field="moq" value="${esc(slot.moq ?? "")}" /></label>
+              <label>Turnaround<input data-slot-idx="${i}" data-slot-field="turnaround" value="${esc(slot.turnaround || "")}" /></label>
+              <label>Tier 1 Qty<input type="number" data-tier-idx="${i}" data-tier-field="qty" value="${esc(firstTier.qty ?? 50)}" /></label>
+              <label>Tier 1 Price (PKR)<input type="number" data-tier-idx="${i}" data-tier-field="pricePkr" value="${esc(firstTier.pricePkr ?? 0)}" /></label>
+              <label>Desc (EN)<input data-slot-idx="${i}" data-slot-field="descEn" value="${esc(slot.descEn || "")}" /></label>
+              <label>Desc (اردو)<input data-slot-idx="${i}" data-slot-field="descUr" dir="rtl" value="${esc(slot.descUr || "")}" /></label>
+              <label style="flex-direction:row;align-items:center;gap:8px;padding-top:20px;">
+                <input type="checkbox" style="width:auto;" data-slot-idx="${i}" data-slot-field="featured" ${slot.featured ? "checked" : ""} />
+                Featured on Home
+              </label>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderShopTab();
+      renderNavAndAboutTab();
+      const isSlotTab = Object.prototype.hasOwnProperty.call(PAGE_META, activeTab);
+      document.getElementById("tab-shop").classList.toggle("hidden", activeTab !== "shop");
+      document.getElementById("tab-nav").classList.toggle("hidden", activeTab !== "nav");
+      document.getElementById("tab-slots").classList.toggle("hidden", !isSlotTab);
+      document.getElementById("tab-raw").classList.toggle("hidden", activeTab !== "raw");
+      if (isSlotTab) renderSlotsTab(activeTab);
+      if (activeTab === "raw") {
+        document.getElementById("rawJsonArea").value = JSON.stringify(enforceHeroLock(catalog), null, 2);
+      }
+    }
+  </script>
+  <script>
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function syncFormToCatalog() {
+      if (!catalog) return;
+      const s = catalog.shop;
+      s.nameEn = document.getElementById("shopNameEn").value.trim();
+      s.nameUr = document.getElementById("shopNameUr").value.trim();
+      s.taglineEn = document.getElementById("shopTaglineEn").value.trim();
+      s.taglineUr = document.getElementById("shopTaglineUr").value.trim();
+      s.addressEn = document.getElementById("shopAddressEn").value.trim();
+      s.addressUr = document.getElementById("shopAddressUr").value.trim();
+      s.hoursEn = document.getElementById("shopHoursEn").value.trim();
+      s.hoursUr = document.getElementById("shopHoursUr").value.trim();
+      s.whatsappNumbers = document.getElementById("shopWaNums").value.split(",").map((x) => x.trim()).filter(Boolean);
+      s.whatsappTemplateEn = document.getElementById("waTplEn").value;
+      s.whatsappTemplateUr = document.getElementById("waTplUr").value;
+
+      catalog.release.owner = document.getElementById("relOwner").value.trim() || "KAKAKHEL-screen-printing";
+      catalog.release.repo = document.getElementById("relRepo").value.trim() || "KAKAKHEL-";
+      catalog.release.tag = document.getElementById("relTag").value.trim() || "media-live";
+
+      document.querySelectorAll("[data-nav-key]").forEach((el) => {
+        catalog.nav[el.dataset.navKey] = el.value;
+      });
+
+      document.querySelectorAll("[data-about-idx]").forEach((el) => {
+        const idx = Number(el.dataset.aboutIdx);
+        const field = el.dataset.aboutField;
+        if (catalog.about.sections[idx]) catalog.about.sections[idx][field] = el.value;
+      });
+
+      if (Object.prototype.hasOwnProperty.call(PAGE_META, activeTab)) {
+        const page = catalog.pages[activeTab];
+        page.headingEn = document.getElementById("pageHeadingEn").value;
+        page.headingUr = document.getElementById("pageHeadingUr").value;
+
+        document.querySelectorAll("[data-slot-idx]").forEach((el) => {
+          const idx = Number(el.dataset.slotIdx);
+          const field = el.dataset.slotField;
+          const slot = page.slots[idx];
+          if (!slot) return;
+          slot[field] = el.type === "checkbox" ? el.checked : el.value;
+        });
+
+        document.querySelectorAll("[data-tier-idx]").forEach((el) => {
+          const idx = Number(el.dataset.tierIdx);
+          const field = el.dataset.tierField;
+          const slot = page.slots[idx];
+          if (!slot) return;
+          slot.tiers = Array.isArray(slot.tiers) && slot.tiers.length ? slot.tiers : [{ qty: 50, pricePkr: 0 }];
+          slot.tiers[0][field] = Number(el.value || 0);
+        });
+      }
+
+      enforceHeroLock(catalog);
+    }
+
+    function reindexPageSlots(pageId) {
+      const page = catalog.pages[pageId];
+      page.slots.forEach((slot, i) => {
+        slot.slot = i + 1;
+        slot.asset = `${i + 1}${page.prefix}.jpg`;
+        if (!slot.version) slot.version = "1";
+      });
+    }
+
+    async function commitCatalogOnly(pat, catalogJsonStr) {
+      const { owner, repo } = catalog.release;
+      const base = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/data/catalog.json`;
+      const headers = { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" };
+
+      const getRes = await fetch(`${base}?ref=main`, { headers });
+      if (!getRes.ok) throw new Error(`Failed reading catalog SHA (${getRes.status})`);
+      const current = await getRes.json();
+
+      const b64 = btoa(unescape(encodeURIComponent(catalogJsonStr)));
+      const putRes = await fetch(base, {
+        method: "PUT",
+        headers: { ...headers, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: "chore(catalog): update catalog via admin.html",
+          content: b64,
+          sha: current.sha,
+          branch: "main"
+        })
+      });
+      if (!putRes.ok) throw new Error(`Catalog commit failed (${putRes.status})`);
+    }
+
+    async function dispatchReleasePublish(pat, payload) {
+      const { owner, repo } = catalog.release;
+      const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/workflows/release-publish.yml/dispatches`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${pat}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ ref: "main", inputs: payload })
+      });
+      if (!res.ok) throw new Error(`Workflow dispatch failed (${res.status})`);
+    }
+
+    async function publishChanges() {
+      const pat = getPat();
+      if (!pat) {
+        setStatus("Missing session PAT. Unlock again with a fine-grained PAT.", "err");
+        return;
+      }
+      syncFormToCatalog();
+      const catalogJsonStr = JSON.stringify(catalog, null, 2) + "\n";
+      const uploads = Object.entries(pendingAssetUploads).filter(([name]) => name !== "hero.jpg");
+      const deletes = [...pendingAssetDeletes].filter((name) => name !== "hero.jpg");
+
+      try {
+        if (!uploads.length && !deletes.length) {
+          setStatus("Text/pricing/layout only detected — committing data/catalog.json to repo...", "warn");
+          await commitCatalogOnly(pat, catalogJsonStr);
+          setStatus("Published data/catalog.json to main. Pages workflow will deploy shortly.", "ok");
+          return;
+        }
+
+        setStatus(`Media changes detected (${uploads.length} upload(s), ${deletes.length} delete(s)) — dispatching release-publish.yml...`, "warn");
+        if (uploads.length) {
+          for (let i = 0; i < uploads.length; i++) {
+            const [assetName, info] = uploads[i];
+            await dispatchReleasePublish(pat, {
+              catalog_json: catalogJsonStr,
+              asset_name: assetName,
+              asset_base64: info.base64,
+              delete_assets_json: i === 0 ? JSON.stringify(deletes) : "[]"
+            });
+          }
+        } else {
+          await dispatchReleasePublish(pat, {
+            catalog_json: catalogJsonStr,
+            asset_name: "",
+            asset_base64: "",
+            delete_assets_json: JSON.stringify(deletes)
+          });
+        }
+        pendingAssetUploads = {};
+        pendingAssetDeletes.clear();
+        setStatus("Dispatched release-publish.yml (media-live synced + data/catalog.json committed).", "ok");
+      } catch (err) {
+        setStatus(`Publish error: ${err.message}`, "err");
+      }
+    }
+
+    function wireEvents() {
+      document.getElementById("unlockBtn").addEventListener("click", async () => {
+        const pass = document.getElementById("passcodeInput").value;
+        const pat = document.getElementById("patInput").value.trim();
+        const msg = document.getElementById("gateMsg");
+        if (!pass) { msg.textContent = "Enter the admin passcode."; return; }
+        if (PASSCODE_SHA256) {
+          const digest = await sha256Hex(pass);
+          if (digest !== PASSCODE_SHA256.toLowerCase()) { msg.textContent = "Invalid passcode."; return; }
+        }
+        if (pat) sessionStorage.setItem("kakakhel_pat", pat);
+        msg.textContent = "";
+        document.getElementById("gateView").classList.add("hidden");
+        document.getElementById("adminView").classList.remove("hidden");
+        await loadCatalogFromRepo();
+      });
+
+      document.getElementById("lockBtn").addEventListener("click", () => {
+        sessionStorage.removeItem("kakakhel_pat");
+        document.getElementById("adminView").classList.add("hidden");
+        document.getElementById("gateView").classList.remove("hidden");
+      });
+
+      document.getElementById("reloadBtn").addEventListener("click", () => loadCatalogFromRepo());
+      document.getElementById("publishBtn").addEventListener("click", () => publishChanges());
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          syncFormToCatalog();
+          activeTab = btn.dataset.tab;
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          renderAll();
+        });
+      });
+
+      document.getElementById("addAboutSectionBtn").addEventListener("click", () => {
+        syncFormToCatalog();
+        catalog.about.sections.push({ id: `sec-${Date.now()}`, headingEn: "", headingUr: "", bodyEn: "", bodyUr: "" });
+        renderAll();
+      });
+
+      document.getElementById("aboutSectionsList").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del-about]");
+        if (!btn) return;
+        syncFormToCatalog();
+        catalog.about.sections.splice(Number(btn.dataset.delAbout), 1);
+        renderAll();
+      });
+
+      document.getElementById("addSlotBtn").addEventListener("click", () => {
+        if (!Object.prototype.hasOwnProperty.call(PAGE_META, activeTab)) return;
+        syncFormToCatalog();
+        const page = catalog.pages[activeTab];
+        if (page.slots.length >= MAX_SLOTS_PER_PAGE) {
+          setStatus(`Maximum ${MAX_SLOTS_PER_PAGE} slots per page reached.`, "warn");
+          return;
+        }
+        const nextNum = page.slots.length + 1;
+        page.slots.push({
+          slot: nextNum,
+          asset: `${nextNum}${page.prefix}.jpg`,
+          version: "1",
+          labelEn: `Slot ${nextNum}`,
+          labelUr: `سلاٹ ${nextNum}`,
+          descEn: "",
+          descUr: "",
+          moq: "50",
+          turnaround: "3–5 days",
+          featured: false,
+          tiers: [{ qty: 50, pricePkr: 0 }]
+        });
+        renderAll();
+      });
+
+      document.getElementById("slotsList").addEventListener("click", (e) => {
+        if (!Object.prototype.hasOwnProperty.call(PAGE_META, activeTab)) return;
+        const page = catalog.pages[activeTab];
+
+        const moveBtn = e.target.closest("[data-move-slot]");
+        if (moveBtn) {
+          syncFormToCatalog();
+          const idx = Number(moveBtn.dataset.moveSlot);
+          const dir = Number(moveBtn.dataset.dir);
+          const target = idx + dir;
+          if (target < 0 || target >= page.slots.length) return;
+          const [item] = page.slots.splice(idx, 1);
+          page.slots.splice(target, 0, item);
+          reindexPageSlots(activeTab);
+          renderAll();
+          return;
+        }
+
+        const delBtn = e.target.closest("[data-del-slot]");
+        if (delBtn) {
+          syncFormToCatalog();
+          const idx = Number(delBtn.dataset.delSlot);
+          const removed = page.slots[idx];
+          if (removed?.asset && removed.asset !== "hero.jpg") pendingAssetDeletes.add(removed.asset);
+          page.slots.splice(idx, 1);
+          reindexPageSlots(activeTab);
+          renderAll();
+        }
+      });
+
+      document.getElementById("slotsList").addEventListener("change", async (e) => {
+        const fileInput = e.target.closest("[data-slot-file]");
+        if (!fileInput || !fileInput.files?.[0]) return;
+        syncFormToCatalog();
+        const idx = Number(fileInput.dataset.slotFile);
+        const page = catalog.pages[activeTab];
+        const slot = page.slots[idx];
+        if (!slot) return;
+        const assetName = slot.asset || `${idx + 1}${page.prefix}.jpg`;
+        if (assetName === "hero.jpg") { setStatus("hero.jpg is locked.", "err"); return; }
+
+        try {
+          const { base64, dataUrl } = await compressImageToJpegBase64(fileInput.files[0]);
+          slot.version = String(Number(slot.version || "1") + 1);
+          pendingAssetUploads[assetName] = { base64, dataUrl, pageId: activeTab, slotIndex: idx };
+          pendingAssetDeletes.delete(assetName);
+          setStatus(`Staged compressed JPEG for ${assetName} (v${slot.version}). Click Publish Changes.`, "ok");
+          renderAll();
+        } catch (err) {
+          setStatus(`Image compression failed: ${err.message}`, "err");
+        }
+      });
+
+      document.getElementById("applyRawBtn").addEventListener("click", () => {
+        try {
+          const parsed = JSON.parse(document.getElementById("rawJsonArea").value);
+          catalog = normalizeCatalog(parsed);
+          setStatus("Applied JSON preview to admin state.", "ok");
+          renderAll();
+        } catch (err) {
+          setStatus(`Invalid JSON: ${err.message}`, "err");
+        }
+      });
+    }
+
+    wireEvents();
+    if (getPat()) {
+      document.getElementById("gateView").classList.add("hidden");
+      document.getElementById("adminView").classList.remove("hidden");
+      loadCatalogFromRepo();
+    }
+  </script>
+</body>
+</html>
