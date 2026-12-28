@@ -273,23 +273,32 @@
     }
 
     function applyHeroAsset(releaseCfg, heroCfg) {
-      const asset = heroCfg?.asset || "hero.jpg";
       const ver = heroCfg?.version || "1";
-      const url = releaseImgUrl(releaseCfg || { owner: "KAKAKHEL-screen-printing", repo: "KAKAKHEL-", tag: "media-live" }, asset, ver);
+      const url = releaseImgUrl(releaseCfg || { owner: "KAKAKHEL-screen-printing", repo: "KAKAKHEL-", tag: "media-live" }, "hero.jpg", ver);
       document.getElementById("heroStage").style.setProperty("--hero-img", `url("${url}")`);
     }
 
     function applyLanguage() {
       const dict = I18N[lang];
+      const nav = catalogData?.nav || {};
+      const shop = catalogData?.shop || {};
       document.documentElement.lang = lang === "ur" ? "ur" : "en";
       document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (!dict[key]) return;
+        let val = dict[key];
+        if (key === "navHome" && (nav.homeEn || nav.homeUr)) val = lang === "ur" ? (nav.homeUr || val) : (nav.homeEn || val);
+        if (key === "navFabric" && (nav.fabricEn || nav.fabricUr)) val = lang === "ur" ? (nav.fabricUr || val) : (nav.fabricEn || val);
+        if (key === "navPkg" && (nav.packagingEn || nav.packagingUr)) val = lang === "ur" ? (nav.packagingUr || val) : (nav.packagingEn || val);
+        if (key === "navSpec" && (nav.specialtyEn || nav.specialtyUr)) val = lang === "ur" ? (nav.specialtyUr || val) : (nav.specialtyEn || val);
+        if (key === "navBill" && (nav.billboardsEn || nav.billboardsUr)) val = lang === "ur" ? (nav.billboardsUr || val) : (nav.billboardsEn || val);
+        if (key === "navAbout" && (nav.aboutEn || nav.aboutUr)) val = lang === "ur" ? (nav.aboutUr || val) : (nav.aboutEn || val);
+        if (key === "heroSub" && (shop.taglineEn || shop.taglineUr)) val = lang === "ur" ? (shop.taglineUr || val) : (shop.taglineEn || val);
+        if (!val) return;
         if (key === "heroTitle" || key === "scopeP1" || key === "scopeP2") {
-          el.innerHTML = dict[key].replace(/\n/g, "<br />");
+          el.innerHTML = val.replace(/\n/g, "<br />");
         } else {
-          el.textContent = dict[key];
+          el.textContent = val;
         }
       });
       document.getElementById("langToggle").textContent = dict.toggleLabel;
@@ -298,13 +307,33 @@
 
     function renderShopDetails() {
       const shop = catalogData?.shop || {};
+      const about = catalogData?.about || {};
       const phone = (shop.whatsappNumbers && shop.whatsappNumbers[0]) || "923313544552";
       const msg = "Assalam-o-Alaikum KAKAKHEL Screen Printing, I need a print quote.";
       document.getElementById("headerWa").href = waLink(phone, msg);
       document.getElementById("inlineWa").href = waLink(phone, msg);
-      if (shop.address) document.getElementById("shopAddress").textContent = shop.address;
-      if (shop.hours) document.getElementById("shopHours").textContent = shop.hours;
+
+      const addr = lang === "ur" ? (shop.addressUr || shop.address) : (shop.addressEn || shop.address);
+      const hrs = lang === "ur" ? (shop.hoursUr || shop.hours) : (shop.hoursEn || shop.hours);
+      if (addr) document.getElementById("shopAddress").textContent = addr;
+      if (hrs) document.getElementById("shopHours").textContent = hrs;
       document.getElementById("shopPhone").textContent = `+${String(phone).replace(/\D/g, "")}`;
+
+      const sections = Array.isArray(about.sections) ? about.sections : [];
+      const blocks = document.querySelectorAll(".editorial-block");
+      if (sections[0] && blocks[0]) {
+        const h2 = blocks[0].querySelector("h2");
+        const p1 = blocks[0].querySelectorAll("p")[0];
+        if (h2) h2.textContent = lang === "ur" ? (sections[0].headingUr || h2.textContent) : (sections[0].headingEn || h2.textContent);
+        if (p1) p1.textContent = lang === "ur" ? (sections[0].bodyUr || p1.textContent) : (sections[0].bodyEn || p1.textContent);
+      }
+      if (sections[1] && blocks[2]) {
+        const h2 = blocks[2].querySelector("h2");
+        const p1 = blocks[2].querySelectorAll("p")[0];
+        if (h2) h2.textContent = lang === "ur" ? (sections[1].headingUr || h2.textContent) : (sections[1].headingEn || h2.textContent);
+        if (p1) p1.textContent = lang === "ur" ? (sections[1].bodyUr || p1.textContent) : (sections[1].bodyEn || p1.textContent);
+      }
+
       applyHeroAsset(catalogData?.release || null, catalogData?.hero);
     }
 
