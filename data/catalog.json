@@ -1,72 +1,92 @@
 {
-  "shop": {
-    "nameEn": "KAKAKHEL Screen Printing",
-    "nameUr": "کاکاخیل اسکرین پرنٹنگ",
-    "taglineEn": "Industrial screen printing, packaging & signage in Swat",
-    "taglineUr": "سوات میں اسکرین پرنٹنگ، پیکیجنگ اور سائنیج",
-    "addressEn": "Makanbagh, Mingora, Swat",
-    "addressUr": "مٹہ چوک / مکان باغ، مینگورہ، سوات",
-    "hoursEn": "Sat–Thu, 9:00 AM – 8:00 PM",
-    "hoursUr": "ہفتہ تا جمعرات، صبح 9 تا رات 8 بجے",
-    "whatsappNumbers": ["923313544552"],
-    "whatsappTemplateEn": "Assalam-o-Alaikum KAKAKHEL, I want a quote for {item} (Qty: {qty}).",
-    "whatsappTemplateUr": "السلام علیکم کاکاخیل، مجھے {item} کا کوٹیشن چاہیے (تعداد: {qty})۔"
-  },
   "release": {
     "owner": "KAKAKHEL-screen-printing",
     "repo": "KAKAKHEL-",
-    "tag": "media-live",
-    "maxSlotsPerPage": 100
+    "tag": "media-live"
   },
   "hero": {
     "asset": "hero.jpg",
     "version": "1",
     "locked": true
   },
+  "shop": {
+    "nameEn": "KAKAKHEL Screen Printing",
+    "nameUr": "کاکاخیل اسکرین پرنٹنگ",
+    "logoAsset": "klogo.jpg",
+    "logoVersion": "1",
+    "taglineEn": "Custom fabric runs, printed bags, labels, and shop fascia boards in Mingora, Swat. Check MOQs and PKR tiers, then finalize artwork and proofs directly on WhatsApp.",
+    "taglineUr": "مینگورہ، سوات میں بلک کپڑے، پرنٹڈ بیگز، لیبلز اور فلیکس بورڈز۔ MOQ اور PKR قیمتیں دیکھیں اور واٹس ایپ پر آرڈر کریں۔",
+    "addressEn": "Makanbagh, Mingora, Swat",
+    "addressUr": "مکان باغ، مینگورہ، سوات",
+    "hoursEn": "9:00 AM – 8:00 PM",
+    "hoursUr": "صبح 9:00 تا رات 8:00 بجے",
+    "whatsappNumbers": [
+      "923313544552",
+      "923349336332",
+      "923159336332"
+    ]
+  },
   "nav": {
-    "homeEn": "Home", "homeUr": "ہوم",
-    "fabricEn": "Fabric", "fabricUr": "فیبرک",
-    "packagingEn": "Packaging", "packagingUr": "پیکیجنگ",
-    "specialtyEn": "Specialty", "specialtyUr": "اسپیشلٹی",
-    "billboardsEn": "Billboards", "billboardsUr": "بل بورڈز",
-    "aboutEn": "About", "aboutUr": "ہمارے بارے میں"
+    "homeEn": "Home",
+    "homeUr": "ہوم",
+    "fabricEn": "Fabric Prints",
+    "fabricUr": "فیبرک پرنٹس",
+    "packagingEn": "Packaging",
+    "packagingUr": "پیکیجنگ",
+    "specialtyEn": "Specialty",
+    "specialtyUr": "اسپیشلٹی",
+    "billboardsEn": "Billboards",
+    "billboardsUr": "بل بورڈز",
+    "aboutEn": "About",
+    "aboutUr": "تعارف"
   },
   "about": {
-    "titleEn": "About KAKAKHEL Screen Printing",
-    "titleUr": "کاکاخیل اسکرین پرنٹنگ کے بارے میں",
     "sections": [
       {
-        "id": "heritage",
-        "headingEn": "Workshop & Craft",
-        "headingUr": "ورکشاپ اور کاریگری",
-        "bodyEn": "Serving Mingora and Swat with repeatable screen runs, durable inks, and clear MOQs.",
-        "bodyUr": "مینگورہ اور سوات میں معیاری اسکرین پرنٹنگ اور واضح کم از کم آرڈر۔"
+        "headingEn": "Mingora Screen Printing",
+        "headingUr": "مینگورہ اسکرین پرنٹنگ",
+        "bodyEn": "KAKAKHEL focuses on dependable screen-printed production where edge sharpness, ink coverage, and batch consistency matter more than catalog noise. From seasonal garment runs to retail carry bags, every job is scoped around practical quantities and clear PKR tiers.",
+        "bodyUr": "کاکاخیل کا زور مضبوط سیاہی، صاف کناروں اور ہر بیچ میں یکسانیت پر ہے۔ کپڑوں کے سیزنل آرڈرز سے لے کر شاپنگ بیگز تک ہر کام واضح MOQ اور PKR ریٹس کے مطابق طے کیا جاتا ہے۔"
       },
       {
-        "id": "standards",
-        "headingEn": "Turnaround & Dispatch",
-        "headingUr": "وقت اور ترسیل",
-        "bodyEn": "Proof approval before press, batch QC, and direct WhatsApp coordination.",
-        "bodyUr": "پرنٹ سے پہلے پروف، کوالٹی چیک اور براہِ راست واٹس ایپ رابطہ۔"
+        "headingEn": "What We Print",
+        "headingUr": "ہم کیا پرنٹ کرتے ہیں",
+        "bodyEn": "Fabric Prints cover T-shirts, hoodies, fleece, and institutional uniforms calibrated for wash durability. Packaging & Plastics address printed shopping bags, pouches, and retail wraps. Specialty Prints handle neck labels, stickers, decals, and hang tags, while Billboards cover shop fascia boards, flex banners, and large-format outdoor signage.",
+        "bodyUr": "فیبرک پرنٹس میں ٹی شرٹس، ہوڈیز، فلیس اور یونیفارمز شامل ہیں۔ پیکیجنگ اور پلاسٹک میں شاپنگ بیگز اور پاؤچز، اسپیشلٹی پرنٹس میں لیبلز، اسٹیکرز اور ٹیگز، جبکہ بل بورڈز میں شاپ فاسیا اور فلیکس بینرز شامل ہیں۔"
+      },
+      {
+        "headingEn": "Direct WhatsApp Handoff",
+        "headingUr": "براہِ راست واٹس ایپ رابطہ",
+        "bodyEn": "Select a category and MOQ tier from the catalog, then open WhatsApp with your run details pre-filled. Proofs, color adjustments, and dispatch notes are confirmed in one thread.",
+        "bodyUr": "کیٹلاگ سے کیٹیگری اور MOQ دیکھیں اور واٹس ایپ پر پروف، رنگ اور ڈلیوری کی حتمی منظوری دیں۔"
       }
     ]
   },
   "pages": {
     "home": {
-      "prefix": "homepage",
-      "headingEn": "Signature Runs",
-      "headingUr": "نمایاں کام",
-      "slots": [
-        { "slot": 1, "asset": "1homepage.jpg", "version": "1", "labelEn": "Signature Tee Run", "labelUr": "نمایاں ٹی شرٹ", "descEn": "Combed cotton plastisol print", "descUr": "پائیدار پلاسٹیسول پرنٹ", "moq": "50", "turnaround": "3–5 days", "featured": true, "tiers": [{ "qty": 50, "pricePkr": 550 }] },
-        { "slot": 2, "asset": "2homepage.jpg", "version": "1", "labelEn": "Retail Carry Bags", "labelUr": "ریٹیل شاپنگ بیگ", "descEn": "Heavy-gauge printed bags", "descUr": "مضبوط پرنٹڈ بیگز", "moq": "500", "turnaround": "4–6 days", "featured": true, "tiers": [{ "qty": 500, "pricePkr": 42 }] },
-        { "slot": 3, "asset": "3homepage.jpg", "version": "1", "labelEn": "Labels & Stickers", "labelUr": "لیبلز اور اسٹیکرز", "descEn": "Die-cut brand tags", "descUr": "برانڈ ٹیگز اور اسٹیکرز", "moq": "200", "turnaround": "2–4 days", "featured": true, "tiers": [{ "qty": 200, "pricePkr": 85 }] },
-        { "slot": 4, "asset": "4homepage.jpg", "version": "1", "labelEn": "Shop Fascia Flex", "labelUr": "شاپ فاسیا فلیکس", "descEn": "Weather-sealed signage", "descUr": "موسم سے محفوظ سائن بورڈ", "moq": "1", "turnaround": "2–3 days", "featured": false, "tiers": [{ "qty": 1, "pricePkr": 3500 }] },
-        { "slot": 5, "asset": "5homepage.jpg", "version": "1", "labelEn": "Bulk Uniforms", "labelUr": "بلک یونیفارمز", "descEn": "School & staff sets", "descUr": "اسکول اور اسٹاف یونیفارم", "moq": "100", "turnaround": "5–7 days", "featured": false, "tiers": [{ "qty": 100, "pricePkr": 720 }] }
-      ]
+      "headingEn": "Home",
+      "headingUr": "ہوم",
+      "slots": []
     },
-    "fabric-prints": { "prefix": "fabric", "headingEn": "Fabric Prints", "headingUr": "فیبرک پرنٹس", "slots": [] },
-    "packaging-plastics": { "prefix": "packaging", "headingEn": "Packaging & Plastics", "headingUr": "پیکیجنگ اور پلاسٹک", "slots": [] },
-    "specialty-prints": { "prefix": "specialty", "headingEn": "Specialty Prints", "headingUr": "اسپیشلٹی پرنٹس", "slots": [] },
-    "billboards": { "prefix": "billboards", "headingEn": "Billboards & Signage", "headingUr": "بل بورڈز اور سائنیج", "slots": [] }
+    "fabric-prints": {
+      "headingEn": "Fabric Prints",
+      "headingUr": "فیبرک پرنٹس",
+      "slots": []
+    },
+    "packaging-plastics": {
+      "headingEn": "Packaging & Plastics",
+      "headingUr": "پیکیجنگ اور پلاسٹک",
+      "slots": []
+    },
+    "specialty-prints": {
+      "headingEn": "Specialty Prints",
+      "headingUr": "اسپیشلٹی پرنٹس",
+      "slots": []
+    },
+    "billboards": {
+      "headingEn": "Billboards",
+      "headingUr": "بل بورڈز",
+      "slots": []
+    }
   }
 }
