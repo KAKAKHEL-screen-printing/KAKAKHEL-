@@ -273,6 +273,7 @@
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         let val = dict[key];
+        if (key === "brand" && (shop.nameEn || shop.nameUr)) val = lang === "ur" ? (shop.nameUr || val) : (shop.nameEn || val);
         if (key === "navHome" && (nav.homeEn || nav.homeUr)) val = lang === "ur" ? (nav.homeUr || val) : (nav.homeEn || val);
         if (key === "navFabric" && (nav.fabricEn || nav.fabricUr)) val = lang === "ur" ? (nav.fabricUr || val) : (nav.fabricEn || val);
         if (key === "navPkg" && (nav.packagingEn || nav.packagingUr)) val = lang === "ur" ? (nav.packagingUr || val) : (nav.packagingEn || val);
@@ -287,7 +288,6 @@
       document.getElementById("langToggle").textContent = dict.toggleLabel;
       renderAll();
     }
-
     function renderAll() {
       const dict = I18N[lang];
       const shop = catalogData?.shop || {};
@@ -353,7 +353,7 @@
         const title = lang === "ur" ? (item.nameUr || item.nameEn) : item.nameEn;
         const img = releaseImgUrl(releaseCfg, item.asset, item.version);
         const minPrice = item.tiers?.[0]?.pricePkr;
-        const priceText = minPrice ? `PKR ${Number(minPrice).toLocaleString()} / unit` : "Quote on WhatsApp";
+        const priceText = minPrice ? `PKR ${Number(minPrice).toLocaleString("en-PK")} / unit` : "Quote on WhatsApp";
         const msg = `Assalam-o-Alaikum KAKAKHEL, quote for ${item.nameEn} (${catLabel}), MOQ ${item.moq || "-"}, turnaround ${item.turnaround || "-"}.`;
         return `
           <article class="card">
