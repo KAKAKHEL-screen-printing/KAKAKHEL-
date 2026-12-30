@@ -31,14 +31,20 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-publish-${{ inputs.release_tag || 'media-live' }}
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
-      - name: Guard locked hero.jpg asset
+      - name: Guard locked hero.jpg and sanitize asset_name
         env:
           ASSET_NAME: ${{ inputs.asset_name }}
           DELETE_ASSETS_JSON: ${{ inputs.delete_assets_json }}
@@ -48,11 +54,24 @@ jobs:
             echo "Refusing to overwrite locked hero.jpg"
             exit 1
           fi
+          if [ -n "${ASSET_NAME}" ]; then
+            case "${ASSET_NAME}" in
+              */*|*..* ) echo "Invalid asset_name: ${ASSET_NAME}"; exit 1 ;;
+            esac
+          fi
           node -e '
             const list = JSON.parse(process.env.DELETE_ASSETS_JSON || "[]");
             if (!Array.isArray(list)) throw new Error("delete_assets_json must be an array");
             if (list.includes("hero.jpg")) throw new Error("Refusing to delete locked hero.jpg");
           '
+
+      - name: Verify release exists
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_ASSET_TOKEN || github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag || 'media-live' }}
+        run: |
+          set -euo pipefail
+          gh release view "${RELEASE_TAG}" >/dev/null
 
       - name: Delete old/removed release assets first
         env:
@@ -72,7 +91,12 @@ jobs:
           ')
           for name in "${TO_DELETE[@]}"; do
             echo "Deleting release asset if present: ${name}"
-            gh release delete-asset "${RELEASE_TAG}" "${name}" --yes 2>/dev/null || true
+            if ! gh release delete-asset "${RELEASE_TAG}" "${name}" --yes 2>/tmp/del.err; then
+              if ! grep -qiE "not found|404" /tmp/del.err; then
+                cat /tmp/del.err >&2
+                exit 1
+              fi
+            fi
           done
 
       - name: Upload replacement release asset
@@ -84,8 +108,10 @@ jobs:
           ASSET_BASE64: ${{ inputs.asset_base64 }}
         run: |
           set -euo pipefail
-          printf '%s' "${ASSET_BASE64}" | tr -d '\n\r ' | base64 -d > "/tmp/${ASSET_NAME}"
-          gh release upload "${RELEASE_TAG}" "/tmp/${ASSET_NAME}" --clobber
+          OUT="/tmp/${ASSET_NAME}"
+          printf '%s' "${ASSET_BASE64}" | tr -d '\n\r ' | base64 -d > "${OUT}"
+          test -s "${OUT}"
+          gh release upload "${RELEASE_TAG}" "${OUT}" --clobber
 
       - name: Update data/catalog.json
         if: ${{ inputs.catalog_json != '' }}
@@ -110,4 +136,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/catalog.json
           git commit -m "${COMMIT_MESSAGE}"
-          git push
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; rebasing on origin/main..."
+            git pull --rebase origin main
+          done
+          exit 1
