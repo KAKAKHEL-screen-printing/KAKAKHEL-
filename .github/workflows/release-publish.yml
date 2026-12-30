@@ -5,18 +5,22 @@ on:
     inputs:
       release_tag:
         description: "Target GitHub Release tag"
-        required: true
+        required: false
         default: "media-live"
       asset_name:
         description: "Asset filename to swap (e.g. klogo.jpg; leave blank for catalog-only)"
         required: false
         default: ""
-      asset_url:
-        description: "Optional temporary/staging URL or artifact reference (avoid large base64)"
+      asset_base64:
+        description: "Base64-encoded JPEG bytes for asset_name (optional)"
         required: false
         default: ""
+      delete_assets_json:
+        description: "JSON array of asset filenames to delete from the release before upload"
+        required: false
+        default: "[]"
       catalog_json:
-        description: "Minified data/catalog.json content (optional if already updated)"
+        description: "data/catalog.json content to commit"
         required: false
         default: ""
       commit_message:
@@ -37,23 +41,52 @@ jobs:
       - name: Guard locked hero.jpg asset
         env:
           ASSET_NAME: ${{ inputs.asset_name }}
-        run: |
-          if [ "${ASSET_NAME}" = "hero.jpg" ]; then
-            echo "Refusing to overwrite locked hero.jpg via release-publish.yml"
-            exit 1
-          fi
-
-      - name: Swap release asset on media-live
-        if: ${{ inputs.asset_name != '' && inputs.asset_url != '' }}
-        env:
-          GH_TOKEN: ${{ secrets.RELEASE_ASSET_TOKEN || secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
-          ASSET_NAME: ${{ inputs.asset_name }}
-          ASSET_URL: ${{ inputs.asset_url }}
+          DELETE_ASSETS_JSON: ${{ inputs.delete_assets_json }}
         run: |
           set -euo pipefail
-          curl -fsSL "$ASSET_URL" -o "/tmp/${ASSET_NAME}"
-          gh release upload "$RELEASE_TAG" "/tmp/${ASSET_NAME}" --clobber
+          if [ "${ASSET_NAME}" = "hero.jpg" ]; then
+            echo "Refusing to overwrite locked hero.jpg"
+            exit 1
+          fi
+          node -e '
+            const raw = process.env.DELETE_ASSETS_JSON || "[]";
+            const list = JSON.parse(raw);
+            if (!Array.isArray(list)) throw new Error("delete_assets_json must be an array");
+            if (list.includes("hero.jpg")) throw new Error("Refusing to delete locked hero.jpg");
+          '
+
+      - name: Delete old/removed release assets first
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_ASSET_TOKEN || github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag || 'media-live' }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+          DELETE_ASSETS_JSON: ${{ inputs.delete_assets_json || '[]' }}
+        run: |
+          set -euo pipefail
+          mapfile -t TO_DELETE < <(node -e '
+            const list = JSON.parse(process.env.DELETE_ASSETS_JSON || "[]");
+            const asset = (process.env.ASSET_NAME || "").trim();
+            const set = new Set(list.filter(Boolean));
+            if (asset) set.add(asset);
+            set.delete("hero.jpg");
+            for (const name of set) console.log(name);
+          ')
+          for name in "${TO_DELETE[@]}"; do
+            echo "Deleting release asset if present: ${name}"
+            gh release delete-asset "${RELEASE_TAG}" "${name}" --yes 2>/dev/null || true
+          done
+
+      - name: Upload replacement release asset
+        if: ${{ inputs.asset_name != '' && inputs.asset_base64 != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_ASSET_TOKEN || github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag || 'media-live' }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+          ASSET_BASE64: ${{ inputs.asset_base64 }}
+        run: |
+          set -euo pipefail
+          printf '%s' "${ASSET_BASE64}" | tr -d '\n\r ' | base64 -d > "/tmp/${ASSET_NAME}"
+          gh release upload "${RELEASE_TAG}" "/tmp/${ASSET_NAME}" --clobber
 
       - name: Update data/catalog.json
         if: ${{ inputs.catalog_json != '' }}
@@ -62,12 +95,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p data
-          printf '%s\n' "$CATALOG_JSON" > data/catalog.json
+          printf '%s\n' "${CATALOG_JSON}" > data/catalog.json
           node -e "JSON.parse(require('fs').readFileSync('data/catalog.json', 'utf8'));"
 
       - name: Commit and push catalog changes
         env:
-          COMMIT_MESSAGE: ${{ inputs.commit_message }}
+          COMMIT_MESSAGE: ${{ inputs.commit_message || 'chore(catalog): publish admin updates' }}
         run: |
           set -euo pipefail
           if git diff --quiet -- data/catalog.json; then
@@ -77,5 +110,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/catalog.json
-          git commit -m "$COMMIT_MESSAGE"
+          git commit -m "${COMMIT_MESSAGE}"
           git push
