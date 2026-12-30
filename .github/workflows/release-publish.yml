@@ -1,27 +1,28 @@
-name: Publish Catalog & Media-Live Slots
+name: Release Publish
 
 on:
   workflow_dispatch:
     inputs:
-      catalog_json:
-        description: "Updated data/catalog.json content"
+      release_tag:
+        description: "Target GitHub Release tag"
         required: true
-        type: string
+        default: "media-live"
       asset_name:
-        description: "Target fixed slot filename on media-live (optional)"
+        description: "Asset filename to swap (e.g. klogo.jpg; leave blank for catalog-only)"
         required: false
-        type: string
         default: ""
-      asset_base64:
-        description: "Compressed JPEG base64 payload for asset_name (optional)"
+      asset_url:
+        description: "Optional temporary/staging URL or artifact reference (avoid large base64)"
         required: false
-        type: string
         default: ""
-      delete_assets_json:
-        description: "JSON array of slot filenames to delete from media-live"
+      catalog_json:
+        description: "Minified data/catalog.json content (optional if already updated)"
         required: false
-        type: string
-        default: "[]"
+        default: ""
+      commit_message:
+        description: "Commit message for catalog update"
+        required: false
+        default: "chore(catalog): publish admin updates"
 
 permissions:
   contents: write
@@ -30,72 +31,51 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.RELEASE_ASSET_TOKEN }}
 
-      - name: Sync media-live release slots
+      - name: Guard locked hero.jpg asset
         env:
-          GH_TOKEN: ${{ secrets.RELEASE_ASSET_TOKEN }}
-          REPO: ${{ github.repository }}
           ASSET_NAME: ${{ inputs.asset_name }}
-          ASSET_B64: ${{ inputs.asset_base64 }}
-          DELETE_ASSETS_JSON: ${{ inputs.delete_assets_json }}
         run: |
-          set -euo pipefail
-          if [ "$ASSET_NAME" = "hero.jpg" ]; then
-            echo "hero.jpg is locked and cannot be overwritten."
+          if [ "${ASSET_NAME}" = "hero.jpg" ]; then
+            echo "Refusing to overwrite locked hero.jpg via release-publish.yml"
             exit 1
           fi
 
-          RELEASE_JSON=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" \
-            "https://api.github.com/repos/${REPO}/releases/tags/media-live")
-          UPLOAD_URL=$(echo "$RELEASE_JSON" | jq -r '.upload_url' | sed 's/{?name,label}//')
+      - name: Swap release asset on media-live
+        if: ${{ inputs.asset_name != '' && inputs.asset_url != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_ASSET_TOKEN || secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          ASSET_NAME: ${{ inputs.asset_name }}
+          ASSET_URL: ${{ inputs.asset_url }}
+        run: |
+          set -euo pipefail
+          curl -fsSL "$ASSET_URL" -o "/tmp/${ASSET_NAME}"
+          gh release upload "$RELEASE_TAG" "/tmp/${ASSET_NAME}" --clobber
 
-          for name in $(echo "$DELETE_ASSETS_JSON" | jq -r '.[]? // empty'); do
-            [ "$name" = "hero.jpg" ] && continue
-            ASSET_ID=$(echo "$RELEASE_JSON" | jq -r --arg n "$name" '.assets[] | select(.name == $n) | .id' | head -n1)
-            if [ -n "$ASSET_ID" ]; then
-              curl -fsSL -X DELETE -H "Authorization: Bearer ${GH_TOKEN}" \
-                "https://api.github.com/repos/${REPO}/releases/assets/${ASSET_ID}"
-            fi
-          done
-
-          if [ -n "$ASSET_NAME" ] && [ -n "$ASSET_B64" ]; then
-            echo "$ASSET_B64" | base64 -d > /tmp/slot-upload.jpg
-            EXISTING_ID=$(echo "$RELEASE_JSON" | jq -r --arg n "$ASSET_NAME" '.assets[] | select(.name == $n) | .id' | head -n1)
-            if [ -n "$EXISTING_ID" ]; then
-              curl -fsSL -X DELETE -H "Authorization: Bearer ${GH_TOKEN}" \
-                "https://api.github.com/repos/${REPO}/releases/assets/${EXISTING_ID}"
-            fi
-            curl -fsSL -X POST \
-              -H "Authorization: Bearer ${GH_TOKEN}" \
-              -H "Content-Type: image/jpeg" \
-              --data-binary @/tmp/slot-upload.jpg \
-              "${UPLOAD_URL}?name=${ASSET_NAME}"
-          fi
-
-      - name: Write data/catalog.json and commit
+      - name: Update data/catalog.json
+        if: ${{ inputs.catalog_json != '' }}
         env:
           CATALOG_JSON: ${{ inputs.catalog_json }}
         run: |
           set -euo pipefail
           mkdir -p data
-          node -e '
-            const fs = require("fs");
-            const parsed = JSON.parse(process.env.CATALOG_JSON);
-            parsed.hero = parsed.hero || {};
-            parsed.hero.asset = "hero.jpg";
-            parsed.hero.locked = true;
-            fs.writeFileSync("data/catalog.json", JSON.stringify(parsed, null, 2) + "\n", "utf8");
-          '
-          git config user.name "kakakhel-publish-bot"
-          git config user.email "kakakhel-publish-bot@users.noreply.github.com"
-          git add data/catalog.json
-          if git diff --staged --quiet; then
-            echo "No catalog changes."
+          printf '%s\n' "$CATALOG_JSON" > data/catalog.json
+          node -e "JSON.parse(require('fs').readFileSync('data/catalog.json', 'utf8'));"
+
+      - name: Commit and push catalog changes
+        env:
+          COMMIT_MESSAGE: ${{ inputs.commit_message }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- data/catalog.json; then
+            echo "No catalog changes to commit."
             exit 0
           fi
-          git commit -m "chore(catalog): publish editable catalog & slot updates"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/catalog.json
+          git commit -m "$COMMIT_MESSAGE"
           git push
