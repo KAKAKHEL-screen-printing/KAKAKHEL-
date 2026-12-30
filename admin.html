@@ -6,217 +6,225 @@
   <title>KAKAKHEL Screen Printing — Admin</title>
   <style>
     :root {
-      --bg: #f4f6f8;
-      --surface: #ffffff;
+      --sky-top: #0b6ec2;
+      --paper: #f4f6f8;
+      --card: #ffffff;
       --ink: #132231;
       --muted: #5a6b7c;
-      --brand: #0b6ec2;
-      --brand-2: #0f76c8;
-      --line: #d8e2ec;
-      --ring: rgba(15, 118, 200, 0.28);
+      --accent: #0f76c8;
+      --border: rgba(255, 255, 255, 0.28);
+      --line: #dce3ea;
+      --ring: rgba(15, 118, 200, 0.32);
       --danger: #c93b3b;
       --ok: #1f7a4c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: var(--bg);
+      background: var(--paper);
       color: var(--ink);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
+      line-height: 1.55;
     }
+    a { color: inherit; text-decoration: none; }
     .hidden { display: none !important; }
 
-    /* Clean login gate (only shown before sign-in) */
-    .gate-wrap {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px 16px;
+    /* Top publish status sign (appears on publish success or failure) */
+    .top-publish-sign {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      z-index: 60;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.02em;
+      color: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.9s ease, transform 0.35s ease, box-shadow 0.35s ease;
+      box-shadow: 0 10px 28px rgba(10, 24, 38, 0.28);
     }
+    .top-publish-sign.show { opacity: 1; }
+    .top-publish-sign.ok {
+      background: #198754;
+      box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.35), 0 10px 28px rgba(25, 135, 84, 0.45);
+    }
+    .top-publish-sign.err {
+      background: #c93b3b;
+      box-shadow: 0 0 0 3px rgba(201, 59, 59, 0.35), 0 10px 28px rgba(201, 59, 59, 0.45);
+    }
+
+    /* Clean login gate */
+    .gate-wrap { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
     .gate-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 12px 32px rgba(19, 34, 49, 0.08);
+      width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 24px; box-shadow: 0 12px 32px rgba(19, 34, 49, 0.08);
     }
-    .gate-card h1 { font-size: 1.25rem; color: var(--brand); margin-bottom: 4px; }
+    .gate-card h1 { font-size: 1.25rem; color: var(--sky-top); margin-bottom: 4px; }
     .gate-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
     .gate-form { display: flex; flex-direction: column; gap: 12px; }
     .gate-form label { display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; font-weight: 700; color: var(--muted); }
-    .gate-form input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font: inherit;
-      color: var(--ink);
-    }
-    .gate-btn {
-      padding: 10px 14px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--brand-2);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .gate-form input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; color: var(--ink); }
+    .gate-btn { padding: 10px 14px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
     .gate-msg { font-size: 0.85rem; color: var(--danger); min-height: 1.2em; }
 
-    /* Storefront mirror header & nav */
+    /* Exact storefront hero & nav mirror */
     .hero-stage {
       position: relative;
       min-height: 540px;
-      color: #fff;
       background:
-        linear-gradient(180deg, rgba(10, 24, 38, 0.72) 0%, rgba(10, 24, 38, 0.52) 55%, rgba(10, 24, 38, 0.82) 100%),
-        var(--hero-bg, #0d2b45) center / cover no-repeat;
-      display: flex;
-      align-items: stretch;
+        linear-gradient(180deg, rgba(10, 96, 173, 0.72) 0%, rgba(18, 118, 198, 0.25) 42%, rgba(9, 44, 78, 0.65) 100%),
+        var(--hero-img, url("https://github.com/KAKAKHEL-screen-printing/KAKAKHEL-/releases/download/media-live/hero.jpg?v=1")) center / cover no-repeat;
+      color: #fff;
+      padding: 22px 16px 44px;
+      overflow: hidden;
     }
-    .hero-inner {
-      width: 100%;
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 20px 16px 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
+    .hero-stage.compact { min-height: 400px; }
+    .hero-inner { max-width: 1040px; margin: 0 auto; position: relative; z-index: 2; }
+
+    .brand-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
     }
-    .brand-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand-mark { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.15rem; }
+    .brand-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .brand-mark { display: flex; align-items: center; gap: 10px; font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; }
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #0d131a;
-      border: 2px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
-      flex-shrink: 0;
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      background: #0d131a; border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28); flex-shrink: 0;
     }
-    .brand-tag { font-size: 0.82rem; color: rgba(255,255,255,0.82); }
+    .brand-tag {
+      font-size: 0.85rem; color: rgba(255, 255, 255, 0.9);
+      padding-left: 12px; border-left: 1px solid var(--border);
+    }
+    html[dir="rtl"] .brand-tag { padding-left: 0; padding-right: 12px; border-left: 0; border-right: 1px solid var(--border); }
     .top-tools { display: flex; gap: 8px; align-items: center; }
     .tool-btn {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
+      background: rgba(255, 255, 255, 0.18); color: #fff;
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
-    .tool-btn.solid { background: var(--brand-2); border-color: transparent; }
+    .tool-btn.solid { background: #fff; color: var(--sky-top); border-color: #fff; }
 
-    .seg-nav { display: flex; flex-wrap: wrap; gap: 6px; background: rgba(10, 24, 38, 0.55); padding: 6px; border-radius: 12px; }
+    .seg-nav {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      background: linear-gradient(180deg, #56a8e2 0%, #2c7ec2 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      overflow-x: auto;
+      margin-bottom: 54px;
+    }
     .seg-nav button {
-      border: 0;
-      background: transparent;
-      color: rgba(255,255,255,0.85);
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
+      border: 0; background: transparent; text-align: center; padding: 12px 10px;
+      font-size: 0.9rem; font-weight: 600; color: #fff;
+      border-right: 1px solid rgba(255, 255, 255, 0.22); white-space: nowrap; cursor: pointer;
     }
-    .seg-nav button.active { background: #fff; color: var(--ink); }
+    .seg-nav button:last-child { border-right: 0; }
+    .seg-nav button.active { background: linear-gradient(180deg, #9ad2f5 0%, #5ba8dc 100%); color: #0c2740; font-weight: 800; }
 
-    .hero-copy { max-width: 680px; }
-    .hero-copy h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.12; margin-bottom: 10px; }
-    .hero-copy p { font-size: 1rem; color: rgba(255,255,255,0.92); margin-bottom: 16px; }
-    .hero-cta { display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--brand-2); color: #fff; font-weight: 700; text-decoration: none; }
+    .hero-copy { max-width: 520px; padding: 18px 0 26px; }
+    .eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.85); margin-bottom: 10px; font-weight: 700; }
+    .hero-copy h1 {
+      font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.12; font-weight: 500;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); margin-bottom: 14px;
+    }
+    .hero-copy p {
+      font-size: 0.95rem; color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); margin-bottom: 22px;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: linear-gradient(180deg, #ffffff 0%, #dce6ef 100%);
+      color: #16324a; font-weight: 700; font-size: 0.9rem;
+      padding: 10px 22px; border-radius: 5px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
 
-    /* Tap-to-edit affordance on mirror elements */
-    [data-tap-edit] { cursor: pointer; transition: box-shadow 0.15s ease, outline-color 0.15s ease; }
-    [data-tap-edit]:hover { outline: 2px dashed rgba(15, 118, 200, 0.65); outline-offset: 2px; }
-    .is-editing { box-shadow: 0 0 0 3px var(--ring); border-radius: 8px; }
+    /* Tap-to-edit affordance */
+    [data-tap-edit] { cursor: pointer; transition: outline-color 0.15s ease; }
+    [data-tap-edit]:hover { outline: 2px dashed rgba(15, 118, 200, 0.75); outline-offset: 2px; }
     .inert-link { pointer-events: none; }
 
-    /* Storefront grids */
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 16px 96px; }
-    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; margin: 12px 0 16px; }
-    .section-head h2 { font-size: 1.3rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+    /* Exact storefront grids & cards */
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 34px 16px 96px; }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin: 28px 0 14px; }
+    .section-head h2 { font-size: 1.35rem; color: var(--ink); }
+    .section-head span { font-size: 0.86rem; color: var(--muted); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column;
     }
-    .card img { width: 100%; height: 185px; object-fit: cover; background: #e6eef5; display: block; }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .card-title { font-weight: 800; font-size: 1rem; }
-    .card-meta { font-size: 0.84rem; color: var(--muted); }
-    .card-price { margin-top: auto; font-weight: 800; color: var(--brand); font-size: 0.96rem; }
+    .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e6eef5; display: block; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .meta { font-size: 0.75rem; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .card-title { font-size: 1.05rem; font-weight: 800; }
+    .specs { font-size: 0.85rem; color: var(--muted); }
+    .price { font-weight: 800; color: var(--ink); margin-top: auto; }
+    .card-btn {
+      margin-top: 6px; display: block; text-align: center; padding: 9px 12px;
+      border-radius: 6px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.88rem;
+    }
 
-    .editorial-sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: grid; gap: 22px; }
-    .editorial-kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand); font-weight: 800; }
-    .detail-lines { list-style: none; display: grid; gap: 8px; }
-    .detail-lines li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+    /* About editorial sheet */
+    .editorial-wrap { max-width: 820px; margin: 0 auto; padding: 14px 0 24px; }
+    .editorial-sheet { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: clamp(24px, 5vw, 52px); }
+    .editorial-block { padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .editorial-block:first-child { padding-top: 0; }
+    .editorial-block:last-child { border-bottom: 0; padding-bottom: 0; }
+    .editorial-kicker { font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .editorial-block h2 { font-size: clamp(1.35rem, 2.5vw, 1.7rem); font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+    .editorial-block p { font-size: 1rem; color: var(--muted); max-width: 66ch; margin-bottom: 12px; }
+    .detail-lines { list-style: none; margin-top: 8px; }
+    .detail-lines li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+    .detail-lines li:last-child { border-bottom: 0; }
+    .detail-label { color: var(--muted); font-weight: 600; }
+    .detail-value { color: var(--ink); font-weight: 700; }
+    .editorial-link { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 700; font-size: 0.94rem; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
 
-    .trust-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 28px; }
-    .trust-box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
-    footer { text-align: center; padding: 24px 16px 40px; color: var(--muted); font-size: 0.88rem; }
+    .trust-strip {
+      margin-top: 34px; background: #fff; border: 1px solid var(--line); border-radius: 10px;
+      padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
+    }
+    .trust-box h3 { font-size: 0.92rem; color: var(--accent); margin-bottom: 4px; }
+    .trust-box p { font-size: 0.88rem; color: var(--muted); }
+    footer { text-align: center; padding: 20px 16px 36px; color: var(--muted); font-size: 0.85rem; }
 
-    /* Tap-to-edit drawer (only opens when you tap content) */
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(10, 24, 38, 0.42); z-index: 40; display: flex; justify-content: flex-end; }
+    /* Drawer & toast */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(10, 24, 38, 0.42); z-index: 50; display: flex; justify-content: flex-end; }
     .drawer {
-      width: 100%;
-      max-width: 460px;
-      height: 100%;
-      background: var(--surface);
-      padding: 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: -12px 0 36px rgba(10, 24, 38, 0.18);
+      width: 100%; max-width: 460px; height: 100%; background: var(--card); padding: 20px;
+      overflow-y: auto; display: flex; flex-direction: column; gap: 14px; box-shadow: -12px 0 36px rgba(10, 24, 38, 0.18);
     }
     .drawer-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .drawer label { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
-    .drawer input, .drawer textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font: inherit;
-      color: var(--ink);
-    }
+    .drawer input, .drawer textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font: inherit; color: var(--ink); }
     .drawer textarea { min-height: 78px; resize: vertical; }
     .btn { padding: 9px 14px; border-radius: 8px; border: 1px solid var(--line); background: #eef3f8; color: var(--ink); font-weight: 700; cursor: pointer; }
-    .btn.primary { background: var(--brand-2); color: #fff; border-color: transparent; }
+    .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
     .btn.danger { background: var(--danger); color: #fff; border-color: transparent; }
     .upload-btn { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 
-    /* Minimal floating publish bar (only appears after unsaved changes) */
     .publish-toast {
-      position: fixed;
-      left: 50%;
-      bottom: 18px;
-      transform: translateX(-50%);
-      z-index: 30;
-      background: #132231;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 10px 28px rgba(10, 24, 38, 0.28);
-      font-size: 0.88rem;
+      position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40;
+      background: #132231; color: #fff; padding: 10px 16px; border-radius: 999px;
+      display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 28px rgba(10, 24, 38, 0.28); font-size: 0.88rem;
     }
-    .publish-toast.ok { background: var(--ok); }
-    .publish-toast.err { background: var(--danger); }
+    @media (max-width: 720px) {
+      .seg-nav { grid-template-columns: repeat(3, minmax(120px, 1fr)); }
+      .brand-tag { border-left: 0; padding-left: 0; }
+      html[dir="rtl"] .brand-tag { border-right: 0; padding-right: 0; }
+    }
   </style>
 </head>
 <body>
+  <!-- Top publish status sign (lit green = Published, lit red = Not published; fades after 7s) -->
+  <div id="topPublishSign" class="top-publish-sign" role="status" aria-live="polite"></div>
+
   <!-- Clean login gate (only shown before sign-in) -->
   <section id="gateView" class="gate-wrap">
     <div class="gate-card">
@@ -237,12 +245,12 @@
     </div>
   </section>
 
-  <!-- Mirrored storefront (clean like the website; tap any content to edit) -->
+  <!-- Mirrored storefront (exact match to public pages; tap any content to edit) -->
   <div id="adminView" class="hidden">
     <header class="hero-stage" id="heroStage">
       <div class="hero-inner">
         <div class="brand-row">
-          <div>
+          <div class="brand-left">
             <a class="brand-mark inert-link" href="./index.html" tabindex="-1">
               <img
                 id="mirrorLogo"
@@ -264,15 +272,16 @@
         <nav class="seg-nav" aria-label="Mirror Pages">
           <button type="button" class="active" data-mirror-page="home">Home</button>
           <button type="button" data-mirror-page="fabric-prints">Fabric Prints</button>
-          <button type="button" class="active" data-mirror-page="packaging-plastics">Packaging</button>
+          <button type="button" data-mirror-page="packaging-plastics">Packaging</button>
           <button type="button" data-mirror-page="specialty-prints">Specialty</button>
           <button type="button" data-mirror-page="billboards">Billboards</button>
           <button type="button" data-mirror-page="about">About</button>
         </nav>
 
         <div class="hero-copy">
+          <div id="aboutEyebrow" class="eyebrow hidden">Workshop Profile</div>
           <h1 id="mirrorHeroTitle" data-tap-edit="shop">A driving force<br />in your print work!</h1>
-          <p id="mirrorHeroSub" data-tap-edit="shop">Custom fabric runs, printed bags, labels, and shop fascia boards in Mingora, Swat.</p>
+          <p id="mirrorHeroSub" data-tap-edit="shop">Custom fabric runs, printed bags, labels, and shop fascia boards in Mingora, Swat. Check MOQs and PKR tiers, then finalize artwork and proofs directly on WhatsApp.</p>
           <a id="mirrorHeroCta" class="hero-cta inert-link" href="#mirror-main" tabindex="-1">Read More</a>
         </div>
       </div>
@@ -282,37 +291,46 @@
       <div id="catalogMirror">
         <div class="section-head">
           <h2 id="primaryHeading" data-tap-edit="page-heading">Core Categories</h2>
-          <button id="addSlotBtn" class="btn primary" type="button">+ Add Slot</button>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span id="slotCountText">0 items</span>
+            <button id="addSlotBtn" class="btn primary" type="button">+ Add Slot</button>
+          </div>
         </div>
 
         <section id="primaryGrid" class="grid-4"></section>
 
         <div class="section-head">
           <h2 id="secondaryHeading">Featured Print Runs</h2>
+          <span id="secondarySub">Live release slots · PKR tiers</span>
         </div>
         <section id="secondaryGrid" class="grid-3"></section>
       </div>
 
-      <div id="aboutMirror" class="hidden">
+      <div id="aboutMirror" class="hidden editorial-wrap">
         <article class="editorial-sheet">
-          <section>
+          <section class="editorial-block">
             <div class="editorial-kicker">The Workshop</div>
             <h2 id="aboutBlock1Title" data-tap-edit="about-section" data-about-idx="0">Mingora Screen Printing</h2>
             <p id="aboutBlock1Body" data-tap-edit="about-section" data-about-idx="0"></p>
           </section>
-          <section>
-            <div class="editorial-kicker">Proofing &amp; Fulfillment</div>
-            <h2 id="aboutBlock2Title" data-tap-edit="about-section" data-about-idx="1">Direct WhatsApp Handoff</h2>
+          <section class="editorial-block">
+            <div class="editorial-kicker">Capabilities</div>
+            <h2 id="aboutBlock2Title" data-tap-edit="about-section" data-about-idx="1">What We Print</h2>
             <p id="aboutBlock2Body" data-tap-edit="about-section" data-about-idx="1"></p>
-            <a id="inlineWa" class="inert-link" href="https://wa.me/923313544552" tabindex="-1">Message KAKAKHEL on WhatsApp →</a>
           </section>
-          <section>
+          <section class="editorial-block">
+            <div class="editorial-kicker">Proofing &amp; Fulfillment</div>
+            <h2 id="aboutBlock3Title" data-tap-edit="about-section" data-about-idx="2">Direct WhatsApp Handoff</h2>
+            <p id="aboutBlock3Body" data-tap-edit="about-section" data-about-idx="2"></p>
+            <a id="inlineWa" class="editorial-link inert-link" href="https://wa.me/923313544552" tabindex="-1">Message KAKAKHEL on WhatsApp →</a>
+          </section>
+          <section class="editorial-block">
             <div class="editorial-kicker">Workshop Details</div>
-            <h2>Location &amp; Hours</h2>
+            <h2 id="aboutDetailsTitle">Location &amp; Hours</h2>
             <ul class="detail-lines">
-              <li><span>Address</span><span id="aboutAddress" data-tap-edit="shop">Makanbagh, Mingora, Swat</span></li>
-              <li><span>Hours</span><span id="aboutHours" data-tap-edit="shop">9:00 AM – 8:00 PM</span></li>
-              <li><span>WhatsApp</span><span id="aboutPhone" data-tap-edit="shop">+92 331 3544552</span></li>
+              <li><span class="detail-label" id="aboutAddrLabel">Address</span><span class="detail-value" id="aboutAddress" data-tap-edit="shop">Makanbagh, Mingora, Swat</span></li>
+              <li><span class="detail-label" id="aboutHoursLabel">Hours</span><span class="detail-value" id="aboutHours" data-tap-edit="shop">9:00 AM – 8:00 PM</span></li>
+              <li><span class="detail-label" id="aboutPhoneLabel">WhatsApp</span><span class="detail-value" id="aboutPhone" data-tap-edit="shop">+92 331 3544552</span></li>
             </ul>
           </section>
         </article>
@@ -323,22 +341,22 @@
 
       <section class="trust-strip">
         <div class="trust-box" data-tap-edit="shop">
-          <h3>Workshop Location</h3>
+          <h3 id="trustLocTitle">Workshop Location</h3>
           <p id="shopAddress">Makanbagh, Mingora, Swat</p>
         </div>
         <div class="trust-box" data-tap-edit="shop">
-          <h3>Operating Hours</h3>
+          <h3 id="trustHoursTitle">Operating Hours</h3>
           <p id="shopHours">9:00 AM – 8:00 PM</p>
         </div>
         <div class="trust-box" data-tap-edit="shop">
-          <h3>Artwork &amp; Proofs</h3>
-          <p id="shopWaNote">Finalize artwork, separations, and revisions directly on WhatsApp.</p>
+          <h3 id="trustProofTitle">Artwork &amp; Proofs</h3>
+          <p id="shopWaNote">No web file uploads—finalize artwork, separations, and revisions directly on WhatsApp.</p>
         </div>
       </section>
     </main>
 
     <footer>
-      <span id="footerText" data-tap-edit="shop">KAKAKHEL Screen Printing · Mingora, Swat</span>
+      <span id="footerText" data-tap-edit="shop">KAKAKHEL Screen Printing · Mingora, Swat · Quotes &amp; orders via WhatsApp</span>
     </footer>
 
     <!-- Tap-to-edit drawer (only visible after tapping an item/block) -->
@@ -366,21 +384,105 @@
   <script>
     const MAX_SLOTS_PER_PAGE = 100;
     const PAGE_META = {
-      "home": { prefix: "homepage", titleEn: "Core Categories", titleUr: "بنیادی کیٹیگریز", showSlots: true },
-      "fabric-prints": { prefix: "fabric", titleEn: "Fabric Prints", titleUr: "فیبرک پرنٹس", showSlots: true },
-      "packaging-plastics": { prefix: "packaging", titleEn: "Packaging & Plastics", titleUr: "پیکیجنگ اور پلاسٹک", showSlots: true },
-      "specialty-prints": { prefix: "specialty", titleEn: "Specialty Prints", titleUr: "اسپیشلٹی پرنٹس", showSlots: true },
-      "billboards": { prefix: "billboards", titleEn: "Billboards & Signage", titleUr: "بل بورڈز اور سائنیج", showSlots: true },
-      "about": { prefix: "", titleEn: "About", titleUr: "تعارف", showSlots: false }
+      "home": { prefix: "homepage", navEn: "Home", navUr: "صفحہ اول", titleEn: "Core Categories", titleUr: "بنیادی کیٹیگریز", showSlots: true },
+      "fabric-prints": { prefix: "fabric", navEn: "Fabric Prints", navUr: "کپڑوں کی پرنٹنگ", titleEn: "Fabric Prints", titleUr: "کپڑوں کی پرنٹنگ", showSlots: true },
+      "packaging-plastics": { prefix: "packaging", navEn: "Packaging", navUr: "پیکیجنگ", titleEn: "Packaging & Plastics", titleUr: "پیکیجنگ اور پلاسٹک بیگز", showSlots: true },
+      "specialty-prints": { prefix: "specialty", navEn: "Specialty", navUr: "اسپیشل پرنٹس", titleEn: "Specialty Prints", titleUr: "اسپیشل پرنٹس اور لیبلز", showSlots: true },
+      "billboards": { prefix: "billboards", navEn: "Billboards", navUr: "بل بورڈز", titleEn: "Billboards & Signage", titleUr: "بل بورڈز اور سائن بورڈز", showSlots: true },
+      "about": { prefix: "", navEn: "About", navUr: "ہمارے بارے میں", titleEn: "About", titleUr: "ہمارے بارے میں", showSlots: false }
+    };
+
+    const I18N = {
+      en: {
+        tagline: "Screen Printing · Mingora, Swat",
+        cta: "Read More",
+        wa: "WhatsApp",
+        secondaryHeading: "Featured Print Runs",
+        secondarySub: "Live release slots · PKR tiers",
+        addSlot: "+ Add Slot",
+        addSection: "+ Add Section",
+        aboutEyebrow: "Workshop Profile",
+        aboutKicker1: "The Workshop",
+        aboutKicker2: "Capabilities",
+        aboutKicker3: "Proofing & Fulfillment",
+        aboutKicker4: "Workshop Details",
+        aboutDetailsTitle: "Location & Hours",
+        addrLabel: "Address",
+        hoursLabel: "Hours",
+        phoneLabel: "WhatsApp",
+        inlineWa: "Message KAKAKHEL on WhatsApp →",
+        trustLoc: "Workshop Location",
+        trustHours: "Operating Hours",
+        trustProof: "Artwork & Proofs",
+        waNote: "No web file uploads—finalize artwork, separations, and revisions directly on WhatsApp.",
+        footerSuffix: "Quotes & orders via WhatsApp",
+        moq: "MOQ",
+        published: "Published",
+        notPublished: "Not published"
+      },
+      ur: {
+        tagline: "اسکرین پرنٹنگ · مینگورہ، سوات",
+        cta: "مزید دیکھیں",
+        wa: "واٹس ایپ",
+        secondaryHeading: "نمایاں پرنٹ آرڈرز",
+        secondarySub: "لائیو سلاٹس · PKR ریٹس",
+        addSlot: "+ نیا سلاٹس شامل کریں",
+        addSection: "+ نیا سیکشن",
+        aboutEyebrow: "ورکشاپ کا تعارف",
+        aboutKicker1: "ورکشاپ",
+        aboutKicker2: "خدمات",
+        aboutKicker3: "پروف اور ترسیل",
+        aboutKicker4: "پتہ اور اوقات",
+        aboutDetailsTitle: "مقام اور اوقاتِ کار",
+        addrLabel: "پتہ",
+        hoursLabel: "اوقات",
+        phoneLabel: "واٹس ایپ",
+        inlineWa: "واٹس ایپ پر کاکاخیل سے رابطہ کریں ←",
+        trustLoc: "ورکشاپ کا مقام",
+        trustHours: "اوقاتِ کار",
+        trustProof: "ڈیزائن اور پروف",
+        waNote: "ویب سائٹ پر فائل اپ لوڈ نہیں—ڈیزائن، کلر سیپریشن اور پروف براہِ راست واٹس ایپ پر طے کریں۔",
+        footerSuffix: "قیمت اور آرڈر کے لیے واٹس ایپ",
+        moq: "کم از کم مقدار",
+        published: "شائع ہو گیا",
+        notPublished: "شائع نہیں ہوا"
+      }
+    };
+
+    const DEFAULT_SLOTS = {
+      "home": [
+        { labelEn: "Fabric Prints", labelUr: "کپڑوں کی پرنٹنگ", descEn: "T-shirts, hoodies, fleece, and uniforms", descUr: "ٹی شرٹس، ہوڈیز، فلیس اور یونیفارمز", moq: "50", turnaround: "3–5 days", tiers: [{ qty: 50, pricePkr: 0 }] },
+        { labelEn: "Packaging & Plastics", labelUr: "پیکیجنگ اور شاپنگ بیگز", descEn: "Printed carry bags, pouches, and wraps", descUr: "پرنٹڈ بیگز، پاؤچز اور ریپرز", moq: "500", turnaround: "4–7 days", tiers: [{ qty: 500, pricePkr: 0 }] },
+        { labelEn: "Specialty Prints", labelUr: "اسپیشل پرنٹس اور لیبلز", descEn: "Neck labels, stickers, decals, and tags", descUr: "نیک لیبلز، اسٹیکرز اور ہینگ ٹیگز", moq: "500", turnaround: "3–5 days", tiers: [{ qty: 500, pricePkr: 0 }] },
+        { labelEn: "Billboards & Signage", labelUr: "بل بورڈز اور سائن بورڈز", descEn: "Shop fascia boards, flex, and outdoor signs", descUr: "دکان کے فرنٹ بورڈز اور فلیکس بینرز", moq: "1", turnaround: "2–4 days", tiers: [{ qty: 1, pricePkr: 0 }] }
+      ],
+      "fabric-prints": [
+        { labelEn: "Screen-Printed Tees", labelUr: "اسکرین پرنٹڈ ٹی شرٹس", descEn: "Soft-hand plastisol & discharge inks", descUr: "پائیدار سیاہی کے ساتھ ٹی شرٹس", moq: "50", turnaround: "3–5 days", tiers: [{ qty: 50, pricePkr: 0 }] },
+        { labelEn: "Hoodies & Fleece", labelUr: "ہوڈیز اور فلیس", descEn: "Winter batch runs with wash testing", descUr: "سردیوں کے بیچ آرڈرز اور فلیس", moq: "30", turnaround: "4–6 days", tiers: [{ qty: 30, pricePkr: 0 }] },
+        { labelEn: "Institutional Uniforms", labelUr: "اسکول و ادارہ جاتی یونیفارمز", descEn: "Consistent chest & back marks", descUr: "یکساں لوگو اور بیچ پرنٹنگ", moq: "100", turnaround: "5–8 days", tiers: [{ qty: 100, pricePkr: 0 }] }
+      ],
+      "packaging-plastics": [
+        { labelEn: "Retail Carry Bags", labelUr: "ریٹیل شاپنگ بیگز", descEn: "Bold brand impressions on poly & non-woven", descUr: "مضبوط شاپنگ بیگز پر لوگو پرنٹنگ", moq: "500", turnaround: "4–7 days", tiers: [{ qty: 500, pricePkr: 0 }] },
+        { labelEn: "Product Pouches", labelUr: "پروڈکٹ پاؤچز", descEn: "Clean seals and high-contrast ink", descUr: "صاف سیل اور نمایاں پرنٹنگ", moq: "500", turnaround: "5–8 days", tiers: [{ qty: 500, pricePkr: 0 }] }
+      ],
+      "specialty-prints": [
+        { labelEn: "Woven & Printed Labels", labelUr: "نیک لیبلز اور ٹیگز", descEn: "Size, care, and brand neck labels", descUr: "سائز، کیئر اور برانڈ لیبلز", moq: "500", turnaround: "3–5 days", tiers: [{ qty: 500, pricePkr: 0 }] },
+        { labelEn: "Die-Cut Stickers", labelUr: "اسٹیکرز اور ڈیکلز", descEn: "Indoor & outdoor promo decals", descUr: "پروموشنل اسٹیکرز اور لیبلز", moq: "250", turnaround: "2–4 days", tiers: [{ qty: 250, pricePkr: 0 }] }
+      ],
+      "billboards": [
+        { labelEn: "Shop Fascia Boards", labelUr: "دکان کے فاسیا بورڈز", descEn: "High-visibility storefront signage", descUr: "دکان کے سامنے نمایاں بورڈز", moq: "1", turnaround: "3–5 days", tiers: [{ qty: 1, pricePkr: 0 }] },
+        { labelEn: "Flex Banners", labelUr: "فلیکس بینرز", descEn: "Events, sales, and outdoor frames", descUr: "تقریبات اور سیل کے لیے فلیکس", moq: "1", turnaround: "1–3 days", tiers: [{ qty: 1, pricePkr: 0 }] }
+      ]
     };
 
     let catalog = null;
     let activePage = "home";
     let lang = "en";
-    let drawerTarget = null; // { type, pageId, slotIndex, aboutIndex }
-    let pendingAssetUploads = {}; // assetName -> { base64, dataUrl }
+    let drawerTarget = null;
+    let pendingAssetUploads = {};
     let pendingAssetDeletes = new Set();
     let dirtyCount = 0;
+    let topSignTimer = null;
 
     function esc(v = "") {
       return String(v)
@@ -388,6 +490,22 @@
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;");
+    }
+
+    function showTopPublishSign(ok) {
+      const el = document.getElementById("topPublishSign");
+      const t = I18N[lang] || I18N.en;
+      if (topSignTimer) {
+        clearTimeout(topSignTimer);
+        topSignTimer = null;
+      }
+      el.classList.remove("ok", "err", "show");
+      void el.offsetWidth;
+      el.textContent = ok ? t.published : t.notPublished;
+      el.classList.add(ok ? "ok" : "err", "show");
+      topSignTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 7000);
     }
 
     function enforceHeroLock(data) {
@@ -413,7 +531,7 @@
         maxSlotsPerPage: MAX_SLOTS_PER_PAGE
       };
       base.nav = base.nav || {};
-      base.about = base.about || { titleEn: "About KAKAKHEL Screen Printing", titleUr: "کاکاخیل اسکرین پرنٹنگ کے بارے میں", sections: [] };
+      base.about = base.about || { sections: [] };
       base.about.sections = Array.isArray(base.about.sections) ? base.about.sections : [];
       base.pages = base.pages || {};
       Object.entries(PAGE_META).forEach(([pageId, meta]) => {
@@ -422,7 +540,21 @@
         p.prefix = p.prefix || meta.prefix;
         p.headingEn = p.headingEn || meta.titleEn;
         p.headingUr = p.headingUr || meta.titleUr;
-        p.slots = Array.isArray(p.slots) ? p.slots.slice(0, MAX_SLOTS_PER_PAGE) : [];
+        const rawSlots = Array.isArray(p.slots) ? p.slots : [];
+        const seeds = rawSlots.length ? rawSlots : (DEFAULT_SLOTS[pageId] || []);
+        p.slots = seeds.slice(0, MAX_SLOTS_PER_PAGE).map((slot, i) => ({
+          slot: i + 1,
+          asset: slot.asset || `${i + 1}${p.prefix}.jpg`,
+          version: String(slot.version || "1"),
+          labelEn: slot.labelEn || `Item ${i + 1}`,
+          labelUr: slot.labelUr || `آئٹم ${i + 1}`,
+          descEn: slot.descEn || "",
+          descUr: slot.descUr || "",
+          moq: slot.moq ?? "50",
+          turnaround: slot.turnaround || "3–5 days",
+          featured: Boolean(slot.featured),
+          tiers: Array.isArray(slot.tiers) && slot.tiers.length ? slot.tiers : [{ qty: 50, pricePkr: 0 }]
+        }));
         base.pages[pageId] = p;
       });
       return enforceHeroLock(base);
@@ -439,17 +571,8 @@
 
     function markDirty(message = "Unsaved changes") {
       dirtyCount += 1;
-      const toast = document.getElementById("publishToast");
-      toast.className = "publish-toast";
       document.getElementById("publishToastText").textContent = message;
-      toast.classList.remove("hidden");
-    }
-
-    function setToastStatus(message, kind = "") {
-      const toast = document.getElementById("publishToast");
-      toast.className = "publish-toast" + (kind ? ` ${kind}` : "");
-      document.getElementById("publishToastText").textContent = message;
-      toast.classList.remove("hidden");
+      document.getElementById("publishToast").classList.remove("hidden");
     }
 
     function compressImageToJpegBase64(file, maxDim = 1400, quality = 0.84) {
@@ -483,20 +606,22 @@
         if (!slot.version) slot.version = "1";
       });
     }
-
     function renderMirror() {
       if (!catalog) return;
+      const t = I18N[lang] || I18N.en;
       document.documentElement.lang = lang === "ur" ? "ur" : "en";
       document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
       document.getElementById("langToggle").textContent = lang === "ur" ? "EN" : "اردو";
 
       const s = catalog.shop;
       const waNum = (s.whatsappNumbers && s.whatsappNumbers[0]) || "923313544552";
+      document.getElementById("headerWa").textContent = t.wa;
       document.getElementById("headerWa").href = `https://wa.me/${waNum}`;
+      document.getElementById("inlineWa").textContent = t.inlineWa;
       document.getElementById("inlineWa").href = `https://wa.me/${waNum}`;
 
       document.getElementById("heroStage").style.setProperty(
-        "--hero-bg",
+        "--hero-img",
         `url("${releaseUrl("hero.jpg", catalog.hero.version)}")`
       );
 
@@ -508,38 +633,61 @@
       }
 
       document.getElementById("mirrorBrand").textContent = pickLang(s.nameEn, s.nameUr, "KAKAKHEL");
-      document.getElementById("mirrorTagline").textContent = pickLang(s.taglineEn, s.taglineUr, "Screen Printing · Mingora, Swat");
-      document.getElementById("mirrorHeroSub").textContent = pickLang(s.taglineEn, s.taglineUr, "Custom fabric runs, printed bags, labels, and shop fascia boards.");
+      document.getElementById("mirrorTagline").textContent = pickLang("", s.taglineUr, t.tagline);
+      document.getElementById("mirrorHeroSub").textContent = pickLang(s.taglineEn, s.taglineUr, "");
+      document.getElementById("mirrorHeroCta").textContent = t.cta;
 
       const addr = pickLang(s.addressEn, s.addressUr, "Makanbagh, Mingora, Swat");
       const hrs = pickLang(s.hoursEn, s.hoursUr, "9:00 AM – 8:00 PM");
+      document.getElementById("trustLocTitle").textContent = t.trustLoc;
+      document.getElementById("trustHoursTitle").textContent = t.trustHours;
+      document.getElementById("trustProofTitle").textContent = t.trustProof;
       document.getElementById("shopAddress").textContent = addr;
       document.getElementById("shopHours").textContent = hrs;
+      document.getElementById("shopWaNote").textContent = t.waNote;
+      document.getElementById("aboutAddrLabel").textContent = t.addrLabel;
+      document.getElementById("aboutHoursLabel").textContent = t.hoursLabel;
+      document.getElementById("aboutPhoneLabel").textContent = t.phoneLabel;
+      document.getElementById("aboutDetailsTitle").textContent = t.aboutDetailsTitle;
       document.getElementById("aboutAddress").textContent = addr;
       document.getElementById("aboutHours").textContent = hrs;
       document.getElementById("aboutPhone").textContent = `+${waNum}`;
-      document.getElementById("footerText").textContent = `${pickLang(s.nameEn, s.nameUr, "KAKAKHEL Screen Printing")} · ${addr}`;
+      document.getElementById("footerText").textContent = `${pickLang(s.nameEn, s.nameUr, "KAKAKHEL Screen Printing")} · ${addr} · ${t.footerSuffix}`;
 
       document.querySelectorAll(".seg-nav button").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.mirrorPage === activePage);
+        const pid = btn.dataset.mirrorPage;
+        const meta = PAGE_META[pid];
+        btn.textContent = lang === "ur" ? meta.navUr : meta.navEn;
+        btn.classList.toggle("active", pid === activePage);
       });
 
       const isAbout = activePage === "about";
+      document.getElementById("heroStage").classList.toggle("compact", isAbout);
+      document.getElementById("aboutEyebrow").classList.toggle("hidden", !isAbout);
+      document.getElementById("aboutEyebrow").textContent = t.aboutEyebrow;
       document.getElementById("catalogMirror").classList.toggle("hidden", isAbout);
       document.getElementById("aboutMirror").classList.toggle("hidden", !isAbout);
 
       if (isAbout) {
         const sec0 = catalog.about.sections[0] || {};
         const sec1 = catalog.about.sections[1] || {};
+        const sec2 = catalog.about.sections[2] || {};
         document.getElementById("aboutBlock1Title").textContent = pickLang(sec0.headingEn, sec0.headingUr, "Mingora Screen Printing");
         document.getElementById("aboutBlock1Body").textContent = pickLang(sec0.bodyEn, sec0.bodyUr, "");
-        document.getElementById("aboutBlock2Title").textContent = pickLang(sec1.headingEn, sec1.headingUr, "Direct WhatsApp Handoff");
+        document.getElementById("aboutBlock2Title").textContent = pickLang(sec1.headingEn, sec1.headingUr, "What We Print");
         document.getElementById("aboutBlock2Body").textContent = pickLang(sec1.bodyEn, sec1.bodyUr, "");
+        document.getElementById("aboutBlock3Title").textContent = pickLang(sec2.headingEn, sec2.headingUr, "Direct WhatsApp Handoff");
+        document.getElementById("aboutBlock3Body").textContent = pickLang(sec2.bodyEn, sec2.bodyUr, "");
+        document.getElementById("addAboutSectionBtn").textContent = t.addSection;
         return;
       }
 
       const page = catalog.pages[activePage];
       document.getElementById("primaryHeading").textContent = pickLang(page.headingEn, page.headingUr, PAGE_META[activePage].titleEn);
+      document.getElementById("secondaryHeading").textContent = t.secondaryHeading;
+      document.getElementById("secondarySub").textContent = t.secondarySub;
+      document.getElementById("slotCountText").textContent = `${page.slots.length}`;
+      document.getElementById("addSlotBtn").textContent = t.addSlot;
 
       const renderCard = (slot, idx) => {
         const asset = slot.asset || `${idx + 1}${page.prefix}.jpg`;
@@ -552,10 +700,11 @@
           <article class="card" data-tap-edit="slot" data-slot-idx="${idx}">
             <img src="${esc(src)}" alt="${esc(title)}" />
             <div class="card-body">
+              <div class="meta">${esc(t.moq)}: ${esc(slot.moq ?? "50")} · ${esc(slot.turnaround || "3–5 days")}</div>
               <div class="card-title">${esc(title)}</div>
-              ${desc ? `<div class="card-meta">${esc(desc)}</div>` : ""}
-              <div class="card-meta">MOQ: ${esc(slot.moq ?? "50")} · ${esc(slot.turnaround || "3–5 days")}</div>
-              <div class="card-price">PKR ${Number(tier.pricePkr || 0).toLocaleString("en-PK")} / ${Number(tier.qty || 50)}</div>
+              ${desc ? `<div class="specs">${esc(desc)}</div>` : ""}
+              <div class="price">PKR ${Number(tier.pricePkr || 0).toLocaleString("en-PK")} / ${Number(tier.qty || 50)}</div>
+              <span class="card-btn inert-link">${esc(t.wa)}</span>
             </div>
           </article>
         `;
@@ -774,7 +923,10 @@
       let pat = getPat();
       if (!pat) {
         pat = (window.prompt("Enter GitHub token to publish:") || "").trim();
-        if (!pat) return;
+        if (!pat) {
+          showTopPublishSign(false);
+          return;
+        }
         sessionStorage.setItem("kakakhel_pat", pat);
       }
 
@@ -784,7 +936,7 @@
       const deletes = [...pendingAssetDeletes].filter((name) => name !== "hero.jpg");
 
       try {
-        setToastStatus("Publishing…");
+        document.getElementById("publishToastText").textContent = "Publishing…";
         if (!uploads.length && !deletes.length) {
           await commitCatalogOnly(pat, catalogJsonStr);
         } else if (uploads.length) {
@@ -808,9 +960,11 @@
         pendingAssetUploads = {};
         pendingAssetDeletes.clear();
         dirtyCount = 0;
-        setToastStatus("Published", "ok");
-      } catch (err) {
-        setToastStatus(err.message || "Publish failed", "err");
+        document.getElementById("publishToast").classList.add("hidden");
+        showTopPublishSign(true);
+      } catch {
+        document.getElementById("publishToastText").textContent = "Not published";
+        showTopPublishSign(false);
       }
     }
 
