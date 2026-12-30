@@ -2,7 +2,8 @@
   "release": {
     "owner": "KAKAKHEL-screen-printing",
     "repo": "KAKAKHEL-",
-    "tag": "media-live"
+    "tag": "media-live",
+    "maxSlotsPerPage": 100
   },
   "hero": {
     "asset": "hero.jpg",
@@ -11,15 +12,15 @@
   },
   "shop": {
     "nameEn": "KAKAKHEL Screen Printing",
-    "nameUr": "کاکاخیل اسکرین پرنٹنگ",
+    "nameUr": "Ú©Ø§Ú©Ø§Ø®ÛÙ Ø§Ø³Ú©Ø±ÛÙ Ù¾Ø±ÙÙ¹ÙÚ¯",
     "logoAsset": "klogo.jpg",
     "logoVersion": "1",
     "taglineEn": "Custom fabric runs, printed bags, labels, and shop fascia boards in Mingora, Swat. Check MOQs and PKR tiers, then finalize artwork and proofs directly on WhatsApp.",
-    "taglineUr": "مینگورہ، سوات میں بلک کپڑے، پرنٹڈ بیگز، لیبلز اور فلیکس بورڈز۔ MOQ اور PKR قیمتیں دیکھیں اور واٹس ایپ پر آرڈر کریں۔",
+    "taglineUr": "ÙÛÙÚ¯ÙØ±ÛØ Ø³ÙØ§Øª ÙÛÚº Ø¨ÙÚ© Ú©Ù¾ÚÛØ Ù¾Ø±ÙÙ¹Ú Ø¨ÛÚ¯Ø²Ø ÙÛØ¨ÙØ² Ø§ÙØ± ÙÙÛÚ©Ø³ Ø¨ÙØ±ÚØ²Û MOQ Ø§ÙØ± PKR ÙÛÙØªÛÚº Ø¯ÛÚ©Ú¾ÛÚº Ø§ÙØ± ÙØ§Ù¹Ø³ Ø§ÛÙ¾ Ù¾Ø± Ø¢Ø±ÚØ± Ú©Ø±ÛÚºÛ",
     "addressEn": "Makanbagh, Mingora, Swat",
-    "addressUr": "مکان باغ، مینگورہ، سوات",
-    "hoursEn": "9:00 AM – 8:00 PM",
-    "hoursUr": "صبح 9:00 تا رات 8:00 بجے",
+    "addressUr": "ÙÚ©Ø§Ù Ø¨Ø§ØºØ ÙÛÙÚ¯ÙØ±ÛØ Ø³ÙØ§Øª",
+    "hoursEn": "9:00 AM â 8:00 PM",
+    "hoursUr": "ØµØ¨Ø­ 9:00 ØªØ§ Ø±Ø§Øª 8:00 Ø¨Ø¬Û",
     "whatsappNumbers": [
       "923313544552",
       "923349336332",
@@ -28,65 +29,89 @@
   },
   "nav": {
     "homeEn": "Home",
-    "homeUr": "ہوم",
+    "homeUr": "ÛÙÙ",
     "fabricEn": "Fabric Prints",
-    "fabricUr": "فیبرک پرنٹس",
+    "fabricUr": "ÙÛØ¨Ø±Ú© Ù¾Ø±ÙÙ¹Ø³",
     "packagingEn": "Packaging",
-    "packagingUr": "پیکیجنگ",
+    "packagingUr": "Ù¾ÛÚ©ÛØ¬ÙÚ¯",
     "specialtyEn": "Specialty",
-    "specialtyUr": "اسپیشلٹی",
+    "specialtyUr": "Ø§Ø³Ù¾ÛØ´ÙÙ¹Û",
     "billboardsEn": "Billboards",
-    "billboardsUr": "بل بورڈز",
+    "billboardsUr": "Ø¨Ù Ø¨ÙØ±ÚØ²",
     "aboutEn": "About",
-    "aboutUr": "تعارف"
+    "aboutUr": "ØªØ¹Ø§Ø±Ù"
   },
   "about": {
     "sections": [
       {
         "headingEn": "Mingora Screen Printing",
-        "headingUr": "مینگورہ اسکرین پرنٹنگ",
+        "headingUr": "ÙÛÙÚ¯ÙØ±Û Ø§Ø³Ú©Ø±ÛÙ Ù¾Ø±ÙÙ¹ÙÚ¯",
         "bodyEn": "KAKAKHEL focuses on dependable screen-printed production where edge sharpness, ink coverage, and batch consistency matter more than catalog noise. From seasonal garment runs to retail carry bags, every job is scoped around practical quantities and clear PKR tiers.",
-        "bodyUr": "کاکاخیل کا زور مضبوط سیاہی، صاف کناروں اور ہر بیچ میں یکسانیت پر ہے۔ کپڑوں کے سیزنل آرڈرز سے لے کر شاپنگ بیگز تک ہر کام واضح MOQ اور PKR ریٹس کے مطابق طے کیا جاتا ہے۔"
+        "bodyUr": "Ú©Ø§Ú©Ø§Ø®ÛÙ Ú©Ø§ Ø²ÙØ± ÙØ¶Ø¨ÙØ· Ø³ÛØ§ÛÛØ ØµØ§Ù Ú©ÙØ§Ø±ÙÚº Ø§ÙØ± ÛØ± Ø¨ÛÚ ÙÛÚº ÛÚ©Ø³Ø§ÙÛØª Ù¾Ø± ÛÛÛ Ú©Ù¾ÚÙÚº Ú©Û Ø³ÛØ²ÙÙ Ø¢Ø±ÚØ±Ø² Ø³Û ÙÛ Ú©Ø± Ø´Ø§Ù¾ÙÚ¯ Ø¨ÛÚ¯Ø² ØªÚ© ÛØ± Ú©Ø§Ù ÙØ§Ø¶Ø­ MOQ Ø§ÙØ± PKR Ø±ÛÙ¹Ø³ Ú©Û ÙØ·Ø§Ø¨Ù Ø·Û Ú©ÛØ§ Ø¬Ø§ØªØ§ ÛÛÛ"
       },
       {
         "headingEn": "What We Print",
-        "headingUr": "ہم کیا پرنٹ کرتے ہیں",
+        "headingUr": "ÛÙ Ú©ÛØ§ Ù¾Ø±ÙÙ¹ Ú©Ø±ØªÛ ÛÛÚº",
         "bodyEn": "Fabric Prints cover T-shirts, hoodies, fleece, and institutional uniforms calibrated for wash durability. Packaging & Plastics address printed shopping bags, pouches, and retail wraps. Specialty Prints handle neck labels, stickers, decals, and hang tags, while Billboards cover shop fascia boards, flex banners, and large-format outdoor signage.",
-        "bodyUr": "فیبرک پرنٹس میں ٹی شرٹس، ہوڈیز، فلیس اور یونیفارمز شامل ہیں۔ پیکیجنگ اور پلاسٹک میں شاپنگ بیگز اور پاؤچز، اسپیشلٹی پرنٹس میں لیبلز، اسٹیکرز اور ٹیگز، جبکہ بل بورڈز میں شاپ فاسیا اور فلیکس بینرز شامل ہیں۔"
+        "bodyUr": "ÙÛØ¨Ø±Ú© Ù¾Ø±ÙÙ¹Ø³ ÙÛÚº Ù¹Û Ø´Ø±Ù¹Ø³Ø ÛÙÚÛØ²Ø ÙÙÛØ³ Ø§ÙØ± ÛÙÙÛÙØ§Ø±ÙØ² Ø´Ø§ÙÙ ÛÛÚºÛ Ù¾ÛÚ©ÛØ¬ÙÚ¯ Ø§ÙØ± Ù¾ÙØ§Ø³Ù¹Ú© ÙÛÚº Ø´Ø§Ù¾ÙÚ¯ Ø¨ÛÚ¯Ø² Ø§ÙØ± Ù¾Ø§Ø¤ÚØ²Ø Ø§Ø³Ù¾ÛØ´ÙÙ¹Û Ù¾Ø±ÙÙ¹Ø³ ÙÛÚº ÙÛØ¨ÙØ²Ø Ø§Ø³Ù¹ÛÚ©Ø±Ø² Ø§ÙØ± Ù¹ÛÚ¯Ø²Ø Ø¬Ø¨Ú©Û Ø¨Ù Ø¨ÙØ±ÚØ² ÙÛÚº Ø´Ø§Ù¾ ÙØ§Ø³ÛØ§ Ø§ÙØ± ÙÙÛÚ©Ø³ Ø¨ÛÙØ±Ø² Ø´Ø§ÙÙ ÛÛÚºÛ"
       },
       {
         "headingEn": "Direct WhatsApp Handoff",
-        "headingUr": "براہِ راست واٹس ایپ رابطہ",
+        "headingUr": "Ø¨Ø±Ø§ÛÙ Ø±Ø§Ø³Øª ÙØ§Ù¹Ø³ Ø§ÛÙ¾ Ø±Ø§Ø¨Ø·Û",
         "bodyEn": "Select a category and MOQ tier from the catalog, then open WhatsApp with your run details pre-filled. Proofs, color adjustments, and dispatch notes are confirmed in one thread.",
-        "bodyUr": "کیٹلاگ سے کیٹیگری اور MOQ دیکھیں اور واٹس ایپ پر پروف، رنگ اور ڈلیوری کی حتمی منظوری دیں۔"
+        "bodyUr": "Ú©ÛÙ¹ÙØ§Ú¯ Ø³Û Ú©ÛÙ¹ÛÚ¯Ø±Û Ø§ÙØ± MOQ Ø¯ÛÚ©Ú¾ÛÚº Ø§ÙØ± ÙØ§Ù¹Ø³ Ø§ÛÙ¾ Ù¾Ø± Ù¾Ø±ÙÙØ Ø±ÙÚ¯ Ø§ÙØ± ÚÙÛÙØ±Û Ú©Û Ø­ØªÙÛ ÙÙØ¸ÙØ±Û Ø¯ÛÚºÛ"
       }
     ]
   },
   "pages": {
     "home": {
       "headingEn": "Home",
-      "headingUr": "ہوم",
-      "slots": []
+      "headingUr": "ÛÙÙ",
+      "slots": [
+        {
+          "slot": 1,
+          "asset": "1homepage.jpg",
+          "version": "1",
+          "labelEn": "Item 1",
+          "labelUr": "آئٹم 1",
+          "descEn": "",
+          "descUr": "",
+          "moq": "50",
+          "turnaround": "3–5 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 50,
+              "pricePkr": 0
+            }
+          ]
+        }
+      ],
+      "prefix": "homepage"
     },
     "fabric-prints": {
       "headingEn": "Fabric Prints",
-      "headingUr": "فیبرک پرنٹس",
-      "slots": []
+      "headingUr": "ÙÛØ¨Ø±Ú© Ù¾Ø±ÙÙ¹Ø³",
+      "slots": [],
+      "prefix": "fabric"
     },
     "packaging-plastics": {
       "headingEn": "Packaging & Plastics",
-      "headingUr": "پیکیجنگ اور پلاسٹک",
-      "slots": []
+      "headingUr": "Ù¾ÛÚ©ÛØ¬ÙÚ¯ Ø§ÙØ± Ù¾ÙØ§Ø³Ù¹Ú©",
+      "slots": [],
+      "prefix": "packaging"
     },
     "specialty-prints": {
       "headingEn": "Specialty Prints",
-      "headingUr": "اسپیشلٹی پرنٹس",
-      "slots": []
+      "headingUr": "Ø§Ø³Ù¾ÛØ´ÙÙ¹Û Ù¾Ø±ÙÙ¹Ø³",
+      "slots": [],
+      "prefix": "specialty"
     },
     "billboards": {
       "headingEn": "Billboards",
-      "headingUr": "بل بورڈز",
-      "slots": []
+      "headingUr": "Ø¨Ù Ø¨ÙØ±ÚØ²",
+      "slots": [],
+      "prefix": "billboards"
     }
   }
 }
