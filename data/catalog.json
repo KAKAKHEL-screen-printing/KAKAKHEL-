@@ -80,7 +80,12 @@
           "moq": "100",
           "turnaround": "3–5 days",
           "featured": false,
-          "tiers": [{ "qty": 50, "pricePkr": 0 }]
+          "tiers": [
+            {
+              "qty": 50,
+              "pricePkr": 25
+            }
+          ]
         },
         {
           "slot": 2,
@@ -93,7 +98,12 @@
           "moq": "500",
           "turnaround": "4–7 days",
           "featured": false,
-          "tiers": [{ "qty": 500, "pricePkr": 0 }]
+          "tiers": [
+            {
+              "qty": 500,
+              "pricePkr": 0
+            }
+          ]
         },
         {
           "slot": 3,
@@ -106,7 +116,12 @@
           "moq": "500",
           "turnaround": "3–5 days",
           "featured": false,
-          "tiers": [{ "qty": 500, "pricePkr": 0 }]
+          "tiers": [
+            {
+              "qty": 500,
+              "pricePkr": 0
+            }
+          ]
         },
         {
           "slot": 4,
@@ -119,7 +134,12 @@
           "moq": "1",
           "turnaround": "2–4 days",
           "featured": false,
-          "tiers": [{ "qty": 1, "pricePkr": 0 }]
+          "tiers": [
+            {
+              "qty": 1,
+              "pricePkr": 0
+            }
+          ]
         }
       ]
     },
@@ -139,7 +159,12 @@
           "moq": "50",
           "turnaround": "3–5 days",
           "featured": false,
-          "tiers": [{ "qty": 50, "pricePkr": 0 }]
+          "tiers": [
+            {
+              "qty": 50,
+              "pricePkr": 0
+            }
+          ]
         },
         {
           "slot": 2,
@@ -152,7 +177,12 @@
           "moq": "30",
           "turnaround": "4–6 days",
           "featured": false,
-          "tiers": [{ "qty": 30, "pricePkr": 0 }]
+          "tiers": [
+            {
+              "qty": 30,
+              "pricePkr": 0
+            }
+          ]
         },
         {
           "slot": 3,
@@ -165,7 +195,12 @@
           "moq": "100",
           "turnaround": "5–8 days",
           "featured": false,
-          "tiers": [{ "qty": 100, "pricePkr": 0 }]
+          "tiers": [
+            {
+              "qty": 100,
+              "pricePkr": 0
+            }
+          ]
         }
       ]
     },
@@ -185,7 +220,12 @@
           "moq": "500",
           "turnaround": "4–7 days",
           "featured": false,
-          "tiers": [{ "qty": 500, "pricePkr": 0 }]
+          "tiers": [
+            {
+              "qty": 500,
+              "pricePkr": 0
+            }
+          ]
         },
         {
           "slot": 2,
@@ -198,7 +238,12 @@
           "moq": "500",
           "turnaround": "5–8 days",
           "featured": false,
-          "tiers": [{ "qty": 500, "pricePkr": 0 }]
+          "tiers": [
+            {
+              "qty": 500,
+              "pricePkr": 0
+            }
+          ]
         }
       ]
     },
@@ -218,7 +263,12 @@
           "moq": "500",
           "turnaround": "3–5 days",
           "featured": false,
-          "tiers": [{ "qty": 500, "pricePkr": 0 }]
+          "tiers": [
+            {
+              "qty": 500,
+              "pricePkr": 0
+            }
+          ]
         },
         {
           "slot": 2,
@@ -231,7 +281,12 @@
           "moq": "250",
           "turnaround": "2–4 days",
           "featured": false,
-          "tiers": [{ "qty": 250, "pricePkr": 0 }]
+          "tiers": [
+            {
+              "qty": 250,
+              "pricePkr": 0
+            }
+          ]
         }
       ]
     },
@@ -251,7 +306,12 @@
           "moq": "1",
           "turnaround": "3–5 days",
           "featured": false,
-          "tiers": [{ "qty": 1, "pricePkr": 0 }]
+          "tiers": [
+            {
+              "qty": 1,
+              "pricePkr": 0
+            }
+          ]
         },
         {
           "slot": 2,
@@ -264,7 +324,12 @@
           "moq": "1",
           "turnaround": "1–3 days",
           "featured": false,
-          "tiers": [{ "qty": 1, "pricePkr": 0 }]
+          "tiers": [
+            {
+              "qty": 1,
+              "pricePkr": 0
+            }
+          ]
         }
       ]
     }
