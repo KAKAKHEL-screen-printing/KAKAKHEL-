@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — KAKAKHEL Screen Printing</title>
+  <title>Billboards — KAKAKHEL Screen Printing</title>
   <style>
     :root {
       --sky-top: #0b6ec2;
@@ -13,25 +13,24 @@
       --muted: #5a6b7c;
       --accent: #0f76c8;
       --border: rgba(255, 255, 255, 0.28);
-      --line: #dce3ea;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--paper);
       color: var(--ink);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
+      line-height: 1.55;
     }
     a { color: inherit; text-decoration: none; }
 
     .hero-stage {
       position: relative;
-      min-height: 400px;
+      min-height: 540px;
       background:
-        linear-gradient(180deg, rgba(10, 96, 173, 0.78) 0%, rgba(18, 118, 198, 0.34) 48%, rgba(9, 44, 78, 0.74) 100%),
+        linear-gradient(180deg, rgba(10, 96, 173, 0.72) 0%, rgba(18, 118, 198, 0.25) 42%, rgba(9, 44, 78, 0.65) 100%),
         var(--hero-img, url("https://github.com/KAKAKHEL-screen-printing/KAKAKHEL-/releases/download/media-live/hero.jpg?v=1")) center / cover no-repeat;
       color: #fff;
-      padding: 22px 16px 40px;
+      padding: 22px 16px 44px;
       overflow: hidden;
     }
     .hero-inner { max-width: 1040px; margin: 0 auto; position: relative; z-index: 2; }
@@ -67,7 +66,7 @@
       border-radius: 4px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       overflow-x: auto;
-      margin-bottom: 42px;
+      margin-bottom: 54px;
     }
     .seg-nav a {
       text-align: center; padding: 12px 10px; font-size: 0.9rem; font-weight: 600;
@@ -76,57 +75,49 @@
     .seg-nav a:last-child { border-right: 0; }
     .seg-nav a.active { background: linear-gradient(180deg, #9ad2f5 0%, #5ba8dc 100%); color: #0c2740; font-weight: 800; }
 
-    .hero-copy { max-width: 620px; padding: 8px 0 12px; }
-    .eyebrow {
-      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em;
-      color: rgba(255, 255, 255, 0.85); margin-bottom: 10px; font-weight: 700;
-    }
+    .hero-copy { max-width: 470px; padding: 18px 0 26px; }
     .hero-copy h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3rem); line-height: 1.12; font-weight: 500;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); margin-bottom: 12px;
+      font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.12; font-weight: 500;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35); margin-bottom: 14px;
     }
     .hero-copy p {
-      font-size: 1rem; color: rgba(255, 255, 255, 0.94);
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+      font-size: 0.95rem; color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); margin-bottom: 22px;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: linear-gradient(180deg, #ffffff 0%, #dce6ef 100%);
+      color: #16324a; font-weight: 700; font-size: 0.9rem;
+      padding: 10px 22px; border-radius: 5px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
 
-    .editorial-wrap { max-width: 820px; margin: 0 auto; padding: 48px 18px 68px; }
-    .editorial-sheet {
-      background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-      padding: clamp(24px, 5vw, 52px);
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 34px 16px 64px; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 28px 0 14px; }
+    .section-head h2 { font-size: 1.35rem; color: var(--ink); }
+    .section-head span { font-size: 0.86rem; color: var(--muted); }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid #dce3ea; border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column;
     }
-    .editorial-block { padding: 24px 0; border-bottom: 1px solid var(--line); }
-    .editorial-block:first-child { padding-top: 0; }
-    .editorial-block:last-child { border-bottom: 0; padding-bottom: 0; }
-    .editorial-kicker {
-      font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+    .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e6eef5; display: block; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .meta { font-size: 0.75rem; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+    .card-title { font-size: 1.05rem; font-weight: 800; }
+    .specs { font-size: 0.85rem; color: var(--muted); }
+    .price { font-weight: 800; color: var(--ink); }
+    .card-btn {
+      margin-top: auto; display: block; text-align: center; padding: 9px 12px;
+      border-radius: 6px; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.88rem;
     }
-    .editorial-block h2 {
-      font-size: clamp(1.35rem, 2.5vw, 1.7rem); font-weight: 600;
-      color: var(--ink); margin-bottom: 12px; letter-spacing: -0.01em;
+    .trust-strip {
+      margin-top: 34px; background: #fff; border: 1px solid #dce3ea; border-radius: 10px;
+      padding: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
     }
-    .editorial-block p {
-      font-size: 1rem; color: var(--muted); max-width: 66ch; margin-bottom: 12px;
-    }
-    .editorial-block p:last-child { margin-bottom: 0; }
-
-    .detail-lines { list-style: none; margin-top: 8px; }
-    .detail-lines li {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px;
-      padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem;
-    }
-    .detail-lines li:last-child { border-bottom: 0; }
-    .detail-label { color: var(--muted); font-weight: 600; }
-    .detail-value { color: var(--ink); font-weight: 700; }
-
-    .editorial-link {
-      display: inline-block; margin-top: 16px; color: var(--accent);
-      font-weight: 700; font-size: 0.94rem; border-bottom: 1px solid var(--accent);
-      padding-bottom: 2px;
-    }
-
-    footer { text-align: center; padding: 18px 16px 38px; color: var(--muted); font-size: 0.85rem; }
+    .trust-box h3 { font-size: 0.92rem; color: var(--accent); margin-bottom: 4px; }
+    .trust-box p { font-size: 0.88rem; color: var(--muted); }
+    footer { text-align: center; padding: 20px 16px 36px; color: var(--muted); font-size: 0.85rem; }
     @media (max-width: 720px) {
       .seg-nav { grid-template-columns: repeat(3, minmax(120px, 1fr)); }
       .brand-tag { border-left: 0; padding-left: 0; }
@@ -160,111 +151,93 @@
         <a href="./fabric-prints.html" data-i18n="navFabric">Fabric Prints</a>
         <a href="./packaging-plastics.html" data-i18n="navPkg">Packaging</a>
         <a href="./specialty-prints.html" data-i18n="navSpec">Specialty</a>
-        <a href="./billboards.html" data-i18n="navBill">Billboards</a>
-        <a class="active" href="./about.html" data-i18n="navAbout">About</a>
+        <a class="active" href="./billboards.html" data-i18n="navBill">Billboards</a>
+        <a href="./about.html" data-i18n="navAbout">About</a>
       </nav>
 
       <div class="hero-copy">
-        <div class="eyebrow" data-i18n="eyebrow">Workshop Profile</div>
-        <h1 data-i18n="heroTitle">Crafted for clarity.<br />Built for repeat runs.</h1>
-        <p data-i18n="heroSub">KAKAKHEL Screen Printing serves retailers, clothing labels, and local enterprises across Mingora, Swat.</p>
+        <h1 data-i18n="heroTitle">Billboards &amp; fascia<br />built to stand out!</h1>
+        <p data-i18n="heroSub">Shop fascia boards, flex banners, and large outdoor displays in Mingora, Swat. Check sizes and PKR tiers, then finalize proofs directly on WhatsApp.</p>
+        <a class="hero-cta" href="#billboard-lanes" data-i18n="heroCta">Read More</a>
       </div>
     </div>
   </section>
 
-  <main class="editorial-wrap">
-    <article class="editorial-sheet">
-      <section class="editorial-block">
-        <div class="editorial-kicker" data-i18n="kickerStory">The Workshop</div>
-        <h2 data-i18n="storyTitle">Mingora Screen Printing</h2>
-        <p data-i18n="storyP1">KAKAKHEL focuses on dependable screen-printed production where edge sharpness, ink coverage, and batch consistency matter more than catalog noise. From seasonal garment runs to retail carry bags, every job is scoped around practical quantities and clear PKR tiers.</p>
-        <p data-i18n="storyP2">Rather than locking quotes behind automated forms or web uploads, our desk reviews artwork separations, fabric weight, and substrate limits directly with you before screens are burned.</p>
-      </section>
+  <main class="wrap">
+    <div id="billboard-lanes" class="section-head">
+      <h2 data-i18n="catHeading">Billboard &amp; Display Lanes</h2>
+      <span id="statusText" data-i18n="loading">Loading catalog…</span>
+    </div>
+    <section id="lanesGrid" class="grid-4"></section>
 
-      <section class="editorial-block">
-        <div class="editorial-kicker" data-i18n="kickerScope">Capabilities</div>
-        <h2 data-i18n="scopeTitle">What We Print</h2>
-        <p data-i18n="scopeP1"><strong>Fabric Prints</strong> cover T-shirts, hoodies, fleece, and institutional uniforms calibrated for wash durability. <strong>Packaging &amp; Plastics</strong> address printed shopping bags, pouches, and retail wraps.</p>
-        <p data-i18n="scopeP2"><strong>Specialty Prints</strong> handle neck labels, stickers, decals, and hang tags, while <strong>Billboards</strong> cover shop fascia boards, flex banners, and large-format outdoor signage.</p>
-      </section>
+    <div class="section-head">
+      <h2 data-i18n="featHeading">Billboard &amp; Flex Runs</h2>
+      <span data-i18n="featSub">Live release slots · PKR tiers</span>
+    </div>
+    <section id="runsGrid" class="grid-3"></section>
 
-      <section class="editorial-block">
-        <div class="editorial-kicker" data-i18n="kickerProcess">Proofing &amp; Fulfillment</div>
-        <h2 data-i18n="processTitle">Direct WhatsApp Handoff</h2>
-        <p data-i18n="processP1">Select a category and MOQ tier from the catalog, then open WhatsApp with your run details pre-filled. Proofs, color adjustments, and dispatch notes are confirmed in one thread.</p>
-        <a id="inlineWa" class="editorial-link" href="https://wa.me/923313544552" target="_blank" rel="noopener" data-i18n="waCta">Message KAKAKHEL on WhatsApp →</a>
-      </section>
-
-      <section class="editorial-block">
-        <div class="editorial-kicker" data-i18n="kickerDetails">Workshop Details</div>
-        <h2 data-i18n="detailsTitle">Location &amp; Hours</h2>
-        <ul class="detail-lines">
-          <li>
-            <span class="detail-label" data-i18n="locLabel">Address</span>
-            <span class="detail-value" id="shopAddress">Makanbagh, Mingora, Swat</span>
-          </li>
-          <li>
-            <span class="detail-label" data-i18n="hoursLabel">Hours</span>
-            <span class="detail-value" id="shopHours">9:00 AM – 8:00 PM</span>
-          </li>
-          <li>
-            <span class="detail-label" data-i18n="phoneLabel">WhatsApp</span>
-            <span class="detail-value" id="shopPhone">+92 331 3544552</span>
-          </li>
-        </ul>
-      </section>
-    </article>
+    <section class="trust-strip">
+      <div class="trust-box">
+        <h3 data-i18n="locTitle">Workshop Location</h3>
+        <p id="shopAddress">Makanbagh, Mingora, Swat</p>
+      </div>
+      <div class="trust-box">
+        <h3 data-i18n="hoursTitle">Operating Hours</h3>
+        <p id="shopHours">9:00 AM – 8:00 PM</p>
+      </div>
+      <div class="trust-box">
+        <h3 data-i18n="proofTitle">Artwork &amp; Proofs</h3>
+        <p data-i18n="proofDesc">No web file uploads—finalize artwork, separations, and revisions directly on WhatsApp.</p>
+      </div>
+    </section>
   </main>
 
   <footer>
     <span data-i18n="footerNote">KAKAKHEL Screen Printing · Mingora, Swat · Quotes &amp; orders via WhatsApp</span>
   </footer>
   <script>
+    const CATEGORY_ID = "billboards";
+
+    const BILLBOARD_LANES = [
+      { id: "fascia", titleEn: "Shop Fascia Boards", titleUr: "شاپ فاسیا بورڈز", descEn: "Weather-ready storefront signage & frames", descUr: "دکانوں کے لیے مضبوط فرنٹ سائن بورڈز" },
+      { id: "flex", titleEn: "Flex & Vinyl Banners", titleUr: "فلیکس اور ونائل بینرز", descEn: "High-contrast outdoor & event banners", descUr: "آؤٹ ڈور اور ایونٹ کے لیے صاف پرنٹڈ بینرز" },
+      { id: "hoardings", titleEn: "Roadside Displays", titleUr: "روڈ سائیڈ ڈسپلے", descEn: "Large-format prints for high visibility", descUr: "بڑے سائز کے پروموشنل ڈسپلے بورڈز" },
+      { id: "custom-bill", titleEn: "Custom Signage", titleUr: "کسٹم سائن ایج", descEn: "Add more items anytime from admin panel", descUr: "ایڈمن پینل سے مزید آئٹمز شامل کریں" }
+    ];
+
     const I18N = {
       en: {
         brand: "KAKAKHEL", tagline: "Screen Printing · Mingora, Swat", waBtn: "WhatsApp",
         navHome: "Home", navFabric: "Fabric Prints", navPkg: "Packaging", navSpec: "Specialty", navBill: "Billboards", navAbout: "About",
-        eyebrow: "Workshop Profile",
-        heroTitle: "Crafted for clarity.\nBuilt for repeat runs.",
-        heroSub: "KAKAKHEL Screen Printing serves retailers, clothing labels, and local enterprises across Mingora, Swat.",
-        kickerStory: "The Workshop", storyTitle: "Mingora Screen Printing",
-        storyP1: "KAKAKHEL focuses on dependable screen-printed production where edge sharpness, ink coverage, and batch consistency matter more than catalog noise. From seasonal garment runs to retail carry bags, every job is scoped around practical quantities and clear PKR tiers.",
-        storyP2: "Rather than locking quotes behind automated forms or web uploads, our desk reviews artwork separations, fabric weight, and substrate limits directly with you before screens are burned.",
-        kickerScope: "Capabilities", scopeTitle: "What We Print",
-        scopeP1: "<strong>Fabric Prints</strong> cover T-shirts, hoodies, fleece, and institutional uniforms calibrated for wash durability. <strong>Packaging &amp; Plastics</strong> address printed shopping bags, pouches, and retail wraps.",
-        scopeP2: "<strong>Specialty Prints</strong> handle neck labels, stickers, decals, and hang tags, while <strong>Billboards</strong> cover shop fascia boards, flex banners, and large-format outdoor signage.",
-        kickerProcess: "Proofing & Fulfillment", processTitle: "Direct WhatsApp Handoff",
-        processP1: "Select a category and MOQ tier from the catalog, then open WhatsApp with your run details pre-filled. Proofs, color adjustments, and dispatch notes are confirmed in one thread.",
-        waCta: "Message KAKAKHEL on WhatsApp →",
-        kickerDetails: "Workshop Details", detailsTitle: "Location & Hours",
-        locLabel: "Address", hoursLabel: "Hours", phoneLabel: "WhatsApp",
+        heroTitle: "Billboards & fascia\nbuilt to stand out!",
+        heroSub: "Shop fascia boards, flex banners, and large outdoor displays in Mingora, Swat. Check sizes and PKR tiers, then finalize proofs directly on WhatsApp.",
+        heroCta: "Read More", catHeading: "Billboard & Display Lanes", loading: "Loading catalog…",
+        featHeading: "Billboard & Flex Runs", featSub: "Live release slots · PKR tiers",
+        locTitle: "Workshop Location", hoursTitle: "Operating Hours", proofTitle: "Artwork & Proofs",
+        proofDesc: "No web file uploads—finalize artwork, separations, and revisions directly on WhatsApp.",
         footerNote: "KAKAKHEL Screen Printing · Mingora, Swat · Quotes & orders via WhatsApp",
-        toggleLabel: "اردو"
+        orderWa: "Order on WhatsApp", toggleLabel: "اردو"
       },
       ur: {
         brand: "کاکاخیل", tagline: "اسکرین پرنٹنگ · مینگورہ، سوات", waBtn: "واٹس ایپ",
         navHome: "ہوم", navFabric: "فیبرک پرنٹس", navPkg: "پیکیجنگ", navSpec: "اسپیشلٹی", navBill: "بل بورڈز", navAbout: "تعارف",
-        eyebrow: "ورکشاپ کا تعارف",
-        heroTitle: "صاف پرنٹنگ۔\nمستقل معیار۔",
-        heroSub: "کاکاخیل اسکرین پرنٹنگ مینگورہ، سوات میں ریٹیل برانڈز، گارمنٹس اور کاروبار کے لیے خدمات فراہم کرتا ہے۔",
-        kickerStory: "ورکشاپ", storyTitle: "مینگورہ اسکرین پرنٹنگ",
-        storyP1: "کاکاخیل کا زور مضبوط سیاہی، صاف کناروں اور ہر بیچ میں یکسانیت پر ہے۔ کپڑوں کے سیزنل آرڈرز سے لے کر شاپنگ بیگز تک ہر کام واضح MOQ اور PKR ریٹس کے مطابق طے کیا جاتا ہے۔",
-        storyP2: "ویب سائٹ پر فائل اپلوڈ کے بجائے ڈیزائن، کلر سیپریشن اور فیبرک یا میٹریل کی تفصیل اسکرین تیار کرنے سے پہلے براہِ راست چیک کی جاتی ہے۔",
-        kickerScope: "خدمات", scopeTitle: "ہم کیا پرنٹ کرتے ہیں",
-        scopeP1: "<strong>فیبرک پرنٹس</strong> میں ٹی شرٹس، ہوڈیز، فلیس اور یونیفارمز شامل ہیں۔ <strong>پیکیجنگ اور پلاسٹک</strong> میں شاپنگ بیگز اور پاؤچز تیار کیے جاتے ہیں۔",
-        scopeP2: "<strong>اسپیشلٹی پرنٹس</strong> میں لیبلز، اسٹیکرز اور ٹیگز جبکہ <strong>بل بورڈز</strong> میں شاپ فاسیا اور فلیکس بینرز شامل ہیں۔",
-        kickerProcess: "پروف اور ترسیل", processTitle: "براہِ راست واٹس ایپ رابطہ",
-        processP1: "کیٹلاگ سے کیٹیگری اور MOQ دیکھیں اور واٹس ایپ پر پروف، رنگ اور ڈلیوری کی حتمی منظوری دیں۔",
-        waCta: "واٹس ایپ پر رابطہ کریں ←",
-        kickerDetails: "تفصیلات", detailsTitle: "پتہ اور اوقات",
-        locLabel: "پتہ", hoursLabel: "اوقاتِ کار", phoneLabel: "واٹس ایپ",
+        heroTitle: "نمایاں بل بورڈز اور\nشاپ فاسیا بورڈز!",
+        heroSub: "مینگورہ، سوات میں شاپ فاسیا، فلیکس بینرز اور بڑے آؤٹ ڈور ڈسپلے۔ سائز اور PKR قیمتیں دیکھیں اور واٹس ایپ پر آرڈر کریں۔",
+        heroCta: "مزید دیکھیں", catHeading: "بل بورڈ اور ڈسپلے سیکشنز", loading: "کیٹلاگ لوڈ ہو رہا ہے…",
+        featHeading: "بل بورڈ اور فلیکس رنز", featSub: "لائیو ریلیز سلاٹس · PKR",
+        locTitle: "ورکشاپ کا پتہ", hoursTitle: "اوقاتِ کار", proofTitle: "ڈیزائن اور پروف",
+        proofDesc: "ویب سائٹ پر فائل اپلوڈ نہیں—ڈیزائن اور پروف واٹس ایپ پر طے کریں۔",
         footerNote: "کاکاخیل اسکرین پرنٹنگ · مینگورہ، سوات · آرڈر واٹس ایپ پر",
-        toggleLabel: "EN"
+        orderWa: "واٹس ایپ پر آرڈر کریں", toggleLabel: "EN"
       }
     };
 
     let lang = "en";
     let catalogData = null;
+
+    function esc(v = "") {
+      return String(v).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+    }
 
     function releaseImgUrl(releaseCfg, asset, version = "1") {
       if (!releaseCfg || !asset) return "";
@@ -300,6 +273,7 @@
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         let val = dict[key];
+        if (key === "brand" && (shop.nameEn || shop.nameUr)) val = lang === "ur" ? (shop.nameUr || val) : (shop.nameEn || val);
         if (key === "navHome" && (nav.homeEn || nav.homeUr)) val = lang === "ur" ? (nav.homeUr || val) : (nav.homeEn || val);
         if (key === "navFabric" && (nav.fabricEn || nav.fabricUr)) val = lang === "ur" ? (nav.fabricUr || val) : (nav.fabricEn || val);
         if (key === "navPkg" && (nav.packagingEn || nav.packagingUr)) val = lang === "ur" ? (nav.packagingUr || val) : (nav.packagingEn || val);
@@ -308,47 +282,94 @@
         if (key === "navAbout" && (nav.aboutEn || nav.aboutUr)) val = lang === "ur" ? (nav.aboutUr || val) : (nav.aboutEn || val);
         if (key === "heroSub" && (shop.taglineEn || shop.taglineUr)) val = lang === "ur" ? (shop.taglineUr || val) : (shop.taglineEn || val);
         if (!val) return;
-        if (key === "heroTitle" || key === "scopeP1" || key === "scopeP2") {
-          el.innerHTML = val.replace(/\n/g, "<br />");
-        } else {
-          el.textContent = val;
-        }
+        if (key === "heroTitle") el.innerHTML = val.replace("\n", "<br />");
+        else el.textContent = val;
       });
       document.getElementById("langToggle").textContent = dict.toggleLabel;
-      renderShopDetails();
+      renderAll();
     }
-
-    function renderShopDetails() {
+    function renderAll() {
+      const dict = I18N[lang];
       const shop = catalogData?.shop || {};
-      const about = catalogData?.about || {};
       const phone = (shop.whatsappNumbers && shop.whatsappNumbers[0]) || "923313544552";
-      const msg = "Assalam-o-Alaikum KAKAKHEL Screen Printing, I need a print quote.";
-      document.getElementById("headerWa").href = waLink(phone, msg);
-      document.getElementById("inlineWa").href = waLink(phone, msg);
-
+      document.getElementById("headerWa").href = waLink(phone, "Assalam-o-Alaikum KAKAKHEL Screen Printing, I need a billboard or flex board quote.");
       const addr = lang === "ur" ? (shop.addressUr || shop.address) : (shop.addressEn || shop.address);
       const hrs = lang === "ur" ? (shop.hoursUr || shop.hours) : (shop.hoursEn || shop.hours);
       if (addr) document.getElementById("shopAddress").textContent = addr;
       if (hrs) document.getElementById("shopHours").textContent = hrs;
-      document.getElementById("shopPhone").textContent = `+${String(phone).replace(/\D/g, "")}`;
-
-      const sections = Array.isArray(about.sections) ? about.sections : [];
-      const blocks = document.querySelectorAll(".editorial-block");
-      const sectionTargets = [0, 1, 2];
-      sections.forEach((sec, idx) => {
-        const block = blocks[sectionTargets[idx]];
-        if (!block) return;
-        const h2 = block.querySelector("h2");
-        const p1 = block.querySelectorAll("p")[0];
-        const heading = lang === "ur" ? (sec.headingUr || sec.headingEn) : (sec.headingEn || sec.headingUr);
-        const body = lang === "ur" ? (sec.bodyUr || sec.bodyEn) : (sec.bodyEn || sec.bodyUr);
-        if (h2 && heading) h2.textContent = heading;
-        if (p1 && body) p1.textContent = body;
-      });
 
       const releaseCfg = catalogData?.release || null;
       applyHeroAsset(releaseCfg, catalogData?.hero);
       applyLogoAsset(releaseCfg, shop);
+
+      const pageObj = catalogData?.pages?.[CATEGORY_ID];
+      const cat = (catalogData?.categories || []).find((c) => c.id === CATEGORY_ID);
+      const catLabelEn = pageObj?.headingEn || cat?.titleEn || "Billboards";
+      const catLabelUr = pageObj?.headingUr || cat?.titleUr || "بل بورڈز";
+      const catLabel = lang === "ur" ? catLabelUr : catLabelEn;
+
+      const items = Array.isArray(pageObj?.slots) && pageObj.slots.length
+        ? pageObj.slots.map((s) => ({
+            nameEn: s.labelEn,
+            nameUr: s.labelUr,
+            asset: s.asset,
+            version: s.version,
+            moq: s.moq,
+            turnaround: s.turnaround,
+            tiers: s.tiers
+          }))
+        : (Array.isArray(cat?.items) ? cat.items : []);
+
+      const statusEl = document.getElementById("statusText");
+      if (catalogData) {
+        statusEl.textContent = lang === "ur" ? `${items.length} آئٹمز` : `${items.length} items`;
+      }
+
+      document.getElementById("lanesGrid").innerHTML = BILLBOARD_LANES.map((lane, idx) => {
+        const item = items[idx] || null;
+        const img = item ? releaseImgUrl(releaseCfg, item.asset, item.version) : "";
+        const title = lang === "ur" ? lane.titleUr : lane.titleEn;
+        const desc = lang === "ur" ? lane.descUr : lane.descEn;
+        const msg = `Assalam-o-Alaikum KAKAKHEL, quote for ${lane.titleEn} (Billboards).`;
+        return `
+          <article class="card">
+            ${img ? `<img src="${esc(img)}" alt="${esc(title)}" loading="lazy" />` : `<div style="aspect-ratio:4/3;background:#e6eef5;"></div>`}
+            <div class="card-body">
+              <div class="card-title">${esc(title)}</div>
+              <div class="specs">${esc(desc)}</div>
+              <a class="card-btn" href="${waLink(phone, msg)}" target="_blank" rel="noopener">${dict.orderWa}</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const runCards = items.length ? items : [{
+        nameEn: "Custom Billboard / Fascia",
+        nameUr: "کسٹم بل بورڈ / فاسیا",
+        moq: "-",
+        turnaround: "Quote on WhatsApp",
+        tiers: []
+      }];
+
+      document.getElementById("runsGrid").innerHTML = runCards.map((item) => {
+        const title = lang === "ur" ? (item.nameUr || item.nameEn) : item.nameEn;
+        const img = releaseImgUrl(releaseCfg, item.asset, item.version);
+        const minPrice = item.tiers?.[0]?.pricePkr;
+        const priceText = minPrice ? `PKR ${Number(minPrice).toLocaleString("en-PK")} / unit` : "Quote on WhatsApp";
+        const msg = `Assalam-o-Alaikum KAKAKHEL, quote for ${item.nameEn} (${catLabelEn}), MOQ ${item.moq || "-"}, turnaround ${item.turnaround || "-"}.`;
+        return `
+          <article class="card">
+            ${img ? `<img src="${esc(img)}" alt="${esc(title)}" loading="lazy" />` : `<div style="aspect-ratio:4/3;background:#e6eef5;"></div>`}
+            <div class="card-body">
+              <div class="meta">${esc(catLabel)}</div>
+              <div class="card-title">${esc(title)}</div>
+              <div class="specs">MOQ: ${esc(item.moq ?? "-")} · ${esc(item.turnaround || "-")}</div>
+              <div class="price">${esc(priceText)}</div>
+              <a class="card-btn" href="${waLink(phone, msg)}" target="_blank" rel="noopener">${dict.orderWa}</a>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     async function init() {
@@ -359,9 +380,9 @@
         if (!res.ok) throw new Error("catalog.json missing");
         catalogData = await res.json();
       } catch (e) {
-        catalogData = null;
+        document.getElementById("statusText").textContent = lang === "ur" ? "ڈیفالٹ ویو" : "Starter view";
       }
-      renderShopDetails();
+      renderAll();
     }
 
     document.getElementById("langToggle").addEventListener("click", () => {
