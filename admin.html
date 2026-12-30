@@ -100,7 +100,7 @@
       padding-left: 12px; border-left: 1px solid var(--border);
     }
     html[dir="rtl"] .brand-tag { padding-left: 0; padding-right: 12px; border-left: 0; border-right: 1px solid var(--border); }
-    .top-tools { display: flex; gap: 8px; align-items: center; }
+    .top-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .tool-btn {
       background: rgba(255, 255, 255, 0.18); color: #fff;
       border: 1px solid var(--border); border-radius: 6px;
@@ -264,6 +264,8 @@
             <div class="brand-tag" id="mirrorTagline" data-tap-edit="shop">Screen Printing · Mingora, Swat</div>
           </div>
           <div class="top-tools">
+            <button id="tokenBtn" class="tool-btn" type="button">Token</button>
+            <button id="topPublishBtn" class="tool-btn solid" type="button">Publish</button>
             <button id="langToggle" class="tool-btn" type="button">اردو</button>
             <a id="headerWa" class="tool-btn solid inert-link" href="https://wa.me/923313544552" tabindex="-1">WhatsApp</a>
           </div>
@@ -490,6 +492,22 @@
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;");
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      }
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(String(b64 || "").replace(/\n/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8").decode(bytes);
     }
 
     function showTopPublishSign(ok) {
@@ -852,6 +870,14 @@
       return sessionStorage.getItem("kakakhel_pat") || "";
     }
 
+    function promptAndSavePat() {
+      const current = getPat();
+      const next = (window.prompt("Enter GitHub token to publish:", current) || "").trim();
+      if (!next) return "";
+      sessionStorage.setItem("kakakhel_pat", next);
+      return next;
+    }
+
     async function loadCatalog() {
       const pat = getPat();
       const owner = catalog?.release?.owner || "KAKAKHEL-screen-printing";
@@ -863,7 +889,7 @@
           });
           if (res.ok) {
             const json = await res.json();
-            const decoded = atob(String(json.content || "").replace(/\n/g, ""));
+            const decoded = base64ToUtf8(json.content);
             catalog = normalizeCatalog(JSON.parse(decoded));
             pendingAssetUploads = {};
             pendingAssetDeletes.clear();
@@ -890,7 +916,7 @@
       if (!getRes.ok) throw new Error(`Catalog read failed (${getRes.status})`);
       const current = await getRes.json();
 
-      const b64 = btoa(unescape(encodeURIComponent(catalogJsonStr)));
+      const b64 = utf8ToBase64(catalogJsonStr);
       const putRes = await fetch(base, {
         method: "PUT",
         headers: { ...headers, "Content-Type": "application/json" },
@@ -922,12 +948,11 @@
     async function publishAll() {
       let pat = getPat();
       if (!pat) {
-        pat = (window.prompt("Enter GitHub token to publish:") || "").trim();
+        pat = promptAndSavePat();
         if (!pat) {
           showTopPublishSign(false);
           return;
         }
-        sessionStorage.setItem("kakakhel_pat", pat);
       }
 
       enforceHeroLock(catalog);
@@ -980,6 +1005,12 @@
         msg.textContent = err.message;
       }
     });
+
+    document.getElementById("tokenBtn").addEventListener("click", () => {
+      promptAndSavePat();
+    });
+
+    document.getElementById("topPublishBtn").addEventListener("click", publishAll);
 
     document.getElementById("langToggle").addEventListener("click", () => {
       lang = lang === "en" ? "ur" : "en";
