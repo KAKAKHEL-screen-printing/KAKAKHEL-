@@ -2,7 +2,8 @@
   "release": {
     "owner": "KAKAKHEL-screen-printing",
     "repo": "KAKAKHEL-",
-    "tag": "media-live"
+    "tag": "media-live",
+    "maxSlotsPerPage": 100
   },
   "hero": {
     "asset": "hero.jpg",
@@ -66,27 +67,271 @@
     "home": {
       "headingEn": "Home",
       "headingUr": "بنیادی کیٹیگریز",
-      "slots": []
+      "slots": [
+        {
+          "slot": 1,
+          "asset": "1homepage.jpg",
+          "version": "1",
+          "labelEn": "Fabric Prints",
+          "labelUr": "کپڑوں کی پرنٹنگ",
+          "descEn": "T-shirts, hoodies, fleece, and uniforms",
+          "descUr": "ٹی شرٹس، ہوڈیز، فلیس اور یونیفارمز",
+          "moq": "100",
+          "turnaround": "3–5 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 50,
+              "pricePkr": 0
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "asset": "2homepage.jpg",
+          "version": "1",
+          "labelEn": "Packaging & Plastics",
+          "labelUr": "پیکیجنگ اور شاپنگ بیگز",
+          "descEn": "Printed carry bags, pouches, and wraps",
+          "descUr": "پرنٹڈ بیگز، پاؤچز اور ریپرز",
+          "moq": "500",
+          "turnaround": "4–7 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 500,
+              "pricePkr": 0
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "asset": "3homepage.jpg",
+          "version": "1",
+          "labelEn": "Specialty Prints",
+          "labelUr": "اسپیشل پرنٹس اور لیبلز",
+          "descEn": "Neck labels, stickers, decals, and tags",
+          "descUr": "نیک لیبلز، اسٹیکرز اور ہینگ ٹیگز",
+          "moq": "500",
+          "turnaround": "3–5 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 500,
+              "pricePkr": 0
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "asset": "4homepage.jpg",
+          "version": "1",
+          "labelEn": "Billboards & Signage",
+          "labelUr": "بل بورڈز اور سائن بورڈز",
+          "descEn": "Shop fascia boards, flex, and outdoor signs",
+          "descUr": "دکان کے فرنٹ بورڈز اور فلیکس بینرز",
+          "moq": "1",
+          "turnaround": "2–4 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 1,
+              "pricePkr": 0
+            }
+          ]
+        }
+      ],
+      "prefix": "homepage"
     },
     "fabric-prints": {
       "headingEn": "Fabric Prints",
       "headingUr": "کپڑوں کی پرنٹنگ",
-      "slots": []
+      "slots": [
+        {
+          "slot": 1,
+          "asset": "1fabric.jpg",
+          "version": "1",
+          "labelEn": "Screen-Printed Tees",
+          "labelUr": "اسکرین پرنٹڈ ٹی شرٹس",
+          "descEn": "Soft-hand plastisol & discharge inks",
+          "descUr": "پائیدار سیاہی کے ساتھ ٹی شرٹس",
+          "moq": "50",
+          "turnaround": "3–5 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 50,
+              "pricePkr": 0
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "asset": "2fabric.jpg",
+          "version": "1",
+          "labelEn": "Hoodies & Fleece",
+          "labelUr": "ہوڈیز اور فلیس",
+          "descEn": "Winter batch runs with wash testing",
+          "descUr": "سردیوں کے بیچ آرڈرز اور فلیس",
+          "moq": "30",
+          "turnaround": "4–6 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 30,
+              "pricePkr": 0
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "asset": "3fabric.jpg",
+          "version": "1",
+          "labelEn": "Institutional Uniforms",
+          "labelUr": "اسکول و ادارہ جاتی یونیفارمز",
+          "descEn": "Consistent chest & back marks",
+          "descUr": "یکساں لوگو اور بیچ پرنٹنگ",
+          "moq": "100",
+          "turnaround": "5–8 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 100,
+              "pricePkr": 0
+            }
+          ]
+        }
+      ],
+      "prefix": "fabric"
     },
     "packaging-plastics": {
       "headingEn": "Packaging & Plastics",
       "headingUr": "پیکیجنگ اور پلاسٹک بیگز",
-      "slots": []
+      "slots": [
+        {
+          "slot": 1,
+          "asset": "1packaging.jpg",
+          "version": "1",
+          "labelEn": "Retail Carry Bags",
+          "labelUr": "ریٹیل شاپنگ بیگز",
+          "descEn": "Bold brand impressions on poly & non-woven",
+          "descUr": "مضبوط شاپنگ بیگز پر لوگو پرنٹنگ",
+          "moq": "500",
+          "turnaround": "4–7 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 500,
+              "pricePkr": 0
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "asset": "2packaging.jpg",
+          "version": "1",
+          "labelEn": "Product Pouches",
+          "labelUr": "پروڈکٹ پاؤچز",
+          "descEn": "Clean seals and high-contrast ink",
+          "descUr": "صاف سیل اور نمایاں پرنٹنگ",
+          "moq": "500",
+          "turnaround": "5–8 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 500,
+              "pricePkr": 0
+            }
+          ]
+        }
+      ],
+      "prefix": "packaging"
     },
     "specialty-prints": {
       "headingEn": "Specialty Prints",
       "headingUr": "اسپیشل پرنٹس اور لیبلز",
-      "slots": []
+      "slots": [
+        {
+          "slot": 1,
+          "asset": "1specialty.jpg",
+          "version": "1",
+          "labelEn": "Woven & Printed Labels",
+          "labelUr": "نیک لیبلز اور ٹیگز",
+          "descEn": "Size, care, and brand neck labels",
+          "descUr": "سائز، کیئر اور برانڈ لیبلز",
+          "moq": "500",
+          "turnaround": "3–5 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 500,
+              "pricePkr": 0
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "asset": "2specialty.jpg",
+          "version": "1",
+          "labelEn": "Die-Cut Stickers",
+          "labelUr": "اسٹیکرز اور ڈیکلز",
+          "descEn": "Indoor & outdoor promo decals",
+          "descUr": "پروموشنل اسٹیکرز اور لیبلز",
+          "moq": "250",
+          "turnaround": "2–4 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 250,
+              "pricePkr": 0
+            }
+          ]
+        }
+      ],
+      "prefix": "specialty"
     },
     "billboards": {
       "headingEn": "Billboards",
       "headingUr": "بل بورڈز اور سائن بورڈز",
-      "slots": []
+      "slots": [
+        {
+          "slot": 1,
+          "asset": "1billboards.jpg",
+          "version": "1",
+          "labelEn": "Shop Fascia Boards",
+          "labelUr": "دکان کے فاسیا بورڈز",
+          "descEn": "High-visibility storefront signage",
+          "descUr": "دکان کے سامنے نمایاں بورڈز",
+          "moq": "1",
+          "turnaround": "3–5 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 1,
+              "pricePkr": 0
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "asset": "2billboards.jpg",
+          "version": "1",
+          "labelEn": "Flex Banners",
+          "labelUr": "فلیکس بینرز",
+          "descEn": "Events, sales, and outdoor frames",
+          "descUr": "تقریبات اور سیل کے لیے فلیکس",
+          "moq": "1",
+          "turnaround": "1–3 days",
+          "featured": false,
+          "tiers": [
+            {
+              "qty": 1,
+              "pricePkr": 0
+            }
+          ]
+        }
+      ],
+      "prefix": "billboards"
     }
   }
 }
