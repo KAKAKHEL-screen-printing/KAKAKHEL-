@@ -213,6 +213,7 @@
       position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40;
       background: #132231; color: #fff; padding: 10px 16px; border-radius: 999px;
       display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 28px rgba(10, 24, 38, 0.28); font-size: 0.88rem;
+      max-width: 94vw;
     }
     @media (max-width: 720px) {
       .seg-nav { grid-template-columns: repeat(3, minmax(120px, 1fr)); }
@@ -294,7 +295,7 @@
         <div class="section-head">
           <h2 id="primaryHeading" data-tap-edit="page-heading">Core Categories</h2>
           <div style="display:flex;align-items:center;gap:12px;">
-            <span id="slotCountText">0 items</span>
+            <span id="slotCountText">0 / 100</span>
             <button id="addSlotBtn" class="btn primary" type="button">+ Add Slot</button>
           </div>
         </div>
@@ -302,8 +303,8 @@
         <section id="primaryGrid" class="grid-4"></section>
 
         <div class="section-head">
-          <h2 id="secondaryHeading">Featured Print Runs</h2>
-          <span id="secondarySub">Live release slots · PKR tiers</span>
+          <h2 id="secondaryHeading" class="hidden">Featured Print Runs</h2>
+          <span id="secondarySub" class="hidden">Live release slots · PKR tiers</span>
         </div>
         <section id="secondaryGrid" class="grid-3"></section>
       </div>
@@ -404,10 +405,6 @@
         addSlot: "+ Add Slot",
         addSection: "+ Add Section",
         aboutEyebrow: "Workshop Profile",
-        aboutKicker1: "The Workshop",
-        aboutKicker2: "Capabilities",
-        aboutKicker3: "Proofing & Fulfillment",
-        aboutKicker4: "Workshop Details",
         aboutDetailsTitle: "Location & Hours",
         addrLabel: "Address",
         hoursLabel: "Hours",
@@ -431,10 +428,6 @@
         addSlot: "+ نیا سلاٹس شامل کریں",
         addSection: "+ نیا سیکشن",
         aboutEyebrow: "ورکشاپ کا تعارف",
-        aboutKicker1: "ورکشاپ",
-        aboutKicker2: "خدمات",
-        aboutKicker3: "پروف اور ترسیل",
-        aboutKicker4: "پتہ اور اوقات",
         aboutDetailsTitle: "مقام اور اوقاتِ کار",
         addrLabel: "پتہ",
         hoursLabel: "اوقات",
@@ -561,8 +554,8 @@
         const rawSlots = Array.isArray(p.slots) ? p.slots : [];
         const seeds = rawSlots.length ? rawSlots : (DEFAULT_SLOTS[pageId] || []);
         p.slots = seeds.slice(0, MAX_SLOTS_PER_PAGE).map((slot, i) => ({
-          slot: i + 1,
-          asset: slot.asset || `${i + 1}${p.prefix}.jpg`,
+          slot: Number(slot.slot) || (i + 1),
+          asset: slot.asset || `${Number(slot.slot) || (i + 1)}${p.prefix}.jpg`,
           version: String(slot.version || "1"),
           labelEn: slot.labelEn || `Item ${i + 1}`,
           labelUr: slot.labelUr || `آئٹم ${i + 1}`,
@@ -593,7 +586,7 @@
       document.getElementById("publishToast").classList.remove("hidden");
     }
 
-    function compressImageToJpegBase64(file, maxDim = 1400, quality = 0.84) {
+    function compressImageToJpegBase64(file, maxDim = 1200, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -616,14 +609,14 @@
       });
     }
 
-    function reindexPageSlots(pageId) {
-      const page = catalog.pages[pageId];
-      page.slots.forEach((slot, i) => {
-        slot.slot = i + 1;
-        slot.asset = `${i + 1}${page.prefix}.jpg`;
-        if (!slot.version) slot.version = "1";
-      });
+    function nextPredictableSlotNumber(page) {
+      const used = new Set((page.slots || []).map((s) => Number(s.slot) || 0));
+      for (let n = 1; n <= MAX_SLOTS_PER_PAGE; n++) {
+        if (!used.has(n)) return n;
+      }
+      return null;
     }
+
     function renderMirror() {
       if (!catalog) return;
       const t = I18N[lang] || I18N.en;
@@ -702,23 +695,24 @@
 
       const page = catalog.pages[activePage];
       document.getElementById("primaryHeading").textContent = pickLang(page.headingEn, page.headingUr, PAGE_META[activePage].titleEn);
-      document.getElementById("secondaryHeading").textContent = t.secondaryHeading;
-      document.getElementById("secondarySub").textContent = t.secondarySub;
-      document.getElementById("slotCountText").textContent = `${page.slots.length}`;
+      document.getElementById("secondaryHeading").classList.add("hidden");
+      document.getElementById("secondarySub").classList.add("hidden");
+      document.getElementById("slotCountText").textContent = `${page.slots.length} / ${MAX_SLOTS_PER_PAGE}`;
       document.getElementById("addSlotBtn").textContent = t.addSlot;
 
       const renderCard = (slot, idx) => {
-        const asset = slot.asset || `${idx + 1}${page.prefix}.jpg`;
+        const slotNum = Number(slot.slot) || (idx + 1);
+        const asset = slot.asset || `${slotNum}${page.prefix}.jpg`;
         const staged = pendingAssetUploads[asset];
         const src = staged ? staged.dataUrl : releaseUrl(asset, slot.version || "1");
-        const title = pickLang(slot.labelEn, slot.labelUr, `Slot ${idx + 1}`);
+        const title = pickLang(slot.labelEn, slot.labelUr, `Slot ${slotNum}`);
         const desc = pickLang(slot.descEn, slot.descUr, "");
         const tier = (slot.tiers && slot.tiers[0]) || { qty: 50, pricePkr: 0 };
         return `
           <article class="card" data-tap-edit="slot" data-slot-idx="${idx}">
             <img src="${esc(src)}" alt="${esc(title)}" />
             <div class="card-body">
-              <div class="meta">${esc(t.moq)}: ${esc(slot.moq ?? "50")} · ${esc(slot.turnaround || "3–5 days")}</div>
+              <div class="meta">#${slotNum} · ${esc(asset)} · ${esc(t.moq)}: ${esc(slot.moq ?? "50")}</div>
               <div class="card-title">${esc(title)}</div>
               ${desc ? `<div class="specs">${esc(desc)}</div>` : ""}
               <div class="price">PKR ${Number(tier.pricePkr || 0).toLocaleString("en-PK")} / ${Number(tier.qty || 50)}</div>
@@ -728,12 +722,9 @@
         `;
       };
 
-      const primarySlots = page.slots.slice(0, 4);
-      const secondarySlots = page.slots.slice(4, 7);
-      document.getElementById("primaryGrid").innerHTML = primarySlots.map(renderCard).join("");
-      document.getElementById("secondaryGrid").innerHTML = secondarySlots.map((slot, i) => renderCard(slot, i + 4)).join("");
+      document.getElementById("primaryGrid").innerHTML = page.slots.map(renderCard).join("");
+      document.getElementById("secondaryGrid").innerHTML = "";
     }
-
     function openDrawer(target) {
       drawerTarget = target;
       const fields = document.getElementById("drawerFields");
@@ -745,7 +736,7 @@
         const logoAsset = s.logoAsset || "klogo.jpg";
         const staged = pendingAssetUploads[logoAsset];
         const previewSrc = staged ? staged.dataUrl : releaseUrl(logoAsset, s.logoVersion || "1");
-        document.getElementById("drawerTitle").textContent = "Edit Logo";
+        document.getElementById("drawerTitle").textContent = "Inspect & Edit Logo";
         fields.innerHTML = `
           <img id="f_logoPreview" src="${esc(previewSrc)}" alt="Current Logo" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--line);margin:0 auto;" />
           <label class="btn upload-btn">
@@ -803,12 +794,17 @@
       } else if (target.type === "slot") {
         const page = catalog.pages[activePage];
         const slot = page.slots[target.slotIndex];
+        const assetName = slot.asset || `${Number(slot.slot) || (target.slotIndex + 1)}${page.prefix}.jpg`;
+        const staged = pendingAssetUploads[assetName];
+        const previewSrc = staged ? staged.dataUrl : releaseUrl(assetName, slot.version || "1");
         const tier = (slot.tiers && slot.tiers[0]) || { qty: 50, pricePkr: 0 };
-        document.getElementById("drawerTitle").textContent = "Edit Item";
+        document.getElementById("drawerTitle").textContent = `Inspect & Edit Slot #${slot.slot}`;
         delBtn.classList.remove("hidden");
         fields.innerHTML = `
+          <img id="f_slotPreview" src="${esc(previewSrc)}" alt="${esc(slot.labelEn || assetName)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#e6eef5;" />
+          <div style="font-size:0.78rem;color:var(--muted);">Asset: <strong>${esc(assetName)}</strong> · v${esc(slot.version || "1")}</div>
           <label class="btn upload-btn">
-            Upload image
+            Replace image
             <input id="f_slotImg" type="file" accept="image/*" class="hidden" />
           </label>
           <label>Title (EN)<input id="f_labelEn" value="${esc(slot.labelEn || "")}" /></label>
@@ -823,10 +819,10 @@
         fields.querySelector("#f_slotImg").addEventListener("change", async (ev) => {
           const file = ev.target.files?.[0];
           if (!file) return;
-          const assetName = slot.asset || `${target.slotIndex + 1}${page.prefix}.jpg`;
           if (assetName === "hero.jpg") return;
           const { base64, dataUrl } = await compressImageToJpegBase64(file);
           slot.version = String(Number(slot.version || "1") + 1);
+          document.getElementById("f_slotPreview").src = dataUrl;
           pendingAssetUploads[assetName] = { base64, dataUrl };
           pendingAssetDeletes.delete(assetName);
           markDirty("Image ready to publish");
@@ -913,25 +909,25 @@
       const headers = { Authorization: `Bearer ${pat}`, Accept: "application/vnd.github+json" };
 
       const getRes = await fetch(`${base}?ref=main`, { headers });
-      if (!getRes.ok) throw new Error(`Catalog read failed (${getRes.status})`);
+      if (!getRes.ok) throw new Error(`Catalog read failed (${getRes.status}): ${await getRes.text()}`);
       const current = await getRes.json();
 
-      const b64 = utf8ToBase64(catalogJsonStr);
       const putRes = await fetch(base, {
         method: "PUT",
         headers: { ...headers, "Content-Type": "application/json" },
         body: JSON.stringify({
           message: "chore(catalog): update catalog via admin.html",
-          content: b64,
+          content: utf8ToBase64(catalogJsonStr),
           sha: current.sha,
           branch: "main"
         })
       });
-      if (!putRes.ok) throw new Error(`Catalog commit failed (${putRes.status})`);
+      if (!putRes.ok) throw new Error(`Catalog commit failed (${putRes.status}): ${await putRes.text()}`);
     }
 
     async function dispatchReleasePublish(pat, payload) {
       const { owner, repo } = catalog.release;
+      const tag = catalog.release.tag || "media-live";
       const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/workflows/release-publish.yml/dispatches`;
       const res = await fetch(url, {
         method: "POST",
@@ -940,9 +936,12 @@
           Accept: "application/vnd.github+json",
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({ ref: "main", inputs: payload })
+        body: JSON.stringify({
+          ref: "main",
+          inputs: { release_tag: tag, ...payload }
+        })
       });
-      if (!res.ok) throw new Error(`Publish dispatch failed (${res.status})`);
+      if (!res.ok) throw new Error(`Dispatch failed (${res.status}): ${await res.text()}`);
     }
 
     async function publishAll() {
@@ -950,6 +949,7 @@
       if (!pat) {
         pat = promptAndSavePat();
         if (!pat) {
+          document.getElementById("publishToastText").textContent = "Not published — missing token";
           showTopPublishSign(false);
           return;
         }
@@ -987,8 +987,10 @@
         dirtyCount = 0;
         document.getElementById("publishToast").classList.add("hidden");
         showTopPublishSign(true);
-      } catch {
-        document.getElementById("publishToastText").textContent = "Not published";
+      } catch (err) {
+        console.error(err);
+        const msg = (err && err.message) ? err.message.slice(0, 140) : "Not published";
+        document.getElementById("publishToastText").textContent = `Not published — ${msg}`;
         showTopPublishSign(false);
       }
     }
@@ -1040,7 +1042,8 @@
     document.getElementById("addSlotBtn").addEventListener("click", () => {
       const page = catalog.pages[activePage];
       if (!page || page.slots.length >= MAX_SLOTS_PER_PAGE) return;
-      const nextNum = page.slots.length + 1;
+      const nextNum = nextPredictableSlotNumber(page);
+      if (!nextNum) return;
       page.slots.push({
         slot: nextNum,
         asset: `${nextNum}${page.prefix}.jpg`,
@@ -1132,8 +1135,7 @@
         delete pendingAssetUploads[removed.asset];
       }
       page.slots.splice(drawerTarget.slotIndex, 1);
-      reindexPageSlots(activePage);
-      markDirty("Item removed");
+      markDirty("Item removed (asset queued for delete)");
       closeDrawer();
       renderMirror();
     });
