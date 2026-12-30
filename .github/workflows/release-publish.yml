@@ -49,8 +49,7 @@ jobs:
             exit 1
           fi
           node -e '
-            const raw = process.env.DELETE_ASSETS_JSON || "[]";
-            const list = JSON.parse(raw);
+            const list = JSON.parse(process.env.DELETE_ASSETS_JSON || "[]");
             if (!Array.isArray(list)) throw new Error("delete_assets_json must be an array");
             if (list.includes("hero.jpg")) throw new Error("Refusing to delete locked hero.jpg");
           '
